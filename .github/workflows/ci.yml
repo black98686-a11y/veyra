@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.8-stable
+  GODOT_BIN: Godot_v4.8-stable_linux.x86_64
+
+jobs:
+  godot-headless:
+    name: Import + script checks + smoke test (headless)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Godot ${{ env.GODOT_VERSION }} (official Linux build)
+        run: |
+          set -euo pipefail
+          cd "$HOME"
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q -o godot.zip
+          chmod +x "${GODOT_BIN}"
+          ln -sf "$HOME/${GODOT_BIN}" "$HOME/godot"
+          echo "$HOME" >> "$GITHUB_PATH"
+          godot --version
+
+      - name: Install tools needed by the asset fetch script
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq curl unzip python3
+
+      - name: Cache third-party CC0 assets
+        uses: actions/cache@v4
+        with:
+          path: assets/thirdparty
+          key: veyra-assets-${{ hashFiles('scripts/fetch_assets.sh') }}
+
+      - name: Fetch free asset packs
+        run: bash scripts/fetch_assets.sh
+
+      - name: Import project (headless)
+        run: godot --headless --path . --import
+
+      - name: GDScript compile check (every script, autoloads available)
+        run: godot --headless --path . res://tests/script_check.tscn
+
+      - name: Headless smoke test (menu, world, movement, jump, beacon, day/night, pause)
+        run: godot --headless --path . res://tests/smoke_test.tscn
+
+  screenshots:
+    name: Render screenshots (Xvfb + Mesa llvmpipe) and commit them
+    needs: godot-headless
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Godot and software OpenGL (Xvfb + Mesa)
+        run: |
+          set -euo pipefail
+          cd "$HOME"
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q -o godot.zip
+          chmod +x "${GODOT_BIN}"
+          ln -sf "$HOME/${GODOT_BIN}" "$HOME/godot"
+          echo "$HOME" >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libegl-mesa0 libxcursor1 libxinerama1 libxi6 libxrandr2 libxss1 libxkbcommon0 libxkbcommon-x11-0
+
+      - name: Cache third-party CC0 assets
+        uses: actions/cache@v4
+        with:
+          path: assets/thirdparty
+          key: veyra-assets-${{ hashFiles('scripts/fetch_assets.sh') }}
+
+      - name: Fetch free asset packs
+        run: bash scripts/fetch_assets.sh
+
+      - name: Import project (headless)
+        run: godot --headless --path . --import
+
+      # Rendering runs on software OpenGL (llvmpipe) at 1280x720. It takes a few
+      # minutes. continue-on-error keeps the other step and the commit running if
+      # one shot fails on the runner.
+      - name: Render main menu screenshot
+        continue-on-error: true
+        run: xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 --resolution 1280x720 res://tools/menu_shot.tscn
+
+      - name: Render gameplay screenshots
+        continue-on-error: true
+        run: xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 --resolution 1280x720 res://tools/screenshot_tour.tscn
+
+      - name: Commit re-rendered screenshots (skipped when nothing changed)
+        run: |
+          set -euo pipefail
+          rm -f docs/screenshots/*.import
+          git add docs/screenshots
+          if git diff --cached --quiet; then
+            echo "Screenshots unchanged."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore(screenshots): re-render main menu and gameplay shots [skip ci]"
+          git push

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#1d4a63"/>
+      <stop offset="0.55" stop-color="#0d2236"/>
+      <stop offset="1" stop-color="#06111c"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#ffc24a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff8a1f"/>
+      <stop offset="0.55" stop-color="#ffd15c"/>
+      <stop offset="1" stop-color="#fffbe6"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2c4a5e"/>
+      <stop offset="0.5" stop-color="#3f6a80"/>
+      <stop offset="1" stop-color="#243d4f"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a6f86"/>
+      <stop offset="1" stop-color="#0a2c40"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+  <path d="M0 98 C 22 88, 44 104, 66 96 C 88 88, 108 100, 128 92 L128 128 L0 128 Z" fill="url(#sea)"/>
+  <circle cx="64" cy="50" r="42" fill="url(#glow)"/>
+  <!-- beacon tower -->
+  <path d="M48 112 L53 60 L75 60 L80 112 Z" fill="url(#stone)"/>
+  <path d="M45 62 L64 50 L83 62 Z" fill="#4d7d94"/>
+  <rect x="48" y="76" width="32" height="5" fill="#1b3142"/>
+  <rect x="47" y="92" width="34" height="5" fill="#1b3142"/>
+  <!-- crown-shaped lamp -->
+  <path d="M50 52 L50 40 L57 46 L64 34 L71 46 L78 40 L78 52 Z" fill="#f2b23c"/>
+  <rect x="49" y="51" width="30" height="5" rx="2" fill="#c98a22"/>
+  <!-- flame -->
+  <path d="M64 49 C 56 42, 60 34, 64 22 C 69 32, 73 40, 64 49 Z" fill="url(#flame)"/>
+  <circle cx="64" cy="40" r="3.4" fill="#fffbe6"/>
+  <!-- sparks -->
+  <circle cx="46" cy="30" r="2.2" fill="#ffd15c"/>
+  <circle cx="84" cy="26" r="2.6" fill="#ffd15c"/>
+  <circle cx="74" cy="16" r="1.6" fill="#fff3c4"/>
+  <circle cx="53" cy="17" r="1.5" fill="#fff3c4"/>
+</svg>
