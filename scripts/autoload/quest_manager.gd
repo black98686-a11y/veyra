@@ -14,6 +14,9 @@ var completed_quests: Array[String] = []
 var journal: Array[String] = []
 var faction_standing: Dictionary = {"crown": 0, "shore": 0}
 var quest_branches: Dictionary = {}
+var epilogue_text: String = ""
+var chosen_ending: String = ""
+var endings: Dictionary = {}
 var player_coins: int = 0
 var crafting_materials: Dictionary = {"iron": 0, "herb": 0, "pearl": 0, "relic": 0, "tideglass": 0}
 var lantern_fuel: float = 0.0
@@ -107,6 +110,34 @@ func set_faction(faction: String, value: int) -> void:
 
 func record_quest_branch(quest_id: String, branch: String) -> void:
 	quest_branches[quest_id] = branch
+
+func choose_ending(ending: String) -> void:
+	chosen_ending = ending
+	record_quest_branch("main_finale", ending)
+	write_epilogue(ending)
+
+func set_ending(ending: String) -> void:
+	choose_ending(ending)
+
+func write_epilogue(ending: String) -> String:
+	var text: String = _epilogue_for(ending)
+	epilogue_text = text
+	return text
+
+func _epilogue_for(ending: String) -> String:
+	match ending:
+		"restore", "restore_crown", "keep", "light", "crown", "ascend":
+			return "The crown rises. The kingdom wakes. The lantern-bearer restores the lost light."
+		"release", "release_crown", "destroy", "dark", "abyss", "sunder", "sink":
+			return "The crown sinks forever. The sea claims the old kingdom. The lantern-bearer walks free."
+		_:
+			return "The crown's fate is sealed. The epilogue is written in light."
+
+func get_epilogue() -> String:
+	return epilogue_text
+
+func get_epilogue_text() -> String:
+	return epilogue_text
 
 func is_quest_active(quest_id: String) -> bool:
 	return active_quests.has(quest_id)
