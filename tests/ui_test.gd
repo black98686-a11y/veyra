@@ -119,6 +119,15 @@ func _run() -> void:
 	for slot in 3:
 		sm.delete_slot(slot)
 
+	# --- README screenshots exist ---
+	var readme_shots := [
+		"res://docs/screenshots/01_title_screen.png",
+		"res://docs/screenshots/05_world_village.png",
+		"res://docs/screenshots/07_boss_crown_spire.png",
+	]
+	for spath in readme_shots:
+		_check(FileAccess.file_exists(ProjectSettings.globalize_path(spath)), "readme screenshot exists: " + spath)
+
 	print("=== %d passed, %d failed ===" % [_passes, _failures])
 	if _failures > 0:
 		get_tree().quit(1)

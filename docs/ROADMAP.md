@@ -88,3 +88,17 @@
 - [x] HUD polish: lantern fuel, beacon progress, quest tracker, coins, damage flash
 - [x] Loading screen and credits screen
 - [x] ui_test headless test
+
+## Stage 10 - Release Package, Screenshots, Trailer and README (Done)
+- [x] Export presets (Windows Desktop, Linux/X11)
+- [x] docs/BUILD.md build steps
+- [x] Screenshot script and PNGs in docs/screenshots/
+- [x] Trailer script and 50s MP4 (attached to Release v0.10)
+- [x] README.md with controls, install, tests, credits, license
+- [x] ui_test checks README screenshots exist
+
+## Stage 11 - Content Growth (Planned)
+- [ ] More regions beyond the starting island
+- [ ] New quests, bosses and secrets
+- [ ] Expanded dialogue and NPC content
+- [ ] Content rounds until March

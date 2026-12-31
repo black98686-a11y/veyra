@@ -96,3 +96,16 @@
 - HUD polish: lantern fuel bar, beacon progress, quest tracker, coin count, damage flash, one visual style, readable at 1280x720.
 - Loading screen for area changes and credits screen listing CREDITS.md credits.
 - Headless ui_test added (35 passed). Existing tests green (script_check 81, smoke 52).
+
+## Stage 10 - Release Package, Screenshots, Trailer and README (Done)
+- Export presets added for Windows Desktop and Linux/X11 (export_presets.cfg); docs/BUILD.md documents build steps (templates not present on this machine, so no binary built here).
+- Screenshot script tools/screenshots.gd plus tools/screenshots.tscn generate PNGs into docs/screenshots/.
+- Trailer script tools/build_trailer.sh builds a 50s MP4 from screenshots and title/boss themes; MP4 kept out of repo (builds/trailer.mp4), attached to GitHub Release v0.10.
+- README.md added with game description, story, controls, install/run, tests, credits and license; 3 screenshots inline.
+- ui_test extended to check README-named screenshots exist.
+
+## Stage 11 - Content Growth (Planned)
+- Add more regions beyond the starting island.
+- Add new quests, bosses and secrets.
+- Expand dialogue and NPC content.
+- Run content rounds until March.
