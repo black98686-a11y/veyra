@@ -48,6 +48,9 @@ func _run() -> void:
 		add_child(world)
 		await get_tree().process_frame
 		await get_tree().process_frame
+		await get_tree().process_frame
+		await get_tree().process_frame
+		await get_tree().process_frame
 		var terrain := world.get_node_or_null("Terrain")
 		_check(terrain != null, "world has Terrain node")
 		var player := world.get_node_or_null("Player") as LanternBearer
