@@ -1,5 +1,5 @@
-extends CharacterBody3D
 class_name LanternBearer
+extends CharacterBody3D
 ## Third-person controller for the lantern-bearer.
 
 signal jumped
@@ -216,7 +216,7 @@ func _physics_process(delta: float) -> void:
 		if sprinting and direction.length() > 0.1:
 			stamina = maxf(stamina - STAMINA_DRAIN * delta, 0.0)
 		else:
-			stamina = minf(stamina + STAMINA_REGEN * delta, MAX_STAMINA)
+			stamina = minf(stamina + STAMINA_REGEN, MAX_STAMINA)
 
 		if is_on_floor() and direction.length() > 0.1:
 			var step_check := _try_step_up(direction, delta)
@@ -279,7 +279,7 @@ func _update_visual(delta: float, direction: Vector3, sprinting: bool, on_floor:
 		_step_accum += horizontal_speed * delta
 		if _step_accum >= STEP_DISTANCE:
 			_step_accum = 0.0
-			AudioDirector.play_footstep(-15.0, 1.25 if sprinting else 1.0)
+			AudioDirector.play_footstep("grass", -15.0, 1.25 if sprinting else 1.0)
 	else:
 		_travel_state("Idle")
 

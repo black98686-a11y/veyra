@@ -56,6 +56,8 @@ func kindle() -> void:
 	if lit:
 		return
 	lit = true
+	if has_node("/root/AudioDirector"):
+		get_node("/root/AudioDirector").play_sfx(&"beacon_kindle")
 	kindled.emit(self)
 
 

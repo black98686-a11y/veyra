@@ -19,6 +19,8 @@ var hint_label: Label
 var quest_tracker_label: Label
 var pause_menu: VeyraPauseMenu
 
+var debug_label: Label
+var _debug_visible: bool = false
 var is_paused: bool = false
 var _toast_tween: Tween
 var _prompt_visible: bool = false
@@ -128,6 +130,11 @@ func _build() -> void:
 	quest_tracker_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	root.add_child(quest_tracker_label)
 
+	debug_label = VeyraTheme.label("", 14, VeyraTheme.COLOR_TEXT_DIM)
+	debug_label.position = Vector2(20, 60)
+	debug_label.visible = false
+	root.add_child(debug_label)
+
 	hint_label = VeyraTheme.label("WASD move  |  Shift sprint  |  Space jump  |  E interact  |  Q dodge  |  Esc pause  |  M map", 12, VeyraTheme.COLOR_TEXT_DIM)
 	hint_label.position = Vector2(20, 690)
 	root.add_child(hint_label)
@@ -137,6 +144,16 @@ func _build() -> void:
 	add_child(pause_menu)
 	pause_menu.resume_requested.connect(func() -> void: set_paused(false))
 
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed(&"debug_toggle"):
+		_debug_visible = not _debug_visible
+		if debug_label != null:
+			debug_label.visible = _debug_visible
+	if _debug_visible and debug_label != null:
+		var fps := Engine.get_frames_per_second()
+		var frame_ms := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+		debug_label.text = "FPS %d  Frame %.2f ms  Nodes %d" % [fps, frame_ms, get_tree().get_node_count()]
 
 func set_paused(paused: bool) -> void:
 	if is_paused == paused:
