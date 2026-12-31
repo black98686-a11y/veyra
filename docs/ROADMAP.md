@@ -79,3 +79,12 @@
 - [x] Audio hooks
 - [x] Debug readout and budgets
 - [x] Audio and performance tests
+
+## Stage 9 - UI, Menus and Settings (Done)
+- [x] Title screen with dark sea, island silhouettes, lit lantern, title, menu entries
+- [x] Main menu and pause menu with keyboard/gamepad nav and back action
+- [x] Save slot screen (3 slots: play time, last beacon, coins)
+- [x] Settings screen with Audio/Video/Controls tabs
+- [x] HUD polish: lantern fuel, beacon progress, quest tracker, coins, damage flash
+- [x] Loading screen and credits screen
+- [x] ui_test headless test

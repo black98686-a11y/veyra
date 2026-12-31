@@ -87,3 +87,12 @@
 - Debug FPS/frame-time readout behind F3; terrain chunk budget remains 25 chunks.
 - Performance: busy village peak chunks 25, frame 0.038 ms; boss arena frame 0.038 ms.
 - Tests: audio_test (123 passed), perf_test (3 passed).
+
+## Stage 9 - UI, Menus and Settings (Done)
+- Title screen with dark sea backdrop, floating islands, lit lantern, title, New Game/Continue/Settings/Credits/Quit, title music.
+- Main menu and pause menu with keyboard/gamepad navigation, focus highlight, working back action.
+- Save slot screen: 3 slots showing play time, last beacon kindled, coins. New Game picks slot, Continue loads newest slot.
+- Settings screen with Audio/Video/Controls tabs. Audio volumes + live test sound. Video fullscreen/vsync/resolution/brightness. Controls keyboard remap + gamepad display. All settings save to config and restore.
+- HUD polish: lantern fuel bar, beacon progress, quest tracker, coin count, damage flash, one visual style, readable at 1280x720.
+- Loading screen for area changes and credits screen listing CREDITS.md credits.
+- Headless ui_test added (35 passed). Existing tests green (script_check 81, smoke 52).
