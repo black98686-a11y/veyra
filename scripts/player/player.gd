@@ -1,8 +1,6 @@
 extends CharacterBody3D
 class_name LanternBearer
-## Third-person controller for the lantern-bearer: camera-relative movement,
-## mouse + gamepad look, sprint with stamina, dodge roll, coyote-time jump,
-## step-up, slope handling and KayKit animation blending.
+## Third-person controller for the lantern-bearer.
 
 signal jumped
 signal landed
@@ -42,7 +40,6 @@ var anim_tree: AnimationTree
 var lantern_light: OmniLight3D
 var lantern_pivot: Node3D
 
-## Gameplay can switch this off (pause menu, cutscenes) without freeing the player.
 var input_enabled: bool = true
 var spawn_position: Vector3 = Vector3.ZERO
 
@@ -53,6 +50,7 @@ var dodge_cooldown: float = 0.0
 var i_frames: float = 0.0
 
 var _current_anim: String = ""
+var _current_state: String = ""
 var _step_accum: float = 0.0
 var _coyote: float = 0.0
 var _jump_buffer: float = 0.0
@@ -81,14 +79,54 @@ func _ready() -> void:
 			anim_tree.name = "AnimationTree"
 			anim_tree.anim_player = anim.get_path()
 			var sm := AnimationNodeStateMachine.new()
+			var move_blend := AnimationNodeBlendSpace1D.new()
+			move_blend.add_blend_point(_make_anim_node("Walking_A"), 0.0)
+			move_blend.add_blend_point(_make_anim_node("Running_A"), 1.0)
+			sm.add_node("Idle", _make_anim_node("Idle"), Vector2(0, 0))
+			sm.add_node("Move", move_blend, Vector2(120, 0))
+			sm.add_node("Jump", _make_anim_node("Jump_Start"), Vector2(240, 0))
+			sm.add_node("Fall", _make_anim_node("Jump_Idle"), Vector2(360, 0))
+			sm.add_node("Land", _make_anim_node("Jump_Land"), Vector2(480, 0))
+			sm.add_node("Roll", _make_anim_node("Dodge_Forward"), Vector2(600, 0))
+			var t := AnimationNodeStateMachineTransition.new()
+			t.advance_mode = 1
+			sm.add_transition("Idle", "Move", t)
+			var t2 := AnimationNodeStateMachineTransition.new()
+			t2.advance_mode = 1
+			sm.add_transition("Move", "Idle", t2)
+			var t3 := AnimationNodeStateMachineTransition.new()
+			t3.advance_mode = 1
+			sm.add_transition("Idle", "Jump", t3)
+			var t4 := AnimationNodeStateMachineTransition.new()
+			t4.advance_mode = 1
+			sm.add_transition("Move", "Jump", t4)
+			var t5 := AnimationNodeStateMachineTransition.new()
+			t5.advance_mode = 1
+			sm.add_transition("Jump", "Fall", t5)
+			var t6 := AnimationNodeStateMachineTransition.new()
+			t6.advance_mode = 1
+			sm.add_transition("Fall", "Land", t6)
+			var t7 := AnimationNodeStateMachineTransition.new()
+			t7.advance_mode = 1
+			sm.add_transition("Land", "Idle", t7)
+			var t8 := AnimationNodeStateMachineTransition.new()
+			t8.advance_mode = 1
+			sm.add_transition("Idle", "Roll", t8)
+			var t9 := AnimationNodeStateMachineTransition.new()
+			t9.advance_mode = 1
+			sm.add_transition("Move", "Roll", t9)
+			var t10 := AnimationNodeStateMachineTransition.new()
+			t10.advance_mode = 1
+			sm.add_transition("Roll", "Idle", t10)
+			anim_tree.set("parameters/playback/start_node", "Idle")
 			anim_tree.tree_root = sm
-			anim_tree.active = false
+			anim_tree.active = true
 			model.add_child(anim_tree)
 			for anim_name in ["Idle", "Walking_A", "Walking_B", "Running_A", "Running_B", "Jump_Idle", "Dodge_Forward", "Jump_Start", "Jump_Land"]:
 				var full := _anim_name(anim_name)
 				if full != "":
 					anim.get_animation(full).loop_mode = Animation.LOOP_LINEAR if anim_name in ["Idle", "Walking_A", "Walking_B", "Running_A", "Running_B"] else Animation.LOOP_NONE
-		_set_anim("Idle", 0.0)
+		_travel_state("Idle")
 	if camera_rig != null and DisplayServer.get_name() != "headless":
 		camera_rig.set_capture_mouse(true)
 
@@ -128,7 +166,7 @@ func _physics_process(delta: float) -> void:
 		dodge_timer = DODGE_DURATION
 		i_frames = I_FRAMES
 		dodge_cooldown = DODGE_COOLDOWN
-		_set_anim("Dodge_Forward", 0.05)
+		_travel_state("Roll")
 		dodged.emit()
 		AudioDirector.play_ui(&"ui_click", -12.0)
 
@@ -237,22 +275,22 @@ func _update_visual(delta: float, direction: Vector3, sprinting: bool, on_floor:
 	_land_anim_timer = maxf(_land_anim_timer - delta, 0.0)
 
 	if is_dodging:
-		_set_anim("Dodge_Forward", 0.05)
+		_travel_state("Roll")
 	elif not on_floor:
-		_set_anim("Jump_Start" if _jump_anim_timer > 0.0 else "Jump_Idle", 0.1)
+		_travel_state("Jump" if _jump_anim_timer > 0.0 else "Fall")
 	elif _land_anim_timer > 0.0 and horizontal_speed < 1.5:
-		_set_anim("Jump_Land", 0.06)
+		_travel_state("Land")
 	elif horizontal_speed > 0.5:
-		if sprinting and horizontal_speed > WALK_SPEED + 0.6:
-			_set_anim("Running_A", 0.16)
-		else:
-			_set_anim("Walking_A", 0.18)
+		_travel_state("Move")
+		var blend_val: float = clampf((horizontal_speed - WALK_SPEED) / (SPRINT_SPEED - WALK_SPEED), 0.0, 1.0)
+		if anim_tree != null:
+			anim_tree.set("parameters/Move/blend_position", blend_val)
 		_step_accum += horizontal_speed * delta
 		if _step_accum >= STEP_DISTANCE:
 			_step_accum = 0.0
 			AudioDirector.play_footstep(-15.0, 1.25 if sprinting else 1.0)
 	else:
-		_set_anim("Idle", 0.2)
+		_travel_state("Idle")
 
 	if lantern_light != null:
 		var flicker: float = 0.9 + 0.07 * sin(_time * 9.7) + 0.04 * sin(_time * 21.3 + 0.7)
@@ -282,6 +320,21 @@ func respawn() -> void:
 func face_direction(dir: Vector3) -> void:
 	if visual != null and dir.length() > 0.01:
 		visual.rotation.y = atan2(-dir.x, -dir.z)
+
+
+func _make_anim_node(anim_name: String) -> AnimationNodeAnimation:
+	var node := AnimationNodeAnimation.new()
+	node.animation = _anim_name(anim_name)
+	return node
+
+
+func _travel_state(state: String) -> void:
+	if anim_tree == null or state == _current_state:
+		return
+	var playback := anim_tree.get("parameters/playback") as AnimationNodeStateMachinePlayback
+	if playback != null:
+		playback.travel(state)
+		_current_state = state
 
 
 func _set_anim(wanted: String, blend: float) -> void:
