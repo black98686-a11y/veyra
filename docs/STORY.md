@@ -107,3 +107,9 @@ Long ago the Sunken Crown ruled the shore. Five beacons held back the fog. When 
 - The Sunken Crown Spire is a drowned spire rising from the sea, with a beacon puzzle at its crown.
 - The Spire Beacon Puzzle dungeon holds the Spire Crown Warden and four corner beacons.
 - Six new secrets (secret_36..secret_41) add to the epilogue text.
+
+## Stage 16 - Lantern Rest
+- Lantern Rest is a village at the spire base, enduring on broken stone.
+- Five NPCs (Warden Spire, Smith Lantern, Herbalist Tide, Fisher Deep, Elder Lantern) keep the spire's memory.
+- The spire is now a full loop: region, village, dungeon, boss, quests, secrets, fast travel.
+- Six new secrets (secret_42..secret_47) add to the epilogue text.
