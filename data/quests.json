@@ -172,6 +172,22 @@
       {"journal": "Aid the folk of Fruitmere among the lantern trees.", "objectives": [{"id": "aid_orchard", "text": "Aid the orchard folk", "done": false}]},
       {"journal": "Report to Elder Root.", "objectives": [{"id": "report_root", "text": "Report to Elder Root", "done": false}]}
     ], "reward": {"coins": 60}},
+    {"id": "side_terrace_gust", "title": "Between the Gusts", "stages": [
+      {"journal": "Cross the Brine Kiln while the gust tide shifts.", "objectives": [{"id": "shelter_gust", "text": "Shelter from the gust tide", "done": false}]},
+      {"journal": "Return to Warden Brine.", "objectives": [{"id": "report_brine", "text": "Report to Warden Brine", "done": false}]}
+    ], "reward": {"coins": 55, "material": "saltglass", "amount": 2}},
+    {"id": "side_terrace_salt", "title": "Salt Pans", "stages": [
+      {"journal": "Scrape five salt pans on the terraces.", "objectives": [{"id": "scrape_salt", "text": "Scrape 5 salt pans", "done": false}]},
+      {"journal": "Return to Herbalist Sage.", "objectives": [{"id": "return_sage", "text": "Return to Sage", "done": false}]}
+    ], "reward": {"coins": 35, "material": "saltglass", "amount": 2}},
+    {"id": "side_terrace_glass", "title": "Saltglass for Smith Flux", "stages": [
+      {"journal": "Collect three saltglass shards from the terraces.", "objectives": [{"id": "collect_saltglass", "text": "Collect 3 saltglass", "done": false}]},
+      {"journal": "Deliver to Smith Flux.", "objectives": [{"id": "deliver_saltglass", "text": "Deliver saltglass", "done": false}]}
+    ], "reward": {"coins": 45, "material": "saltglass", "amount": 3}},
+    {"id": "side_terrace_favour", "title": "A Terrace Favour", "stages": [
+      {"journal": "Aid the folk of Brinewatch among the salt pans.", "objectives": [{"id": "aid_terrace", "text": "Aid the terrace folk", "done": false}]},
+      {"journal": "Report to Elder Crag.", "objectives": [{"id": "report_crag", "text": "Report to Elder Crag", "done": false}]}
+    ], "reward": {"coins": 60}},
     {"id": "main_finale", "title": "The Last Warden", "stages": [
       {"journal": "The gate at the spire crown is sealed. Kindle all six regions.", "objectives": [{"id": "enter_finale", "text": "Reach the sealed gate", "done": false}]},
       {"journal": "Defeat the Last Warden in the Glass Deep.", "objectives": [{"id": "defeat_last_warden", "text": "Defeat the Last Warden", "done": false}]},
