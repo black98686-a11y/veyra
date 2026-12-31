@@ -76,38 +76,4 @@
       {"journal": "The fen remembers your faction. Aid the fenfolk.", "objectives": [{"id": "aid_fenfolk", "text": "Aid the fenfolk", "done": false}]},
       {"journal": "Report to Elder Reed.", "objectives": [{"id": "report_reed", "text": "Report to Elder Reed", "done": false}]}
     ], "reward": {"coins": 60}},
-    {"id": "side_frost_ice", "title": "Ice Harvest", "stages": [
-      {"journal": "Collect three ice shards from the cracking floor.", "objectives": [{"id": "collect_ice", "text": "Collect 3 ice shards", "done": false}]},
-      {"journal": "Deliver to Smith Ice.", "objectives": [{"id": "deliver_ice", "text": "Deliver shards", "done": false}]}
-    ], "reward": {"coins": 45, "material": "tideglass", "amount": 2}},
-    {"id": "side_frost_herb", "title": "Snowbloom", "stages": [
-      {"journal": "Gather five snowbloom on the shelf.", "objectives": [{"id": "gather_snowbloom", "text": "Gather 5 snowbloom", "done": false}]},
-      {"journal": "Return to Herbalist Snow.", "objectives": [{"id": "return_snowbloom", "text": "Return to Snow", "done": false}]}
-    ], "reward": {"coins": 35, "material": "herb", "amount": 4}},
-    {"id": "side_frost_fish", "title": "Aurora's Catch", "stages": [
-      {"journal": "Catch three frost-fish from the pools.", "objectives": [{"id": "catch_frostfish", "text": "Catch 3 frost-fish", "done": false}]},
-      {"journal": "Return to Fisher Aurora.", "objectives": [{"id": "return_frostfish", "text": "Return to Aurora", "done": false}]}
-    ], "reward": {"coins": 40}},
-    {"id": "side_frost_choice", "title": "A Frozen Favour", "stages": [
-      {"journal": "Choose: free the trapped fisher or take the ice shard.", "objectives": [{"id": "choose_path", "text": "Choose a path", "done": false}]},
-      {"journal": "Report to Elder Glacier.", "objectives": [{"id": "report_glacier", "text": "Report to Elder Glacier", "done": false}]}
-    ], "reward": {"coins": 60}},
-    {"id": "side_drowned_tide", "title": "The Turning Tide", "stages": [
-      {"journal": "Wait for the tide to fall to enter the old canal.", "objectives": [{"id": "wait_tide", "text": "Wait for low tide", "done": false}]},
-      {"journal": "Recover the lost ledger from the canal.", "objectives": [{"id": "recover_ledger", "text": "Recover ledger", "done": false}]},
-      {"journal": "Return to Elder Market.", "objectives": [{"id": "return_market", "text": "Return to Elder Market", "done": false}]}
-    ], "reward": {"coins": 50, "material": "driftwood", "amount": 2}},
-    {"id": "side_drowned_shrine", "title": "Broken Shrines", "stages": [
-      {"journal": "Visit the three broken shrines in the district.", "objectives": [{"id": "visit_shrines", "text": "Visit 3 shrines", "done": false}]},
-      {"journal": "Light a lantern at each shrine.", "objectives": [{"id": "light_shrines", "text": "Light shrines", "done": false}]}
-    ], "reward": {"coins": 40}},
-    {"id": "side_drowned_canal", "title": "Driftwood for Smith Tide", "stages": [
-      {"journal": "Collect three driftwood pieces from the canal.", "objectives": [{"id": "collect_driftwood", "text": "Collect 3 driftwood", "done": false}]},
-      {"journal": "Deliver to Smith Tide.", "objectives": [{"id": "deliver_driftwood", "text": "Deliver driftwood", "done": false}]}
-    ], "reward": {"coins": 45, "material": "tideglass", "amount": 2}},
-    {"id": "side_drowned_market", "title": "A Market Favour", "stages": [
-      {"journal": "Aid the sunken district folk.", "objectives": [{"id": "aid_district", "text": "Aid the district", "done": false}]},
-      {"journal": "Report to Elder Market.", "objectives": [{"id": "report_market", "text": "Report to Elder Market", "done": false}]}
-    ], "reward": {"coins": 60}}
-  ]
-}
+    {"id": "side_frost_ice", "title": "Ice Harvest", "s
