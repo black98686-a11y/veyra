@@ -177,3 +177,24 @@
 - Added two new enemy variants for the spire (SpireGuard, TideWraith) with drop tables and respawn rules, wired into audio hooks via base Enemy class. Added spire_crawler and spire_wisp drop tables to loot_tables.json.
 - Added six secrets (secret_42..secret_47) with story fragments feeding the epilogue bonus.
 - Added tests/round7_test.gd (20 passed): spire loads, village loads, fast travel on world map, quest data present, secret count, enemy scripts, save/load round trip with all six regions unlocked. All existing tests green (script_check 127, smoke 52, round6 29, round5 28, round4 27, round3 26, secrets 90, save 12).
+
+## Stage 17 - Content Growth Round 8 (Endgame) (Done)
+- Added finale quest line "main_finale" with three stages: open the gate at the Spire top, defeat the Last Warden in the Glass Deep, and choose the fate of the crown. Two endings (restore and release) both write to epilogue text.
+- Added locked finale gate at the Spire top that requires all six regions cleared; gate locks/unlocks tested.
+- Added dungeon "The Glass Deep" under the spire: four rooms (Entrance, MirrorChamber, ShardHall, BossRoom), light-and-mirror puzzle, falling-shard hazard, spire-glass loot table.
+- Added boss "The Last Warden": four phases, stagger window, unique drop last_warden_crest, music cue from existing boss track.
+- Added two new enemy variants for the Glass Deep (ShardCrawler, GlassWisp) with drop tables and respawn rules, wired into audio hooks via base Enemy class.
+- Added four secrets (secret_48..secret_51) with story fragments feeding the epilogue.
+- Added game-plus flag to save data: after an ending, the world opens again with enemies stronger and a marker on the world map; old saves load with the flag defaulting to false.
+- Added tests/round8_test.gd (50 passed): finale quest data, gate lock and unlock, both endings, Glass Deep and Last Warden load, secret count, game-plus save/load round trip. All existing tests green (script_check 133, smoke 52, round7 20, round6 29, round5 28, round4 27, round3 26, secrets 96, save 12).
+
+## Stage 18 - Content Growth Round 9 (The Lantern Orchard) (Done)
+- Added region "The Lantern Orchard": a drowned orchard of lantern fruit trees north-east of the Sunken Crown Spire, with flooded rows, glowing fruit, and a safe path from the spire (ORCHARD_PATH). Biome 11, weather weight, terrain patch (ORCHARD_CENTER/HEIGHT/RADIUS). Placed in scenes/world/main_world.tscn via tools/build_scenes.gd and runtime ensure in main_world.gd.
+- Added village "Fruitmere" with five NPCs (Warden Bramble, Smith Cider shop keeper, Herbalist Blossom, Forager Pip, Elder Root) with branching dialogue, plus a fast travel point that unlocks on first arrival and shows on the world map.
+- Added four side quests: side_orchard_fruit (needs the falling-fruit hazard cover), side_orchard_lamps, side_orchard_cider, side_orchard_favour.
+- Added dungeon "The Orchard Vault": four rooms (Entrance, PressRoom, FruitHall, BossRoom), falling lantern-fruit hazard, lanternfruit loot table.
+- Added boss "The Orchard Keeper": three phases, stagger window, unique drop orchard_heart, music cue from the existing boss track, lantern drain.
+- Added six secrets (secret_52..secret_57) with story fragments feeding the epilogue bonus.
+- Added new material lanternfruit (items.json, loot tables, inventory and quest material lists).
+- Added enemy variants BriarCrawler and OrchardWisp with drop tables and respawn rules, wired into audio hooks via the base Enemy class.
+- Added tests/round9_test.gd (56 passed): region, village, dungeon, boss load and phases run, quest data, secret count, new material, enemy scripts, world map fast travel, save/load round trip with all seven regions unlocked. All existing tests green (script_check 140, smoke 52, save 12, secrets 116, round3 26, round4 27, round5 28, round6 29, round7 20, round8 50).
