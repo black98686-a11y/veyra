@@ -1,371 +1,1879 @@
 {
   "elder_maren": {
     "nodes": {
-      "start": {"speaker": "Elder Maren", "text": "Welcome, lantern-bearer. The beacons sleep. Will you wake them?", "choices": [
-        {"text": "Tell me about the beacons.", "next": "beacons"},
-        {"text": "I need help.", "next": "help", "condition": {"quest_active": "main_1"}},
-        {"text": "Farewell.", "next": null}
-      ]},
-      "beacons": {"speaker": "Elder Maren", "text": "Five beacons once lit our shore. The Sunken Crown took them. Kindle them all and the crown surfaces.", "choices": [
-        {"text": "I will try.", "next": "accept", "effects": {"start_quest": "main_1"}},
-        {"text": "Not yet.", "next": null}
-      ]},
-      "accept": {"speaker": "Elder Maren", "text": "Then go. Aurel's Lantern waits on the plateau.", "choices": [{"text": "Farewell.", "next": null}]},
-      "help": {"speaker": "Elder Maren", "text": "Speak to the villagers. They know the roads.", "choices": [{"text": "Thanks.", "next": null}]}
+      "start": {
+        "speaker": "Elder Maren",
+        "text": "Welcome, lantern-bearer. The beacons sleep. Will you wake them?",
+        "choices": [
+          {
+            "text": "Tell me about the beacons.",
+            "next": "beacons"
+          },
+          {
+            "text": "I need help.",
+            "next": "help",
+            "condition": {
+              "quest_active": "main_1"
+            }
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "beacons": {
+        "speaker": "Elder Maren",
+        "text": "Five beacons once lit our shore. The Sunken Crown took them. Kindle them all and the crown surfaces.",
+        "choices": [
+          {
+            "text": "I will try.",
+            "next": "accept",
+            "effects": {
+              "start_quest": "main_1"
+            }
+          },
+          {
+            "text": "Not yet.",
+            "next": null
+          }
+        ]
+      },
+      "accept": {
+        "speaker": "Elder Maren",
+        "text": "Then go. Aurel's Lantern waits on the plateau.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "help": {
+        "speaker": "Elder Maren",
+        "text": "Speak to the villagers. They know the roads.",
+        "choices": [
+          {
+            "text": "Thanks.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "fisher_tom": {
     "nodes": {
-      "start": {"speaker": "Fisher Tom", "text": "The sea is rough today. Need a boat?", "choices": [
-        {"text": "Tell me about the shore.", "next": "shore"},
-        {"text": "Any work?", "next": "work", "effects": {"start_quest": "side_fish"}},
-        {"text": "Goodbye.", "next": null}
-      ]},
-      "shore": {"speaker": "Fisher Tom", "text": "The shore folk and the crown folk never agreed. Pick a side, or stay neutral.", "choices": [{"text": "Interesting.", "next": null}]},
-      "work": {"speaker": "Fisher Tom", "text": "Bring me three fish from the docks.", "choices": [{"text": "Done.", "next": null}]}
+      "start": {
+        "speaker": "Fisher Tom",
+        "text": "The sea is rough today. Need a boat?",
+        "choices": [
+          {
+            "text": "Tell me about the shore.",
+            "next": "shore"
+          },
+          {
+            "text": "Any work?",
+            "next": "work",
+            "effects": {
+              "start_quest": "side_fish"
+            }
+          },
+          {
+            "text": "Goodbye.",
+            "next": null
+          }
+        ]
+      },
+      "shore": {
+        "speaker": "Fisher Tom",
+        "text": "The shore folk and the crown folk never agreed. Pick a side, or stay neutral.",
+        "choices": [
+          {
+            "text": "Interesting.",
+            "next": null
+          }
+        ]
+      },
+      "work": {
+        "speaker": "Fisher Tom",
+        "text": "Bring me three fish from the docks.",
+        "choices": [
+          {
+            "text": "Done.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "blacksmith_ira": {
     "nodes": {
-      "start": {"speaker": "Blacksmith Ira", "text": "Iron and fire. What do you need forged?", "choices": [
-        {"text": "A weapon.", "next": "weapon"},
-        {"text": "Quest?", "next": "quest", "effects": {"start_quest": "side_iron"}},
-        {"text": "Nothing.", "next": null}
-      ]},
-      "weapon": {"speaker": "Blacksmith Ira", "text": "Come back with iron ore. I will forge you a blade.", "choices": [{"text": "Will do.", "next": null}]},
-      "quest": {"speaker": "Blacksmith Ira", "text": "Find me iron ore from the ash ridge.", "choices": [{"text": "On it.", "next": null}]}
+      "start": {
+        "speaker": "Blacksmith Ira",
+        "text": "Iron and fire. What do you need forged?",
+        "choices": [
+          {
+            "text": "A weapon.",
+            "next": "weapon"
+          },
+          {
+            "text": "Quest?",
+            "next": "quest",
+            "effects": {
+              "start_quest": "side_iron"
+            }
+          },
+          {
+            "text": "Nothing.",
+            "next": null
+          }
+        ]
+      },
+      "weapon": {
+        "speaker": "Blacksmith Ira",
+        "text": "Come back with iron ore. I will forge you a blade.",
+        "choices": [
+          {
+            "text": "Will do.",
+            "next": null
+          }
+        ]
+      },
+      "quest": {
+        "speaker": "Blacksmith Ira",
+        "text": "Find me iron ore from the ash ridge.",
+        "choices": [
+          {
+            "text": "On it.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "herbalist_lia": {
     "nodes": {
-      "start": {"speaker": "Herbalist Lia", "text": "The forest hides many herbs. Careful of the fog.", "choices": [
-        {"text": "What herbs?", "next": "herbs"},
-        {"text": "A task?", "next": "task", "effects": {"start_quest": "side_herb"}},
-        {"text": "Bye.", "next": null}
-      ]},
-      "herbs": {"speaker": "Herbalist Lia", "text": "Redcap and moonpetal. Both cure and poison.", "choices": [{"text": "Thanks.", "next": null}]},
-      "task": {"speaker": "Herbalist Lia", "text": "Gather five redcap mushrooms.", "choices": [{"text": "Okay.", "next": null}]}
+      "start": {
+        "speaker": "Herbalist Lia",
+        "text": "The forest hides many herbs. Careful of the fog.",
+        "choices": [
+          {
+            "text": "What herbs?",
+            "next": "herbs"
+          },
+          {
+            "text": "A task?",
+            "next": "task",
+            "effects": {
+              "start_quest": "side_herb"
+            }
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "herbs": {
+        "speaker": "Herbalist Lia",
+        "text": "Redcap and moonpetal. Both cure and poison.",
+        "choices": [
+          {
+            "text": "Thanks.",
+            "next": null
+          }
+        ]
+      },
+      "task": {
+        "speaker": "Herbalist Lia",
+        "text": "Gather five redcap mushrooms.",
+        "choices": [
+          {
+            "text": "Okay.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "guard_captain": {
     "nodes": {
-      "start": {"speaker": "Captain Rook", "text": "State your business, traveller.", "choices": [
-        {"text": "I seek the beacons.", "next": "beacons"},
-        {"text": "Faction?", "next": "faction"},
-        {"text": "Leave.", "next": null}
-      ]},
-      "beacons": {"speaker": "Captain Rook", "text": "The crown folk guard the inner beacons. Earn their trust.", "choices": [{"text": "How?", "next": "trust"}]},
-      "trust": {"speaker": "Captain Rook", "text": "Help the village first. Then we talk.", "choices": [{"text": "Fair.", "next": null}]},
-      "faction": {"speaker": "Captain Rook", "text": "The Shore folk hate the Crown. Choose wisely; it shapes who aids you.", "choices": [{"text": "Understood.", "next": null}]}
+      "start": {
+        "speaker": "Captain Rook",
+        "text": "State your business, traveller.",
+        "choices": [
+          {
+            "text": "I seek the beacons.",
+            "next": "beacons"
+          },
+          {
+            "text": "Faction?",
+            "next": "faction"
+          },
+          {
+            "text": "Leave.",
+            "next": null
+          }
+        ]
+      },
+      "beacons": {
+        "speaker": "Captain Rook",
+        "text": "The crown folk guard the inner beacons. Earn their trust.",
+        "choices": [
+          {
+            "text": "How?",
+            "next": "trust"
+          }
+        ]
+      },
+      "trust": {
+        "speaker": "Captain Rook",
+        "text": "Help the village first. Then we talk.",
+        "choices": [
+          {
+            "text": "Fair.",
+            "next": null
+          }
+        ]
+      },
+      "faction": {
+        "speaker": "Captain Rook",
+        "text": "The Shore folk hate the Crown. Choose wisely; it shapes who aids you.",
+        "choices": [
+          {
+            "text": "Understood.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "merchant_sera": {
     "nodes": {
-      "start": {"speaker": "Merchant Sera", "text": "Coins for goods? Or goods for coins?", "choices": [
-        {"text": "Trade.", "next": "trade"},
-        {"text": "Rumour.", "next": "rumour"},
-        {"text": "Bye.", "next": null}
-      ]},
-      "trade": {"speaker": "Merchant Sera", "text": "Come back when you have lantern fuel to spare.", "choices": [{"text": "Okay.", "next": null}]},
-      "rumour": {"speaker": "Merchant Sera", "text": "The third beacon hides behind a waterfall.", "choices": [{"text": "Thanks.", "next": null, "effects": {"complete_objective": "main_2:find_beac3"}}]}
+      "start": {
+        "speaker": "Merchant Sera",
+        "text": "Coins for goods? Or goods for coins?",
+        "choices": [
+          {
+            "text": "Trade.",
+            "next": "trade"
+          },
+          {
+            "text": "Rumour.",
+            "next": "rumour"
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "trade": {
+        "speaker": "Merchant Sera",
+        "text": "Come back when you have lantern fuel to spare.",
+        "choices": [
+          {
+            "text": "Okay.",
+            "next": null
+          }
+        ]
+      },
+      "rumour": {
+        "speaker": "Merchant Sera",
+        "text": "The third beacon hides behind a waterfall.",
+        "choices": [
+          {
+            "text": "Thanks.",
+            "next": null,
+            "effects": {
+              "complete_objective": "main_2:find_beac3"
+            }
+          }
+        ]
+      }
     }
   },
   "farmer_ed": {
     "nodes": {
-      "start": {"speaker": "Farmer Ed", "text": "Crops are poor this year. Blame the fog.", "choices": [
-        {"text": "Help?", "next": "help", "effects": {"start_quest": "side_farm"}},
-        {"text": "Bye.", "next": null}
-      ]},
-      "help": {"speaker": "Farmer Ed", "text": "Scare the crows from my field.", "choices": [{"text": "Done.", "next": null}]}
+      "start": {
+        "speaker": "Farmer Ed",
+        "text": "Crops are poor this year. Blame the fog.",
+        "choices": [
+          {
+            "text": "Help?",
+            "next": "help",
+            "effects": {
+              "start_quest": "side_farm"
+            }
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "help": {
+        "speaker": "Farmer Ed",
+        "text": "Scare the crows from my field.",
+        "choices": [
+          {
+            "text": "Done.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "weaver_nia": {
     "nodes": {
-      "start": {"speaker": "Weaver Nia", "text": "Thread and patience. That is my craft.", "choices": [
-        {"text": "A task?", "next": "task", "effects": {"start_quest": "side_cloth"}},
-        {"text": "Bye.", "next": null}
-      ]},
-      "task": {"speaker": "Weaver Nia", "text": "Bring me wool from the ridge sheep.", "choices": [{"text": "Will do.", "next": null}]}
+      "start": {
+        "speaker": "Weaver Nia",
+        "text": "Thread and patience. That is my craft.",
+        "choices": [
+          {
+            "text": "A task?",
+            "next": "task",
+            "effects": {
+              "start_quest": "side_cloth"
+            }
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "task": {
+        "speaker": "Weaver Nia",
+        "text": "Bring me wool from the ridge sheep.",
+        "choices": [
+          {
+            "text": "Will do.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "sailor_pete": {
     "nodes": {
-      "start": {"speaker": "Sailor Pete", "text": "The boat is moored but the wind is wrong.", "choices": [
-        {"text": "Sail?", "next": "sail"},
-        {"text": "Bye.", "next": null}
-      ]},
-      "sail": {"speaker": "Sailor Pete", "text": "When the fourth beacon lights, the wind returns.", "choices": [{"text": "Good to know.", "next": null}]}
+      "start": {
+        "speaker": "Sailor Pete",
+        "text": "The boat is moored but the wind is wrong.",
+        "choices": [
+          {
+            "text": "Sail?",
+            "next": "sail"
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "sail": {
+        "speaker": "Sailor Pete",
+        "text": "When the fourth beacon lights, the wind returns.",
+        "choices": [
+          {
+            "text": "Good to know.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "priest_aldric": {
     "nodes": {
-      "start": {"speaker": "Priest Aldric", "text": "The old faith says the crown will rise at dawn.", "choices": [
-        {"text": "Tell me.", "next": "faith"},
-        {"text": "Bye.", "next": null}
-      ]},
-      "faith": {"speaker": "Priest Aldric", "text": "Kindle all five and stand at the shore at dawn. The crown answers.", "choices": [{"text": "I will.", "next": null, "effects": {"start_quest": "main_2"}}]}
+      "start": {
+        "speaker": "Priest Aldric",
+        "text": "The old faith says the crown will rise at dawn.",
+        "choices": [
+          {
+            "text": "Tell me.",
+            "next": "faith"
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "faith": {
+        "speaker": "Priest Aldric",
+        "text": "Kindle all five and stand at the shore at dawn. The crown answers.",
+        "choices": [
+          {
+            "text": "I will.",
+            "next": null,
+            "effects": {
+              "start_quest": "main_2"
+            }
+          }
+        ]
+      }
     }
   },
   "child_mira": {
     "nodes": {
-      "start": {"speaker": "Mira", "text": "Are you the lantern person? Mama says you are brave.", "choices": [
-        {"text": "I try.", "next": "try"},
-        {"text": "Bye.", "next": null}
-      ]},
-      "try": {"speaker": "Mira", "text": "Bring me a flower from the meadow!", "choices": [{"text": "Maybe.", "next": null, "effects": {"start_quest": "side_flower"}}]}
+      "start": {
+        "speaker": "Mira",
+        "text": "Are you the lantern person? Mama says you are brave.",
+        "choices": [
+          {
+            "text": "I try.",
+            "next": "try"
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "try": {
+        "speaker": "Mira",
+        "text": "Bring me a flower from the meadow!",
+        "choices": [
+          {
+            "text": "Maybe.",
+            "next": null,
+            "effects": {
+              "start_quest": "side_flower"
+            }
+          }
+        ]
+      }
     }
   },
   "elder_crown": {
     "nodes": {
-      "start": {"speaker": "Elder Crown", "text": "The crown folk remember. Help us and we help you.", "choices": [
-        {"text": "I choose the Crown.", "next": "choose", "effects": {"faction": "crown", "faction_value": 2}},
-        {"text": "I choose the Shore.", "next": "choose2", "effects": {"faction": "shore", "faction_value": 2}},
-        {"text": "Not yet.", "next": null}
-      ]},
-      "choose": {"speaker": "Elder Crown", "text": "Then the inner beacons are yours.", "choices": [{"text": "Thanks.", "next": null}]},
-      "choose2": {"speaker": "Elder Crown", "text": "The Shore folk will hear of this.", "choices": [{"text": "Fine.", "next": null}]}
+      "start": {
+        "speaker": "Elder Crown",
+        "text": "The crown folk remember. Help us and we help you.",
+        "choices": [
+          {
+            "text": "I choose the Crown.",
+            "next": "choose",
+            "effects": {
+              "faction": "crown",
+              "faction_value": 2
+            }
+          },
+          {
+            "text": "I choose the Shore.",
+            "next": "choose2",
+            "effects": {
+              "faction": "shore",
+              "faction_value": 2
+            }
+          },
+          {
+            "text": "Not yet.",
+            "next": null
+          }
+        ]
+      },
+      "choose": {
+        "speaker": "Elder Crown",
+        "text": "Then the inner beacons are yours.",
+        "choices": [
+          {
+            "text": "Thanks.",
+            "next": null
+          }
+        ]
+      },
+      "choose2": {
+        "speaker": "Elder Crown",
+        "text": "The Shore folk will hear of this.",
+        "choices": [
+          {
+            "text": "Fine.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "reed_warden": {
     "nodes": {
-      "start": {"speaker": "Warden Reed", "text": "The fen is treacherous. Watch the mist bridges.", "choices": [
-        {"text": "Tell me of the fen.", "next": "fen"},
-        {"text": "Safe path?", "next": "path"},
-        {"text": "Farewell.", "next": null}
-      ]},
-      "fen": {"speaker": "Warden Reed", "text": "Mirror water hides deep pools. The reeds mark the safe ground.", "choices": [
-        {"text": "And the mist bridges?", "next": "bridges"},
-        {"text": "Thanks.", "next": null}
-      ]},
-      "bridges": {"speaker": "Warden Reed", "text": "Thin paths of light. Step where the lilies float.", "choices": [{"text": "I understand.", "next": null}]},
-      "path": {"speaker": "Warden Reed", "text": "Follow the reed line south. It leads to Reedwater.", "choices": [{"text": "Good.", "next": null}]}
+      "start": {
+        "speaker": "Warden Reed",
+        "text": "The fen is treacherous. Watch the mist bridges.",
+        "choices": [
+          {
+            "text": "Tell me of the fen.",
+            "next": "fen"
+          },
+          {
+            "text": "Safe path?",
+            "next": "path"
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "fen": {
+        "speaker": "Warden Reed",
+        "text": "Mirror water hides deep pools. The reeds mark the safe ground.",
+        "choices": [
+          {
+            "text": "And the mist bridges?",
+            "next": "bridges"
+          },
+          {
+            "text": "Thanks.",
+            "next": null
+          }
+        ]
+      },
+      "bridges": {
+        "speaker": "Warden Reed",
+        "text": "Thin paths of light. Step where the lilies float.",
+        "choices": [
+          {
+            "text": "I understand.",
+            "next": null
+          }
+        ]
+      },
+      "path": {
+        "speaker": "Warden Reed",
+        "text": "Follow the reed line south. It leads to Reedwater.",
+        "choices": [
+          {
+            "text": "Good.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "lily_keeper": {
     "nodes": {
-      "start": {"speaker": "Lily Keeper", "text": "Lantern-lilies light the dark water. Need supplies?", "choices": [
-        {"text": "Trade.", "next": "trade"},
-        {"text": "A quest?", "next": "quest", "effects": {"start_quest": "side_lily"}},
-        {"text": "Bye.", "next": null}
-      ]},
-      "trade": {"speaker": "Lily Keeper", "text": "I sell fuel and lily extract. Bring coins.", "choices": [{"text": "Okay.", "next": null}]},
-      "quest": {"speaker": "Lily Keeper", "text": "Gather five lantern-lilies from the fen.", "choices": [{"text": "On it.", "next": null}]}
+      "start": {
+        "speaker": "Lily Keeper",
+        "text": "Lantern-lilies light the dark water. Need supplies?",
+        "choices": [
+          {
+            "text": "Trade.",
+            "next": "trade"
+          },
+          {
+            "text": "A quest?",
+            "next": "quest",
+            "effects": {
+              "start_quest": "side_lily"
+            }
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "trade": {
+        "speaker": "Lily Keeper",
+        "text": "I sell fuel and lily extract. Bring coins.",
+        "choices": [
+          {
+            "text": "Okay.",
+            "next": null
+          }
+        ]
+      },
+      "quest": {
+        "speaker": "Lily Keeper",
+        "text": "Gather five lantern-lilies from the fen.",
+        "choices": [
+          {
+            "text": "On it.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "fen_herbalist": {
     "nodes": {
-      "start": {"speaker": "Fen Herbalist", "text": "The fen grows strange herbs. Some heal, some drown.", "choices": [
-        {"text": "Tell me more.", "next": "herbs"},
-        {"text": "A task?", "next": "task", "effects": {"start_quest": "side_fen_herb"}},
-        {"text": "Bye.", "next": null}
-      ]},
-      "herbs": {"speaker": "Fen Herbalist", "text": "Fenwort cures fever. Bogshade kills. Know the difference.", "choices": [{"text": "I will.", "next": null}]},
-      "task": {"speaker": "Fen Herbalist", "text": "Bring me three fenwort stems.", "choices": [{"text": "Done.", "next": null}]}
+      "start": {
+        "speaker": "Fen Herbalist",
+        "text": "The fen grows strange herbs. Some heal, some drown.",
+        "choices": [
+          {
+            "text": "Tell me more.",
+            "next": "herbs"
+          },
+          {
+            "text": "A task?",
+            "next": "task",
+            "effects": {
+              "start_quest": "side_fen_herb"
+            }
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "herbs": {
+        "speaker": "Fen Herbalist",
+        "text": "Fenwort cures fever. Bogshade kills. Know the difference.",
+        "choices": [
+          {
+            "text": "I will.",
+            "next": null
+          }
+        ]
+      },
+      "task": {
+        "speaker": "Fen Herbalist",
+        "text": "Bring me three fenwort stems.",
+        "choices": [
+          {
+            "text": "Done.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "mist_fisher": {
     "nodes": {
-      "start": {"speaker": "Mist Fisher", "text": "The mist hides fish and worse. Careful out there.", "choices": [
-        {"text": "Worse?", "next": "worse"},
-        {"text": "Work?", "next": "work", "effects": {"start_quest": "side_fen_fish"}},
-        {"text": "Bye.", "next": null}
-      ]},
-      "worse": {"speaker": "Mist Fisher", "text": "The Fen Widow. She drags travellers under.", "choices": [{"text": "I will face her.", "next": null}]},
-      "work": {"speaker": "Mist Fisher", "text": "Catch three mist-fish from the pools.", "choices": [{"text": "On it.", "next": null}]}
+      "start": {
+        "speaker": "Mist Fisher",
+        "text": "The mist hides fish and worse. Careful out there.",
+        "choices": [
+          {
+            "text": "Worse?",
+            "next": "worse"
+          },
+          {
+            "text": "Work?",
+            "next": "work",
+            "effects": {
+              "start_quest": "side_fen_fish"
+            }
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "worse": {
+        "speaker": "Mist Fisher",
+        "text": "The Fen Widow. She drags travellers under.",
+        "choices": [
+          {
+            "text": "I will face her.",
+            "next": null
+          }
+        ]
+      },
+      "work": {
+        "speaker": "Mist Fisher",
+        "text": "Catch three mist-fish from the pools.",
+        "choices": [
+          {
+            "text": "On it.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "elder_reed": {
     "nodes": {
-      "start": {"speaker": "Elder Reed", "text": "Reedwater endures. The fen tests all who enter.", "choices": [
-        {"text": "Tell me of the Fen Widow.", "next": "widow"},
-        {"text": "Faction?", "next": "faction", "condition": {"faction": "crown"}},
-        {"text": "Farewell.", "next": null}
-      ]},
-      "widow": {"speaker": "Elder Reed", "text": "She was once a guardian. Now she drowns the lost.", "choices": [{"text": "I will free her.", "next": "quest", "effects": {"start_quest": "main_fen"}}]},
-      "quest": {"speaker": "Elder Reed", "text": "Enter the Mirror Hollow and end her sorrow.", "choices": [{"text": "I will.", "next": null}]},
-      "faction": {"speaker": "Elder Reed", "text": "The Crown folk aided us. We remember.", "choices": [{"text": "Good.", "next": null}]}
+      "start": {
+        "speaker": "Elder Reed",
+        "text": "Reedwater endures. The fen tests all who enter.",
+        "choices": [
+          {
+            "text": "Tell me of the Fen Widow.",
+            "next": "widow"
+          },
+          {
+            "text": "Faction?",
+            "next": "faction",
+            "condition": {
+              "faction": "crown"
+            }
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "widow": {
+        "speaker": "Elder Reed",
+        "text": "She was once a guardian. Now she drowns the lost.",
+        "choices": [
+          {
+            "text": "I will free her.",
+            "next": "quest",
+            "effects": {
+              "start_quest": "main_fen"
+            }
+          }
+        ]
+      },
+      "quest": {
+        "speaker": "Elder Reed",
+        "text": "Enter the Mirror Hollow and end her sorrow.",
+        "choices": [
+          {
+            "text": "I will.",
+            "next": null
+          }
+        ]
+      },
+      "faction": {
+        "speaker": "Elder Reed",
+        "text": "The Crown folk aided us. We remember.",
+        "choices": [
+          {
+            "text": "Good.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "warden_frost": {
     "nodes": {
-      "start": {"speaker": "Warden Frost", "text": "The shelf is cold and treacherous. Watch the cracking ice.", "choices": [
-        {"text": "Tell me of the shelf.", "next": "shelf"},
-        {"text": "Safe path?", "next": "path"},
-        {"text": "Farewell.", "next": null}
-      ]},
-      "shelf": {"speaker": "Warden Frost", "text": "Blue ice cliffs and a frozen waterfall. The ice-breaker wreck lies half sunk.", "choices": [
-        {"text": "And the thin ice?", "next": "thin"},
-        {"text": "Thanks.", "next": null}
-      ]},
-      "thin": {"speaker": "Warden Frost", "text": "It cracks when you run. Walk slow or fall through.", "choices": [{"text": "I understand.", "next": null}]},
-      "path": {"speaker": "Warden Frost", "text": "Follow the reed line east from the fen. It leads to Hearthstone.", "choices": [{"text": "Good.", "next": null}]}
+      "start": {
+        "speaker": "Warden Frost",
+        "text": "The shelf is cold and treacherous. Watch the cracking ice.",
+        "choices": [
+          {
+            "text": "Tell me of the shelf.",
+            "next": "shelf"
+          },
+          {
+            "text": "Safe path?",
+            "next": "path"
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "shelf": {
+        "speaker": "Warden Frost",
+        "text": "Blue ice cliffs and a frozen waterfall. The ice-breaker wreck lies half sunk.",
+        "choices": [
+          {
+            "text": "And the thin ice?",
+            "next": "thin"
+          },
+          {
+            "text": "Thanks.",
+            "next": null
+          }
+        ]
+      },
+      "thin": {
+        "speaker": "Warden Frost",
+        "text": "It cracks when you run. Walk slow or fall through.",
+        "choices": [
+          {
+            "text": "I understand.",
+            "next": null
+          }
+        ]
+      },
+      "path": {
+        "speaker": "Warden Frost",
+        "text": "Follow the reed line east from the fen. It leads to Hearthstone.",
+        "choices": [
+          {
+            "text": "Good.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "smith_ice": {
     "nodes": {
-      "start": {"speaker": "Smith Ice", "text": "Cold forges strong steel. Need gear?", "choices": [
-        {"text": "Trade.", "next": "trade"},
-        {"text": "A quest?", "next": "quest", "effects": {"start_quest": "side_frost_ice"}},
-        {"text": "Bye.", "next": null}
-      ]},
-      "trade": {"speaker": "Smith Ice", "text": "Bring ice shards and I will forge cold steel.", "choices": [{"text": "Okay.", "next": null}]},
-      "quest": {"speaker": "Smith Ice", "text": "Collect three ice shards from the cracking floor.", "choices": [{"text": "On it.", "next": null}]}
+      "start": {
+        "speaker": "Smith Ice",
+        "text": "Cold forges strong steel. Need gear?",
+        "choices": [
+          {
+            "text": "Trade.",
+            "next": "trade"
+          },
+          {
+            "text": "A quest?",
+            "next": "quest",
+            "effects": {
+              "start_quest": "side_frost_ice"
+            }
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "trade": {
+        "speaker": "Smith Ice",
+        "text": "Bring ice shards and I will forge cold steel.",
+        "choices": [
+          {
+            "text": "Okay.",
+            "next": null
+          }
+        ]
+      },
+      "quest": {
+        "speaker": "Smith Ice",
+        "text": "Collect three ice shards from the cracking floor.",
+        "choices": [
+          {
+            "text": "On it.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "herbalist_snow": {
     "nodes": {
-      "start": {"speaker": "Herbalist Snow", "text": "Snowbloom only grows on the high shelf. Careful of the cold.", "choices": [
-        {"text": "Tell me more.", "next": "herbs"},
-        {"text": "A task?", "next": "task", "effects": {"start_quest": "side_frost_herb"}},
-        {"text": "Bye.", "next": null}
-      ]},
-      "herbs": {"speaker": "Herbalist Snow", "text": "Snowbloom warms the blood. Bogfrost kills. Know the difference.", "choices": [{"text": "I will.", "next": null}]},
-      "task": {"speaker": "Herbalist Snow", "text": "Gather five snowbloom on the shelf.", "choices": [{"text": "Done.", "next": null}]}
+      "start": {
+        "speaker": "Herbalist Snow",
+        "text": "Snowbloom only grows on the high shelf. Careful of the cold.",
+        "choices": [
+          {
+            "text": "Tell me more.",
+            "next": "herbs"
+          },
+          {
+            "text": "A task?",
+            "next": "task",
+            "effects": {
+              "start_quest": "side_frost_herb"
+            }
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "herbs": {
+        "speaker": "Herbalist Snow",
+        "text": "Snowbloom warms the blood. Bogfrost kills. Know the difference.",
+        "choices": [
+          {
+            "text": "I will.",
+            "next": null
+          }
+        ]
+      },
+      "task": {
+        "speaker": "Herbalist Snow",
+        "text": "Gather five snowbloom on the shelf.",
+        "choices": [
+          {
+            "text": "Done.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "fisher_aurora": {
     "nodes": {
-      "start": {"speaker": "Fisher Aurora", "text": "The frost-fish bite only at dawn. The ice is thin out there.", "choices": [
-        {"text": "Worse?", "next": "worse"},
-        {"text": "Work?", "next": "work", "effects": {"start_quest": "side_frost_fish"}},
-        {"text": "Bye.", "next": null}
-      ]},
-      "worse": {"speaker": "Fisher Aurora", "text": "The Hoarfrost Chorister. She sings travellers into the ice.", "choices": [{"text": "I will face her.", "next": null}]},
-      "work": {"speaker": "Fisher Aurora", "text": "Catch three frost-fish from the pools.", "choices": [{"text": "On it.", "next": null}]}
+      "start": {
+        "speaker": "Fisher Aurora",
+        "text": "The frost-fish bite only at dawn. The ice is thin out there.",
+        "choices": [
+          {
+            "text": "Worse?",
+            "next": "worse"
+          },
+          {
+            "text": "Work?",
+            "next": "work",
+            "effects": {
+              "start_quest": "side_frost_fish"
+            }
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "worse": {
+        "speaker": "Fisher Aurora",
+        "text": "The Hoarfrost Chorister. She sings travellers into the ice.",
+        "choices": [
+          {
+            "text": "I will face her.",
+            "next": null
+          }
+        ]
+      },
+      "work": {
+        "speaker": "Fisher Aurora",
+        "text": "Catch three frost-fish from the pools.",
+        "choices": [
+          {
+            "text": "On it.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "elder_glacier": {
     "nodes": {
-      "start": {"speaker": "Elder Glacier", "text": "Hearthstone endures. The shelf tests all who enter.", "choices": [
-        {"text": "Tell me of the Chorister.", "next": "chorister"},
-        {"text": "A frozen favour?", "next": "favour", "effects": {"start_quest": "side_frost_choice"}},
-        {"text": "Farewell.", "next": null}
-      ]},
-      "chorister": {"speaker": "Elder Glacier", "text": "She was once a guardian. Now she freezes the lost.", "choices": [{"text": "I will free her.", "next": "quest"}]},
-      "quest": {"speaker": "Elder Glacier", "text": "Enter the Icebound Vault and end her sorrow.", "choices": [{"text": "I will.", "next": null}]},
-      "favour": {"speaker": "Elder Glacier", "text": "A fisher is trapped under the ice. Free him, or take the shard he guards. Choose.", "choices": [
-        {"text": "Free the fisher.", "next": "free", "effects": {"quest_branch": "side_frost_choice:free"}},
-        {"text": "Take the shard.", "next": "shard", "effects": {"quest_branch": "side_frost_choice:shard"}}
-      ]},
-      "free": {"speaker": "Elder Glacier", "text": "You have a kind heart. The shelf remembers.", "choices": [{"text": "Good.", "next": null}]},
-      "shard": {"speaker": "Elder Glacier", "text": "Power over mercy. The shelf remembers too.", "choices": [{"text": "Fine.", "next": null}]}
+      "start": {
+        "speaker": "Elder Glacier",
+        "text": "Hearthstone endures. The shelf tests all who enter.",
+        "choices": [
+          {
+            "text": "Tell me of the Chorister.",
+            "next": "chorister"
+          },
+          {
+            "text": "A frozen favour?",
+            "next": "favour",
+            "effects": {
+              "start_quest": "side_frost_choice"
+            }
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "chorister": {
+        "speaker": "Elder Glacier",
+        "text": "She was once a guardian. Now she freezes the lost.",
+        "choices": [
+          {
+            "text": "I will free her.",
+            "next": "quest"
+          }
+        ]
+      },
+      "quest": {
+        "speaker": "Elder Glacier",
+        "text": "Enter the Icebound Vault and end her sorrow.",
+        "choices": [
+          {
+            "text": "I will.",
+            "next": null
+          }
+        ]
+      },
+      "favour": {
+        "speaker": "Elder Glacier",
+        "text": "A fisher is trapped under the ice. Free him, or take the shard he guards. Choose.",
+        "choices": [
+          {
+            "text": "Free the fisher.",
+            "next": "free",
+            "effects": {
+              "quest_branch": "side_frost_choice:free"
+            }
+          },
+          {
+            "text": "Take the shard.",
+            "next": "shard",
+            "effects": {
+              "quest_branch": "side_frost_choice:shard"
+            }
+          }
+        ]
+      },
+      "free": {
+        "speaker": "Elder Glacier",
+        "text": "You have a kind heart. The shelf remembers.",
+        "choices": [
+          {
+            "text": "Good.",
+            "next": null
+          }
+        ]
+      },
+      "shard": {
+        "speaker": "Elder Glacier",
+        "text": "Power over mercy. The shelf remembers too.",
+        "choices": [
+          {
+            "text": "Fine.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "warden_salt": {
     "nodes": {
-      "start": {"speaker": "Warden Salt", "text": "The district is half sunk. Watch the rising tide.", "choices": [
-        {"text": "Tell me of the market.", "next": "market"},
-        {"text": "Safe roofs?", "next": "roofs"},
-        {"text": "Farewell.", "next": null}
-      ]},
-      "market": {"speaker": "Warden Salt", "text": "Broken arcades and shrines. The tide comes and goes on a timer.", "choices": [
-        {"text": "And the canal?", "next": "canal"},
-        {"text": "Thanks.", "next": null}
-      ]},
-      "canal": {"speaker": "Warden Salt", "text": "The tidal canal floods at high tide. Cross only at low tide.", "choices": [{"text": "I understand.", "next": null}]},
-      "roofs": {"speaker": "Warden Salt", "text": "The safe roofs link the district. Step where the stone is dry.", "choices": [{"text": "Good.", "next": null}]}
+      "start": {
+        "speaker": "Warden Salt",
+        "text": "The district is half sunk. Watch the rising tide.",
+        "choices": [
+          {
+            "text": "Tell me of the market.",
+            "next": "market"
+          },
+          {
+            "text": "Safe roofs?",
+            "next": "roofs"
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "market": {
+        "speaker": "Warden Salt",
+        "text": "Broken arcades and shrines. The tide comes and goes on a timer.",
+        "choices": [
+          {
+            "text": "And the canal?",
+            "next": "canal"
+          },
+          {
+            "text": "Thanks.",
+            "next": null
+          }
+        ]
+      },
+      "canal": {
+        "speaker": "Warden Salt",
+        "text": "The tidal canal floods at high tide. Cross only at low tide.",
+        "choices": [
+          {
+            "text": "I understand.",
+            "next": null
+          }
+        ]
+      },
+      "roofs": {
+        "speaker": "Warden Salt",
+        "text": "The safe roofs link the district. Step where the stone is dry.",
+        "choices": [
+          {
+            "text": "Good.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "smith_tide": {
     "nodes": {
-      "start": {"speaker": "Smith Tide", "text": "Salt and iron. What do you need forged?", "choices": [
-        {"text": "Trade.", "next": "trade"},
-        {"text": "A quest?", "next": "quest", "effects": {"start_quest": "side_drowned_canal"}},
-        {"text": "Bye.", "next": null}
-      ]},
-      "trade": {"speaker": "Smith Tide", "text": "Bring driftwood and I will forge tide steel.", "choices": [{"text": "Okay.", "next": null}]},
-      "quest": {"speaker": "Smith Tide", "text": "Collect three driftwood pieces from the canal.", "choices": [{"text": "On it.", "next": null}]}
+      "start": {
+        "speaker": "Smith Tide",
+        "text": "Salt and iron. What do you need forged?",
+        "choices": [
+          {
+            "text": "Trade.",
+            "next": "trade"
+          },
+          {
+            "text": "A quest?",
+            "next": "quest",
+            "effects": {
+              "start_quest": "side_drowned_canal"
+            }
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "trade": {
+        "speaker": "Smith Tide",
+        "text": "Bring driftwood and I will forge tide steel.",
+        "choices": [
+          {
+            "text": "Okay.",
+            "next": null
+          }
+        ]
+      },
+      "quest": {
+        "speaker": "Smith Tide",
+        "text": "Collect three driftwood pieces from the canal.",
+        "choices": [
+          {
+            "text": "On it.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "herbalist_drift": {
     "nodes": {
-      "start": {"speaker": "Herbalist Drift", "text": "The district grows salt herbs. Some heal, some sting.", "choices": [
-        {"text": "Tell me more.", "next": "herbs"},
-        {"text": "A task?", "next": "task", "effects": {"start_quest": "side_drowned_shrine"}},
-        {"text": "Bye.", "next": null}
-      ]},
-      "herbs": {"speaker": "Herbalist Drift", "text": "Saltbloom soothes. Brineburn blisters. Know the difference.", "choices": [{"text": "I will.", "next": null}]},
-      "task": {"speaker": "Herbalist Drift", "text": "Visit the three broken shrines in the district.", "choices": [{"text": "Done.", "next": null}]}
+      "start": {
+        "speaker": "Herbalist Drift",
+        "text": "The district grows salt herbs. Some heal, some sting.",
+        "choices": [
+          {
+            "text": "Tell me more.",
+            "next": "herbs"
+          },
+          {
+            "text": "A task?",
+            "next": "task",
+            "effects": {
+              "start_quest": "side_drowned_shrine"
+            }
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "herbs": {
+        "speaker": "Herbalist Drift",
+        "text": "Saltbloom soothes. Brineburn blisters. Know the difference.",
+        "choices": [
+          {
+            "text": "I will.",
+            "next": null
+          }
+        ]
+      },
+      "task": {
+        "speaker": "Herbalist Drift",
+        "text": "Visit the three broken shrines in the district.",
+        "choices": [
+          {
+            "text": "Done.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "fisher_canal": {
     "nodes": {
-      "start": {"speaker": "Fisher Canal", "text": "The canal hides fish and worse. Careful at high tide.", "choices": [
-        {"text": "Worse?", "next": "worse"},
-        {"text": "Work?", "next": "work", "effects": {"start_quest": "side_drowned_tide"}},
-        {"text": "Bye.", "next": null}
-      ]},
-      "worse": {"speaker": "Fisher Canal", "text": "The Harbour Serpent. She coils in the deep water.", "choices": [{"text": "I will face her.", "next": null}]},
-      "work": {"speaker": "Fisher Canal", "text": "Wait for the tide to fall, then recover the lost ledger.", "choices": [{"text": "On it.", "next": null}]}
+      "start": {
+        "speaker": "Fisher Canal",
+        "text": "The canal hides fish and worse. Careful at high tide.",
+        "choices": [
+          {
+            "text": "Worse?",
+            "next": "worse"
+          },
+          {
+            "text": "Work?",
+            "next": "work",
+            "effects": {
+              "start_quest": "side_drowned_tide"
+            }
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "worse": {
+        "speaker": "Fisher Canal",
+        "text": "The Harbour Serpent. She coils in the deep water.",
+        "choices": [
+          {
+            "text": "I will face her.",
+            "next": null
+          }
+        ]
+      },
+      "work": {
+        "speaker": "Fisher Canal",
+        "text": "Wait for the tide to fall, then recover the lost ledger.",
+        "choices": [
+          {
+            "text": "On it.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "elder_market": {
     "nodes": {
-      "start": {"speaker": "Elder Market", "text": "Saltgate endures. The district tests all who enter.", "choices": [
-        {"text": "Tell me of the Serpent.", "next": "serpent"},
-        {"text": "A market favour?", "next": "favour", "effects": {"start_quest": "side_drowned_market"}},
-        {"text": "Farewell.", "next": null}
-      ]},
-      "serpent": {"speaker": "Elder Market", "text": "She was once a guardian. Now she coils in the deep.", "choices": [{"text": "I will free her.", "next": "quest"}]},
-      "quest": {"speaker": "Elder Market", "text": "Enter the Tide Vault and end her sorrow.", "choices": [{"text": "I will.", "next": null}]},
-      "favour": {"speaker": "Elder Market", "text": "Aid the sunken district folk. Report back when done.", "choices": [{"text": "Done.", "next": null}]}
+      "start": {
+        "speaker": "Elder Market",
+        "text": "Saltgate endures. The district tests all who enter.",
+        "choices": [
+          {
+            "text": "Tell me of the Serpent.",
+            "next": "serpent"
+          },
+          {
+            "text": "A market favour?",
+            "next": "favour",
+            "effects": {
+              "start_quest": "side_drowned_market"
+            }
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "serpent": {
+        "speaker": "Elder Market",
+        "text": "She was once a guardian. Now she coils in the deep.",
+        "choices": [
+          {
+            "text": "I will free her.",
+            "next": "quest"
+          }
+        ]
+      },
+      "quest": {
+        "speaker": "Elder Market",
+        "text": "Enter the Tide Vault and end her sorrow.",
+        "choices": [
+          {
+            "text": "I will.",
+            "next": null
+          }
+        ]
+      },
+      "favour": {
+        "speaker": "Elder Market",
+        "text": "Aid the sunken district folk. Report back when done.",
+        "choices": [
+          {
+            "text": "Done.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "warden_gale": {
     "nodes": {
-      "start": {"speaker": "Warden Gale", "text": "The steppe hums with storm light. Watch the sky.", "choices": [
-        {"text": "Tell me of the steppe.", "next": "steppe"},
-        {"text": "A task?", "next": "task", "effects": {"start_quest": "side_thunder_camp"}},
-        {"text": "Farewell.", "next": null}
-      ]},
-      "steppe": {"speaker": "Warden Gale", "text": "Windcall endures on open ground. The stones remember the first thunder.", "choices": [{"text": "I will be careful.", "next": null}]},
-      "task": {"speaker": "Warden Gale", "text": "Aid the nomad camp folk. Report back when done.", "choices": [{"text": "Done.", "next": null}]}
+      "start": {
+        "speaker": "Warden Gale",
+        "text": "The steppe hums with storm light. Watch the sky.",
+        "choices": [
+          {
+            "text": "Tell me of the steppe.",
+            "next": "steppe"
+          },
+          {
+            "text": "A task?",
+            "next": "task",
+            "effects": {
+              "start_quest": "side_thunder_camp"
+            }
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "steppe": {
+        "speaker": "Warden Gale",
+        "text": "Windcall endures on open ground. The stones remember the first thunder.",
+        "choices": [
+          {
+            "text": "I will be careful.",
+            "next": null
+          }
+        ]
+      },
+      "task": {
+        "speaker": "Warden Gale",
+        "text": "Aid the nomad camp folk. Report back when done.",
+        "choices": [
+          {
+            "text": "Done.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "smith_bolt": {
     "nodes": {
-      "start": {"speaker": "Smith Bolt", "text": "I forge storm glass into tools. Need shards?", "choices": [
-        {"text": "Tell me more.", "next": "more"},
-        {"text": "A task?", "next": "task", "effects": {"start_quest": "side_thunder_glass"}},
-        {"text": "Bye.", "next": null}
-      ]},
-      "more": {"speaker": "Smith Bolt", "text": "Trade me storm glass for tools and steel.", "choices": [{"text": "I will.", "next": null}]},
-      "task": {"speaker": "Smith Bolt", "text": "Collect three storm glass shards from the crater.", "choices": [{"text": "On it.", "next": null}]}
+      "start": {
+        "speaker": "Smith Bolt",
+        "text": "I forge storm glass into tools. Need shards?",
+        "choices": [
+          {
+            "text": "Tell me more.",
+            "next": "more"
+          },
+          {
+            "text": "A task?",
+            "next": "task",
+            "effects": {
+              "start_quest": "side_thunder_glass"
+            }
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "more": {
+        "speaker": "Smith Bolt",
+        "text": "Trade me storm glass for tools and steel.",
+        "choices": [
+          {
+            "text": "I will.",
+            "next": null
+          }
+        ]
+      },
+      "task": {
+        "speaker": "Smith Bolt",
+        "text": "Collect three storm glass shards from the crater.",
+        "choices": [
+          {
+            "text": "On it.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "herbalist_spark": {
     "nodes": {
-      "start": {"speaker": "Herbalist Spark", "text": "The steppe grows storm herbs. Some heal, some sting.", "choices": [
-        {"text": "Tell me more.", "next": "herbs"},
-        {"text": "Bye.", "next": null}
-      ]},
-      "herbs": {"speaker": "Herbalist Spark", "text": "Stormbloom soothes. Thundercap bites.", "choices": [{"text": "I will remember.", "next": null}]}
+      "start": {
+        "speaker": "Herbalist Spark",
+        "text": "The steppe grows storm herbs. Some heal, some sting.",
+        "choices": [
+          {
+            "text": "Tell me more.",
+            "next": "herbs"
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "herbs": {
+        "speaker": "Herbalist Spark",
+        "text": "Stormbloom soothes. Thundercap bites.",
+        "choices": [
+          {
+            "text": "I will remember.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "fisher_thunder": {
     "nodes": {
-      "start": {"speaker": "Fisher Thunder", "text": "The ponds hold storm-fish. Careful at high tide.", "choices": [
-        {"text": "Storm-fish?", "next": "fish"},
-        {"text": "Bye.", "next": null}
-      ]},
-      "fish": {"speaker": "Fisher Thunder", "text": "They bite when lightning strikes.", "choices": [{"text": "I will try.", "next": null}]}
+      "start": {
+        "speaker": "Fisher Thunder",
+        "text": "The ponds hold storm-fish. Careful at high tide.",
+        "choices": [
+          {
+            "text": "Storm-fish?",
+            "next": "fish"
+          },
+          {
+            "text": "Bye.",
+            "next": null
+          }
+        ]
+      },
+      "fish": {
+        "speaker": "Fisher Thunder",
+        "text": "They bite when lightning strikes.",
+        "choices": [
+          {
+            "text": "I will try.",
+            "next": null
+          }
+        ]
+      }
     }
   },
   "elder_steppe": {
     "nodes": {
-      "start": {"speaker": "Elder Steppe", "text": "Windcall endures. The steppe tests all who enter.", "choices": [
-        {"text": "Tell me of the Herald.", "next": "herald"},
-        {"text": "A storm favour?", "next": "favour", "effects": {"start_quest": "side_thunder_storm"}},
-        {"text": "Farewell.", "next": null}
-      ]},
-      "herald": {"speaker": "Elder Steppe", "text": "She was once a guardian. Now she calls the storm.", "choices": [{"text": "I will face her.", "next": "quest"}]},
-      "quest": {"speaker": "Elder Steppe", "text": "Enter the Storm Cathedral and end her sorrow.", "choices": [{"text": "I will.", "next": null}]},
-      "favour": {"speaker": "Elder Steppe", "text": "Wait for the lightning window, then recover the storm shard.", "choices": [{"text": "On it.", "next": null}]}
+      "start": {
+        "speaker": "Elder Steppe",
+        "text": "Windcall endures. The steppe tests all who enter.",
+        "choices": [
+          {
+            "text": "Tell me of the Herald.",
+            "next": "herald"
+          },
+          {
+            "text": "A storm favour?",
+            "next": "favour",
+            "effects": {
+              "start_quest": "side_thunder_storm"
+            }
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "herald": {
+        "speaker": "Elder Steppe",
+        "text": "She was once a guardian. Now she calls the storm.",
+        "choices": [
+          {
+            "text": "I will face her.",
+            "next": "quest"
+          }
+        ]
+      },
+      "quest": {
+        "speaker": "Elder Steppe",
+        "text": "Enter the Storm Cathedral and end her sorrow.",
+        "choices": [
+          {
+            "text": "I will.",
+            "next": null
+          }
+        ]
+      },
+      "favour": {
+        "speaker": "Elder Steppe",
+        "text": "Wait for the lightning window, then recover the storm shard.",
+        "choices": [
+          {
+            "text": "On it.",
+            "next": null
+          }
+        ]
+      }
     }
   },
-  "warden_spire": {"nodes":{"start":{"speaker":"Warden Spire","text":"Lantern Rest endures at the spire base. Watch the tide.","choices":[{"text":"Tell me of the spire.","next":"spire"},{"text":"A task?","next":"task","effects":{"start_quest":"side_spire_lantern"}},{"text":"Farewell.","next":null}]},"spire":{"speaker":"Warden Spire","text":"The spire sank, but its crown remains. Beacon light reaches the deep.","choices":[{"text":"Back.","next":"start"}]},"task":{"speaker":"Warden Spire","text":"Light the rest lantern at the base. The spire will answer.","choices":[{"text":"Farewell.","next":null}]}}},
-  "smith_lantern": {"nodes":{"start":{"speaker":"Smith Lantern","text":"I forge tide steel from driftwood and storm glass.","choices":[{"text":"Tell me of the crown.","next":"crown"},{"text":"A task?","next":"task","effects":{"start_quest":"side_spire_crown"}},{"text":"Farewell.","next":null}]},"crown":{"speaker":"Smith Lantern","text":"The crown shard lies in the flooded chamber. Recover it.","choices":[{"text":"Back.","next":"start"}]},"task":{"speaker":"Smith Lantern","text":"Descend to the flooded chamber and bring back the crown shard.","choices":[{"text":"Farewell.","next":null}]}}},
-  "herbalist_tide": {"nodes":{"start":{"speaker":"Herbalist Tide","text":"I know saltbloom and brineburn. The spire feeds both.","choices":[{"text":"Tell me of the depths.","next":"depths"},{"text":"Farewell.","next":null}]},"depths":{"speaker":"Herbalist Tide","text":"The deep holds what the sea forgot. Tread carefully.","choices":[{"text":"Back.","next":"start"}]}}},
-  "fisher_deep": {"nodes":{"start":{"speaker":"Fisher Deep","text":"The deep water holds mist-fish and worse. Watch the tide.","choices":[{"text":"Tell me of the tide.","next":"tide"},{"text":"Farewell.","next":null}]},"tide":{"speaker":"Fisher Deep","text":"The tide turns every hour. Time your descent.","choices":[{"text":"Back.","next":"start"}]}}},
-  "elder_lantern": {"nodes":{"start":{"speaker":"Elder Lantern","text":"Lantern Rest endures. The spire keeps what the sea forgot.","choices":[{"text":"Tell me of the beacons.","next":"beacons"},{"text":"A task?","next":"task","effects":{"start_quest":"side_spire_depths"}},{"text":"Farewell.","next":null}]},"beacons":{"speaker":"Elder Lantern","text":"Light all four corner beacons. The crown unlocks.","choices":[{"text":"Back.","next":"start"}]},"task":{"speaker":"Elder Lantern","text":"Light the four corner beacons and report back.","choices":[{"text":"Farewell.","next":null}]}}}
+  "warden_spire": {
+    "nodes": {
+      "start": {
+        "speaker": "Warden Spire",
+        "text": "Lantern Rest endures at the spire base. Watch the tide.",
+        "choices": [
+          {
+            "text": "Tell me of the spire.",
+            "next": "spire"
+          },
+          {
+            "text": "A task?",
+            "next": "task",
+            "effects": {
+              "start_quest": "side_spire_lantern"
+            }
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "spire": {
+        "speaker": "Warden Spire",
+        "text": "The spire sank, but its crown remains. Beacon light reaches the deep.",
+        "choices": [
+          {
+            "text": "Back.",
+            "next": "start"
+          }
+        ]
+      },
+      "task": {
+        "speaker": "Warden Spire",
+        "text": "Light the rest lantern at the base. The spire will answer.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "smith_lantern": {
+    "nodes": {
+      "start": {
+        "speaker": "Smith Lantern",
+        "text": "I forge tide steel from driftwood and storm glass.",
+        "choices": [
+          {
+            "text": "Tell me of the crown.",
+            "next": "crown"
+          },
+          {
+            "text": "A task?",
+            "next": "task",
+            "effects": {
+              "start_quest": "side_spire_crown"
+            }
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "crown": {
+        "speaker": "Smith Lantern",
+        "text": "The crown shard lies in the flooded chamber. Recover it.",
+        "choices": [
+          {
+            "text": "Back.",
+            "next": "start"
+          }
+        ]
+      },
+      "task": {
+        "speaker": "Smith Lantern",
+        "text": "Descend to the flooded chamber and bring back the crown shard.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "herbalist_tide": {
+    "nodes": {
+      "start": {
+        "speaker": "Herbalist Tide",
+        "text": "I know saltbloom and brineburn. The spire feeds both.",
+        "choices": [
+          {
+            "text": "Tell me of the depths.",
+            "next": "depths"
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "depths": {
+        "speaker": "Herbalist Tide",
+        "text": "The deep holds what the sea forgot. Tread carefully.",
+        "choices": [
+          {
+            "text": "Back.",
+            "next": "start"
+          }
+        ]
+      }
+    }
+  },
+  "fisher_deep": {
+    "nodes": {
+      "start": {
+        "speaker": "Fisher Deep",
+        "text": "The deep water holds mist-fish and worse. Watch the tide.",
+        "choices": [
+          {
+            "text": "Tell me of the tide.",
+            "next": "tide"
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "tide": {
+        "speaker": "Fisher Deep",
+        "text": "The tide turns every hour. Time your descent.",
+        "choices": [
+          {
+            "text": "Back.",
+            "next": "start"
+          }
+        ]
+      }
+    }
+  },
+  "elder_lantern": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Lantern",
+        "text": "Lantern Rest endures. The spire keeps what the sea forgot.",
+        "choices": [
+          {
+            "text": "Tell me of the beacons.",
+            "next": "beacons"
+          },
+          {
+            "text": "A task?",
+            "next": "task",
+            "effects": {
+              "start_quest": "side_spire_depths"
+            }
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "beacons": {
+        "speaker": "Elder Lantern",
+        "text": "Light all four corner beacons. The crown unlocks.",
+        "choices": [
+          {
+            "text": "Back.",
+            "next": "start"
+          }
+        ]
+      },
+      "task": {
+        "speaker": "Elder Lantern",
+        "text": "Light the four corner beacons and report back.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "warden_orchard": {
+    "nodes": {
+      "start": {
+        "speaker": "Warden Bramble",
+        "text": "Fruitmere stands among the drowned rows. Watch the trees, they drop their fruit like stones.",
+        "choices": [
+          {
+            "text": "Tell me of the orchard.",
+            "next": "orchard"
+          },
+          {
+            "text": "A task?",
+            "next": "task",
+            "effects": {
+              "start_quest": "side_orchard_fruit"
+            }
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "orchard": {
+        "speaker": "Warden Bramble",
+        "text": "The Lantern Orchard sank with the crown, but the fruit still glows. The Keeper tends the flooded rows.",
+        "choices": [
+          {
+            "text": "Back.",
+            "next": "start"
+          }
+        ]
+      },
+      "task": {
+        "speaker": "Warden Bramble",
+        "text": "Cross the Orchard Vault. When the lantern fruit falls, shelter under the roots. Then report back.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "smith_orchard": {
+    "nodes": {
+      "start": {
+        "speaker": "Smith Cider",
+        "text": "I press lantern fruit into sweet cider and light oil. The press never rests.",
+        "choices": [
+          {
+            "text": "Tell me of your craft.",
+            "next": "craft"
+          },
+          {
+            "text": "A task?",
+            "next": "task",
+            "effects": {
+              "start_quest": "side_orchard_cider"
+            }
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "craft": {
+        "speaker": "Smith Cider",
+        "text": "Windfall fruit is the sweetest. It falls into the flooded rows and waits there.",
+        "choices": [
+          {
+            "text": "Back.",
+            "next": "start"
+          }
+        ]
+      },
+      "task": {
+        "speaker": "Smith Cider",
+        "text": "Collect three windfall fruits from the flooded rows and bring them to me.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "herbalist_orchard": {
+    "nodes": {
+      "start": {
+        "speaker": "Herbalist Blossom",
+        "text": "Lantern fruit warms the blood and keeps the dark away. I use every part of it.",
+        "choices": [
+          {
+            "text": "Tell me of lantern fruit.",
+            "next": "fruit"
+          },
+          {
+            "text": "A task?",
+            "next": "task",
+            "effects": {
+              "start_quest": "side_orchard_lamps"
+            }
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "fruit": {
+        "speaker": "Herbalist Blossom",
+        "text": "Gather them after dusk. Their light is strongest when the mist is thick.",
+        "choices": [
+          {
+            "text": "Back.",
+            "next": "start"
+          }
+        ]
+      },
+      "task": {
+        "speaker": "Herbalist Blossom",
+        "text": "Gather five lantern fruits in the orchard and bring them to me.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "forager_orchard": {
+    "nodes": {
+      "start": {
+        "speaker": "Forager Pip",
+        "text": "I know every row of the orchard, even the rows the water took.",
+        "choices": [
+          {
+            "text": "Tell me of the rows.",
+            "next": "rows"
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "rows": {
+        "speaker": "Forager Pip",
+        "text": "Row seven is deepest. The best fruit floats there, and the Keeper walks there too.",
+        "choices": [
+          {
+            "text": "Back.",
+            "next": "start"
+          }
+        ]
+      }
+    }
+  },
+  "elder_orchard": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Root",
+        "text": "Fruitmere endures where the water rises. The orchard remembers the first light.",
+        "choices": [
+          {
+            "text": "Tell me of the Keeper.",
+            "next": "keeper"
+          },
+          {
+            "text": "An orchard favour?",
+            "next": "favour",
+            "effects": {
+              "start_quest": "side_orchard_favour"
+            }
+          },
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      },
+      "keeper": {
+        "speaker": "Elder Root",
+        "text": "The Keeper was a gardener once. Now he guards the heart of the orchard.",
+        "choices": [
+          {
+            "text": "I will face him.",
+            "next": "quest"
+          }
+        ]
+      },
+      "quest": {
+        "speaker": "Elder Root",
+        "text": "Enter the Orchard Vault and free the heart of the orchard.",
+        "choices": [
+          {
+            "text": "I will.",
+            "next": null
+          }
+        ]
+      },
+      "favour": {
+        "speaker": "Elder Root",
+        "text": "Aid the folk of Fruitmere among the lantern trees, then report to me.",
+        "choices": [
+          {
+            "text": "On it.",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
 }
