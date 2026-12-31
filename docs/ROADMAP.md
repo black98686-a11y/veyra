@@ -97,7 +97,9 @@
 - [x] README.md with controls, install, tests, credits, license
 - [x] ui_test checks README screenshots exist
 
-## Stage 11 - Content Growth (Planned)
+## Stage 11 - Content Growth (In Progress)
+- [x] Round 1: Ashfall Reach region, Cinderhold village, Ember Vault dungeon, Cinder Warden boss
+- [x] Round 1: 4 quests, 6 secrets, 2 enemy variants, ashfall_test
 - [ ] More regions beyond the starting island
 - [ ] New quests, bosses and secrets
 - [ ] Expanded dialogue and NPC content

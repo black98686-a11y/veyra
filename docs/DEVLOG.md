@@ -109,3 +109,13 @@
 - Add new quests, bosses and secrets.
 - Expand dialogue and NPC content.
 - Run content rounds until March.
+
+## Stage 11 - Content Growth Round 1 (Done)
+- Added region "The Ashfall Reach": burnt highland north of the map, grey ash ground, dead black trees, ember wind, lava cleft, ruined watchtower. Terrain patch via WorldLayout (ASHFALL_CENTER, height plateau), biome 5, weather weight, safe path from third village.
+- Added village "Cinderhold" with four NPCs (Warden Ash, Smith Cinder, Herbalist Ember, Elder Hearth), one shop keeper, and a fast travel point that unlocks on first arrival.
+- Added four quests: main_ash (main-adjacent), side_ember, side_watchtower, side_ash_glass.
+- Added dungeon "The Ember Vault": four rooms (Entrance, FireChamber, TimedGate, BossRoom), fire hazard, timed gate, ember loot table.
+- Added boss "The Cinder Warden": three phases, stagger window, boss track cue, unique drop ash_crown.
+- Added six secrets (secret_6..secret_11) with story fragments feeding epilogue bonus.
+- Added enemy types AshCrawler and EmberWisp with drop tables and respawn rules.
+- Added headless test ashfall_test (16 passed); all existing tests green (script_check 89, smoke 52, ui 38, secrets 24).
