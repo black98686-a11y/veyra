@@ -1,6 +1,6 @@
 extends Node3D
 class_name ThirdPersonCamera
-## Orbiting third-person camera. Mouse look, gamepad right stick, spring-arm collision.
+## Orbiting third-person camera.
 
 @export var target_path: NodePath
 @export var follow_height: float = 1.45
@@ -17,10 +17,8 @@ var target: Node3D
 var spring_arm: SpringArm3D
 var camera: Camera3D
 
-## Current orbit angles in radians. Yaw 0 looks north (-Z).
 var yaw: float = 0.0
 var pitch: float = deg_to_rad(-14.0)
-## Set by the pause menu so mouse look stops while a menu is open.
 var input_enabled: bool = true
 
 var _mouse_captured: bool = false
@@ -53,7 +51,6 @@ func _ready() -> void:
 	_apply_rotation()
 
 
-## Makes this camera the active one (used when returning from menus).
 func activate() -> void:
 	if camera != null:
 		camera.make_current()
@@ -67,7 +64,6 @@ func set_capture_mouse(capture: bool) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
-## Turns the camera so it looks at a world point (used for the opening shot).
 func look_toward_yaw(target_yaw: float) -> void:
 	yaw = target_yaw
 	_apply_rotation()
@@ -91,7 +87,6 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if target == null or not is_instance_valid(target):
 		return
-	# Gamepad right stick.
 	if input_enabled and DisplayServer.get_name() != "headless":
 		var look: Vector2 = GameInput.get_look_vector()
 		if look.length() > 0.01:
@@ -104,18 +99,16 @@ func _process(delta: float) -> void:
 			_clamp_pitch()
 	_follow(delta, false)
 	_apply_rotation()
-	# Sprint FOV kick.
 	var sprinting: bool = false
-	if target is LanternBearer:
-		var lb := target as LanternBearer
-		sprinting = lb.velocity.length() > 5.0 and Input.is_action_pressed(&"sprint")
+	if target is CharacterBody3D:
+		var cb := target as CharacterBody3D
+		sprinting = cb.velocity.length() > 5.0 and Input.is_action_pressed(&"sprint")
 	var target_fov: float = field_of_view + (sprint_fov_boost if sprinting else 0.0)
 	camera.fov = lerpf(camera.fov, target_fov, 1.0 - exp(-8.0 * delta))
-	# Camera shake (accessibility).
 	if GameSettings.camera_shake:
 		var shake: float = 0.0
-		if target is LanternBearer:
-			shake = (target as LanternBearer).velocity.length() * 0.002
+		if target is CharacterBody3D:
+			shake = (target as CharacterBody3D).velocity.length() * 0.002
 		camera.h_offset = randf_range(-shake, shake)
 		camera.v_offset = randf_range(-shake, shake)
 	else:
