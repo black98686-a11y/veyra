@@ -62,3 +62,11 @@
 - New materials: pearl, relic, tideglass (dungeon-only).
 - Beacon ritual: hold lantern, defend wave while light builds, then kindle.
 - Headless tests: dungeon_load_test, boss_test, loot_test.
+
+## Stage 6 - Inventory, Equipment, Crafting, Skills, Save/Load (Day 29-40)
+- Inventory: 24-slot grid, stacking, sorting, descriptions. Coins, fuel, materials.
+- Equipment: lantern, cloak, charm slots with stat changes and compare text.
+- Crafting: recipe book (8 recipes), timed workbench, missing material report.
+- Skills: 6-skill tree (2 branches), skill points, unlock and use.
+- Save/load: 3 slots, autosave, safe load of corrupt/old files.
+- Tests: inventory_test, crafting_test, skills_test, save_test.

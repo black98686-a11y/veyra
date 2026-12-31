@@ -34,3 +34,9 @@ Long ago the Sunken Crown ruled the shore. Five beacons held back the fog. When 
 - Beacon guardians defend each of the five beacons until the lantern-bearer performs the kindling ritual.
 - Dungeon chests hold unique rewards: pearl, relic, tideglass.
 - The kindling ritual opens the next area.
+
+## Stage 6 - The Lantern-Bearer's Kit
+- The bearer carries a 24-slot bag, lantern, cloak and charm.
+- Workbenches in villages turn materials into gear.
+- Skills are learned from beacons and bosses.
+- Progress is saved in three slots.

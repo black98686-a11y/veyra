@@ -54,3 +54,11 @@
 - [x] New materials (pearl, relic, tideglass)
 - [x] Beacon ritual
 - [x] Dungeon/boss/loot tests
+
+## Stage 6 - Inventory, Equipment, Crafting, Skills, Save/Load (Done)
+- [x] Inventory grid
+- [x] Equipment slots
+- [x] Crafting recipes
+- [x] Skill tree
+- [x] Save/load slots
+- [x] Stage 6 tests
