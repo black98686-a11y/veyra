@@ -27,3 +27,10 @@ Long ago the Sunken Crown ruled the shore. Five beacons held back the fog. When 
 10. **Weaver Nia** - Weaver. Makes cloth from wool.
 11. **Priest Aldric** - Priest. Keeps the old faith.
 12. **Elder Crown** - Crown Elder. Offers the faction choice.
+
+## Stage 5 - The Drowned Depths
+- The sea cave beneath the coastal village holds the Tide Caller, who hoards pearls and tideglass.
+- The sunken ruin near the fifth beacon hides the Crown Warden and a dark puzzle room.
+- Beacon guardians defend each of the five beacons until the lantern-bearer performs the kindling ritual.
+- Dungeon chests hold unique rewards: pearl, relic, tideglass.
+- The kindling ritual opens the next area.
