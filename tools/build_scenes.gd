@@ -179,94 +179,30 @@ func _add_mesh(parent: Node, node_name: String, mesh: Mesh, material: Material, 
 func _build_world() -> Array[String]:
 	var failures: Array[String] = []
 	var root := Node3D.new()
-	root.name = "MainWorld"
-	root.set_script(load("res://scripts/world/main_world.gd"))
+	root.name = "World"
 
-	# --- Sky and environment ---
-	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color(0.19, 0.43, 0.82)
-	sky_mat.sky_horizon_color = Color(0.62, 0.78, 0.92)
-	sky_mat.sky_curve = 0.11
-	sky_mat.ground_bottom_color = Color(0.05, 0.07, 0.1)
-	sky_mat.ground_horizon_color = Color(0.55, 0.68, 0.8)
-	sky_mat.ground_curve = 0.06
-	sky_mat.sun_angle_max = 14.0
-	sky_mat.sun_curve = 0.08
-	sky_mat.use_debanding = true
+	# World environment + sky.
+	var env := WorldEnvironment.new()
+	env.name = "WorldEnvironment"
+	root.add_child(env)
 
-	var sky := Sky.new()
-	sky.sky_material = sky_mat
-	sky.radiance_size = Sky.RADIANCE_SIZE_128
-	sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
-
-	var env := Environment.new()
-	env.background_mode = Environment.BG_SKY
-	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.62, 0.7, 0.84)
-	env.ambient_light_energy = 0.85
-	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 1.0
-	env.tonemap_white = 1.0
-	_try_set(env, "reflected_light_source", Environment.REFLECTION_SOURCE_SKY)
-	env.glow_enabled = true
-	env.glow_intensity = 0.55
-	env.glow_bloom = 0.12
-	env.glow_hdr_threshold = 1.05
-	env.glow_strength = 1.0
-	_try_set(env, "glow_blend_mode", Environment.GLOW_BLEND_MODE_SCREEN)
-	env.fog_enabled = true
-	env.fog_light_color = Color(0.62, 0.78, 0.92)
-	env.fog_light_energy = 1.0
-	env.fog_sun_scatter = 0.25
-	env.fog_density = 0.0016
-	env.fog_sky_affect = 0.25
-	_try_set(env, "fog_aerial_perspective", 0.35)
-	env.ssao_enabled = true
-	env.ssao_radius = 1.6
-	env.ssao_intensity = 1.8
-	env.adjustment_enabled = true
-	env.adjustment_saturation = 1.08
-	env.adjustment_contrast = 1.04
-	env.adjustment_brightness = 1.0
-
-	var world_env := WorldEnvironment.new()
-	world_env.name = "WorldEnvironment"
-	world_env.environment = env
-	root.add_child(world_env)
-
-	# --- Sun, moon, stars ---
+	# Sun + moon.
 	var sun := DirectionalLight3D.new()
 	sun.name = "Sun"
-	sun.rotation_degrees = Vector3(-48.0, -32.0, 0.0)
-	sun.light_color = Color(1.0, 0.93, 0.82)
-	sun.light_energy = 1.25
-	sun.shadow_enabled = true
-	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	sun.directional_shadow_max_distance = 150.0
-	sun.directional_shadow_blend_splits = true
-	sun.directional_shadow_split_1 = 0.08
-	sun.directional_shadow_split_2 = 0.2
-	sun.directional_shadow_split_3 = 0.45
-	sun.shadow_bias = 0.05
-	sun.shadow_normal_bias = 1.6
-	sun.light_angular_distance = 0.5
+	sun.rotation_degrees = Vector3(-45, 30, 0)
+	sun.light_color = Color(1, 0.96, 0.88)
+	sun.light_energy = 1.2
 	root.add_child(sun)
 
 	var moon := DirectionalLight3D.new()
 	moon.name = "Moon"
-	moon.rotation_degrees = Vector3(42.0, 140.0, 0.0)
+	moon.rotation_degrees = Vector3(-30, -60, 0)
 	moon.light_color = Color(0.55, 0.68, 0.98)
-	moon.light_energy = 0.0
-	moon.shadow_enabled = true
-	moon.directional_shadow_max_distance = 90.0
-	moon.shadow_bias = 0.06
-	moon.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+	moon.light_energy = 0.3
+	moon.visible = false
 	root.add_child(moon)
 
-	root.add_child(_build_stars())
-
-	# --- Day/night controller ---
+	# Day/night cycle.
 	var day_night := Node3D.new()
 	day_night.name = "DayNight"
 	day_night.set_script(load("res://scripts/world/day_night.gd"))
@@ -279,10 +215,10 @@ func _build_world() -> Array[String]:
 	day_night.set("auto_advance", true)
 	root.add_child(day_night)
 
-	# --- Terrain ---
-	var terrain := StaticBody3D.new()
+	# --- Terrain (chunked streamer) ---
+	var terrain := Node3D.new()
 	terrain.name = "Terrain"
-	terrain.set_script(load("res://scripts/world/terrain.gd"))
+	terrain.set_script(load("res://scripts/world/terrain_streamer.gd"))
 	root.add_child(terrain)
 
 	# --- Sea ---
@@ -326,6 +262,17 @@ func _build_world() -> Array[String]:
 	hud.set_script(load("res://scripts/ui/hud.gd"))
 	root.add_child(hud)
 
+	# --- Weather ---
+	var weather := Node.new()
+	weather.name = "Weather"
+	weather.set_script(load("res://scripts/world/weather.gd"))
+	root.add_child(weather)
+
+	# --- Stars ---
+	var stars := _build_stars()
+	stars.name = "Stars"
+	root.add_child(stars)
+
 	_save_scene(root, WORLD_PATH, failures)
 	return failures
 
@@ -333,17 +280,14 @@ func _build_world() -> Array[String]:
 func _build_stars() -> MeshInstance3D:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 99
-	var count: int = 720
-	var radius: float = 430.0
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var corners: Array[Vector2] = [Vector2(-1.0, -1.0), Vector2(1.0, -1.0), Vector2(1.0, 1.0), Vector2(-1.0, 1.0)]
-	var uvs: Array[Vector2] = [Vector2(0.0, 1.0), Vector2(1.0, 1.0), Vector2(1.0, 0.0), Vector2(0.0, 0.0)]
+	var count: int = 400
 	var tints: Array[Color] = []
 	for i in count:
-		var dir := Vector3(rng.randf_range(-1.0, 1.0), rng.randf_range(0.04, 1.0), rng.randf_range(-1.0, 1.0)).normalized()
-		var center := dir * radius
-		var right := dir.cross(Vector3.UP).normalized()
+		var dir := Vector3(rng.randf_range(-1.0, 1.0), rng.randf_range(0.2, 1.0), rng.randf_range(-1.0, 1.0)).normalized()
+		var center := dir * 300.0
+		var right := Vector3.UP.cross(dir)
 		if right.length() < 0.01:
 			right = Vector3.RIGHT
 		var up := right.cross(dir).normalized()
@@ -353,7 +297,8 @@ func _build_stars() -> MeshInstance3D:
 		tints.append(tint)
 		for k in 4:
 			st.set_color(tint)
-			st.set_uv(uvs[k])
+			st.set_uv(Vector2.ZERO)
+			var corners := [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]
 			st.add_vertex(center + right * corners[k].x * size + up * corners[k].y * size)
 	for i in count:
 		for idx in [0, 2, 1, 0, 3, 2]:
