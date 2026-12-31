@@ -13,6 +13,7 @@ var active_quests: Dictionary = {}
 var completed_quests: Array[String] = []
 var journal: Array[String] = []
 var faction_standing: Dictionary = {"crown": 0, "shore": 0}
+var quest_branches: Dictionary = {}
 var player_coins: int = 0
 var crafting_materials: Dictionary = {"iron": 0, "herb": 0, "pearl": 0, "relic": 0, "tideglass": 0}
 var lantern_fuel: float = 0.0
@@ -104,6 +105,9 @@ func set_faction(faction: String, value: int) -> void:
 	faction_standing[faction] += value
 	faction_changed.emit(faction, faction_standing[faction])
 
+func record_quest_branch(quest_id: String, branch: String) -> void:
+	quest_branches[quest_id] = branch
+
 func is_quest_active(quest_id: String) -> bool:
 	return active_quests.has(quest_id)
 
@@ -129,6 +133,7 @@ func save_data() -> Dictionary:
 		"faction": faction_standing,
 		"coins": player_coins,
 		"materials": crafting_materials,
+		"branches": quest_branches,
 	}
 
 func load_data(data: Dictionary) -> void:
@@ -142,6 +147,8 @@ func load_data(data: Dictionary) -> void:
 		player_coins = data["coins"]
 	if data.has("materials"):
 		crafting_materials = data["materials"]
+	if data.has("branches"):
+		quest_branches = data["branches"]
 
 func give_loot(items: Array) -> void:
 	for it in items:
@@ -176,6 +183,7 @@ func _sync_from_inventory() -> void:
 func reset() -> void:
 	active_quests.clear()
 	completed_quests.clear()
+	quest_branches.clear()
 	journal.clear()
 	faction_standing = {"crown": 0, "shore": 0}
 	player_coins = 0

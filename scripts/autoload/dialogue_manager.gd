@@ -102,6 +102,10 @@ func _apply_effects(effects: Dictionary) -> void:
 		QuestManager.set_faction(effects["faction"], effects.get("faction_value", 1))
 	if effects.has("give_coins"):
 		QuestManager.player_coins += effects["give_coins"]
+	if effects.has("quest_branch"):
+		var parts = effects["quest_branch"].split(":")
+		if parts.size() == 2:
+			QuestManager.record_quest_branch(parts[0], parts[1])
 
 func end_dialogue() -> void:
 	current_npc = ""
