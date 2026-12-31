@@ -138,3 +138,30 @@ static func beacon_base() -> Vector3:
 static func forest_density(x: float, z: float) -> float:
 	_ensure_noise()
 	return _noise_forest.get_noise_2d(x, z)
+
+
+## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore.
+static func biome_at(x: float, z: float) -> int:
+	_ensure_noise()
+	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
+	var r: float = Vector2(x, z).length()
+	if r < 60.0:
+		return 0
+	if n > 0.3:
+		return 1
+	if n < -0.3:
+		return 2
+	if r > 90.0:
+		return 4
+	return 3
+
+
+## Height modifier per biome.
+static func biome_height_mod(biome: int) -> float:
+	match biome:
+		0: return 0.0
+		1: return 1.2
+		2: return 3.5
+		3: return -0.5
+		4: return -2.0
+		_: return 0.0
