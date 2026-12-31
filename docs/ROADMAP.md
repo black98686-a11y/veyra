@@ -162,3 +162,26 @@
 - [x] 2 new enemy variants (SpireGuard, TideWraith) with drop tables and respawn rules
 - [x] 6 secrets (secret_42..secret_47)
 - [x] round7_test (20 passed); all existing tests green
+
+## Stage 17 - Content Growth Round 8 (Endgame) (Done)
+- [x] Finale quest line "main_finale" (3 stages: open gate, defeat Last Warden, choose ending)
+- [x] Two endings (restore, release) both write epilogue text
+- [x] Locked finale gate requiring all six regions cleared
+- [x] Glass Deep dungeon (4 rooms, light-and-mirror puzzle, falling-shard hazard, spire-glass loot)
+- [x] Last Warden boss (4 phases, stagger, unique drop last_warden_crest, music cue)
+- [x] 2 new enemy variants (ShardCrawler, GlassWisp) with drop tables and respawn rules
+- [x] 4 secrets (secret_48..secret_51)
+- [x] Game-plus flag in save data (old saves load with flag defaulting to false)
+- [x] round8_test (50 passed); all existing tests green
+
+## Stage 18 - Content Growth Round 9 (The Lantern Orchard) (Done)
+- [x] Lantern Orchard region (biome 11, weather, terrain, safe path from Sunken Crown Spire, lantern fruit trees)
+- [x] Placed in main_world.tscn via build_scenes.gd and runtime ensure in main_world.gd
+- [x] Fruitmere village (5 NPCs, shop, branching dialogue, fast travel point on world map)
+- [x] 4 side quests (side_orchard_fruit, side_orchard_lamps, side_orchard_cider, side_orchard_favour)
+- [x] Orchard Vault dungeon (4 rooms, falling lantern-fruit hazard, lanternfruit loot)
+- [x] Orchard Keeper boss (3 phases, stagger window, unique drop orchard_heart, music cue, lantern drain)
+- [x] 6 secrets (secret_52..secret_57)
+- [x] 2 orchard enemy variants (BriarCrawler, OrchardWisp) with drop tables and respawn rules
+- [x] New material lanternfruit
+- [x] round9_test (56 passed); all existing tests green
