@@ -155,6 +155,11 @@
     {"id": "side_spire_depths", "title": "Beacon Depths", "stages": [
       {"journal": "Light all four corner beacons in the spire.", "objectives": [{"id": "light_spire_beacons", "text": "Light 4 beacons", "done": false}]},
       {"journal": "The crown unlocks. Report to Elder Lantern.", "objectives": [{"id": "report_elder_lantern", "text": "Report to Elder Lantern", "done": false}]}
-    ], "reward": {"coins": 60, "material": "stormglass", "amount": 3}}
+    ], "reward": {"coins": 60, "material": "stormglass", "amount": 3}},
+    {"id": "main_finale", "title": "The Last Warden", "stages": [
+      {"journal": "The gate at the spire crown is sealed. Kindle all six regions.", "objectives": [{"id": "enter_finale", "text": "Reach the sealed gate", "done": false}]},
+      {"journal": "Defeat the Last Warden in the Glass Deep.", "objectives": [{"id": "defeat_last_warden", "text": "Defeat the Last Warden", "done": false}]},
+      {"journal": "The crown is whole. The story ends.", "objectives": []}
+    ], "reward": {"coins": 300, "material": "relic", "amount": 2}}
   ]
 }
