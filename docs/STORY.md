@@ -113,3 +113,24 @@ Long ago the Sunken Crown ruled the shore. Five beacons held back the fog. When 
 - Five NPCs (Warden Spire, Smith Lantern, Herbalist Tide, Fisher Deep, Elder Lantern) keep the spire's memory.
 - The spire is now a full loop: region, village, dungeon, boss, quests, secrets, fast travel.
 - Six new secrets (secret_42..secret_47) add to the epilogue text.
+
+## Stage 17 - The Endgame
+- The finale gate at the Spire top stays locked until all six regions are cleared.
+- The Glass Deep dungeon descends beneath the spire: light-and-mirror puzzle, falling-shard hazard, spire-glass loot.
+- The Last Warden guards the deep with four phases and a stagger window; his crest is the final key.
+- The lantern-bearer chooses the crown's fate: restore the old kingdom or release it to the sea. Both endings write the epilogue.
+- Four new secrets (secret_48..secret_51) add to the epilogue text.
+- After the ending the world opens again in game-plus: stronger enemies, a marker on the world map, old saves still load.
+
+### Village 8 (Fruitmere, Lantern Orchard)
+32. **Warden Bramble** - Village Warden. Guards the flooded rows and the safe path from the spire.
+33. **Smith Cider** - Shop Keeper. Presses lantern fruit into cider and light oil in exchange for windfall fruit.
+34. **Herbalist Blossom** - Herbalist. Knows lantern fruit and its warmth.
+35. **Forager Pip** - Forager. Knows every row of the orchard, even the rows the water took.
+36. **Elder Root** - Elder. Keeps the memory of the orchard before it drowned.
+
+## Stage 18 - The Lantern Orchard
+- The Lantern Orchard is a drowned orchard of lantern fruit trees north-east of the Sunken Crown Spire.
+- Fruitmere village endures among the flooded rows.
+- The Orchard Vault dungeon holds the Orchard Keeper and a falling lantern-fruit hazard.
+- Six new secrets (secret_52..secret_57) add to the epilogue text.
