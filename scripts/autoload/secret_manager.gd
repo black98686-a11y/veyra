@@ -59,7 +59,13 @@ var fragments: Dictionary = {
 	"secret_54": "Every lantern fruit holds a small dawn.",
 	"secret_55": "The roots remember the crown's first light.",
 	"secret_56": "Fruitmere endures where the water rises.",
-	"secret_57": "Fourteen lights make the orchard complete."
+	"secret_57": "Fourteen lights make the orchard complete.",
+	"secret_58": "The terraces were cut from salt and storm wind.",
+	"secret_59": "The Matron counts every wind tide that crosses the kiln.",
+	"secret_60": "Saltglass bends the light but does not lose it.",
+	"secret_61": "The wind remembers the crown's first breath.",
+	"secret_62": "Brinewatch endures where the gust line turns.",
+	"secret_63": "Fifteen lights make the terraces complete."
 }
 
 signal secret_collected(secret_id: String)
