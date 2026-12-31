@@ -61,6 +61,12 @@ func load_slot(slot: int) -> Dictionary:
 		out["quest"] = {}
 	if not out.has("kindled_beacons"):
 		out["kindled_beacons"] = []
+	if not out.has("secrets"):
+		out["secrets"] = {"collected": []}
+	if not out.has("game_finished"):
+		out["game_finished"] = false
+	if not out.has("post_game_objectives"):
+		out["post_game_objectives"] = []
 	load_completed.emit(slot, true)
 	return out
 
@@ -106,6 +112,10 @@ func collect_state(world = null) -> Dictionary:
 				count += 1
 	data["kindled_beacons"] = lit
 	data["beacons_lit"] = count
+	if has_node("/root/SecretManager"):
+		data["secrets"] = get_node("/root/SecretManager").to_dict()
+	data["game_finished"] = false
+	data["post_game_objectives"] = ["Help villagers", "Find secrets"]
 	return data
 
 func apply_state(data: Dictionary, world = null) -> void:
@@ -128,6 +138,8 @@ func apply_state(data: Dictionary, world = null) -> void:
 		get_node("/root/EquipmentManager").from_dict(data["equipment"])
 	if data.has("skills") and has_node("/root/SkillManager"):
 		get_node("/root/SkillManager").from_dict(data["skills"])
+	if data.has("secrets") and has_node("/root/SecretManager"):
+		get_node("/root/SecretManager").from_dict(data["secrets"])
 	if data.has("kindled_beacons") and world != null and "beacons" in world:
 		var names: Array = data["kindled_beacons"]
 		for b in world.beacons:

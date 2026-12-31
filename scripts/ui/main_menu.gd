@@ -86,6 +86,13 @@ func _build_ui() -> void:
 	var version_row := HBoxContainer.new()
 	footer.add_child(version_row)
 	version_row.add_child(VeyraTheme.label("v0.1.0  ·  Stage 0: Emberlight Shore  ·  Godot %s" % Engine.get_version_info().get("string", "4"), 18, VeyraTheme.COLOR_TEXT_DIM))
+	if has_node("/root/SaveManager"):
+		var sm = get_node("/root/SaveManager")
+		for slot in 3:
+			var d = sm.load_slot(slot)
+			if d.get("game_finished", false):
+				version_row.add_child(VeyraTheme.label("  ·  Crown Raised", 18, VeyraTheme.COLOR_GOLD_BRIGHT))
+				break
 
 	# Modal layer for Settings / How to play.
 	_modal_root = Control.new()
