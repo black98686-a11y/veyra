@@ -1,5 +1,5 @@
-class_name LanternBearer
 extends CharacterBody3D
+class_name LanternBearer
 ## Third-person controller for the lantern-bearer.
 
 signal jumped
@@ -156,7 +156,7 @@ func _physics_process(delta: float) -> void:
 		dodge_cooldown = DODGE_COOLDOWN
 		_travel_state("Roll")
 		dodged.emit()
-		AudioDirector.play_ui(&"ui_click", -12.0)
+		AudioDirector.play_sfx(&"dodge")
 
 	if is_dodging:
 		dodge_timer -= delta
@@ -174,9 +174,12 @@ func _physics_process(delta: float) -> void:
 		if _combo_timer <= 0.0:
 			_combo_count = 0
 
+		if input_enabled and Input.is_action_just_pressed(&"block"):
+			AudioDirector.play_sfx(&"block")
 		_blocking = input_enabled and Input.is_action_pressed(&"block")
 
 		if input_enabled and Input.is_action_just_pressed(&"attack_light") and _attack_timer <= 0.0:
+			AudioDirector.play_sfx(&"melee_swing")
 			_combo_count = (_combo_count + 1) % 4
 			if _combo_count == 0:
 				_combo_count = 1
@@ -186,11 +189,13 @@ func _physics_process(delta: float) -> void:
 			_deal_damage((LIGHT_ATTACK_DAMAGE + equipment_damage_bonus) * (1.0 + 0.2 * (_combo_count - 1)))
 
 		if input_enabled and Input.is_action_just_pressed(&"attack_heavy") and _attack_timer <= 0.0:
+			AudioDirector.play_sfx(&"heavy_swing")
 			_attack_timer = 0.6
 			_travel_state("Jump")
 			_deal_damage((HEAVY_ATTACK_DAMAGE + equipment_damage_bonus) * heavy_damage_multiplier)
 
 		if input_enabled and Input.is_action_just_pressed(&"flameburst") and _flameburst_cooldown <= 0.0 and lantern_charge >= FLAMEBURST_COST:
+			AudioDirector.play_sfx(&"flameburst")
 			lantern_charge -= FLAMEBURST_COST
 			_flameburst_cooldown = FLAMEBURST_COOLDOWN
 			_spawn_flameburst()
@@ -216,7 +221,7 @@ func _physics_process(delta: float) -> void:
 		if sprinting and direction.length() > 0.1:
 			stamina = maxf(stamina - STAMINA_DRAIN * delta, 0.0)
 		else:
-			stamina = minf(stamina + STAMINA_REGEN, MAX_STAMINA)
+			stamina = minf(stamina + STAMINA_REGEN * delta, MAX_STAMINA)
 
 		if is_on_floor() and direction.length() > 0.1:
 			var step_check := _try_step_up(direction, delta)
