@@ -27,9 +27,9 @@ func _run() -> void:
 	_check(InputMap.has_action(&"pause"), "input action pause exists")
 
 	# --- Menu scene ---
-	var menu := load("res://scenes/menus/main_menu.tscn")
-	_check(menu != null, "main menu scene loads")
-	var menu_inst := menu.instantiate() if menu != null else null
+	var menu_packed := load("res://scenes/menus/main_menu.tscn") as PackedScene
+	_check(menu_packed != null, "main menu scene loads")
+	var menu_inst := menu_packed.instantiate() if menu_packed != null else null
 	_check(menu_inst != null, "main menu instantiates")
 	if menu_inst != null:
 		add_child(menu_inst)
@@ -49,9 +49,9 @@ func _run() -> void:
 		await get_tree().process_frame
 
 	# --- World scene ---
-	var world_scene := load("res://scenes/world/main_world.tscn")
-	_check(world_scene != null, "world scene loads")
-	var world := world_scene.instantiate() if world_scene != null else null
+	var world_packed := load("res://scenes/world/main_world.tscn") as PackedScene
+	_check(world_packed != null, "world scene loads")
+	var world := world_packed.instantiate() if world_packed != null else null
 	_check(world != null, "world instantiates")
 	if world != null:
 		add_child(world)
@@ -191,10 +191,10 @@ func _run() -> void:
 		await get_tree().process_frame
 
 	# --- Test level ---
-	var test_level_scene := load("res://scenes/world/test_level.tscn")
-	_check(test_level_scene != null, "test level scene loads")
-	if test_level_scene != null:
-		var tl := test_level_scene.instantiate()
+	var test_level_packed := load("res://scenes/world/test_level.tscn") as PackedScene
+	_check(test_level_packed != null, "test level scene loads")
+	if test_level_packed != null:
+		var tl := test_level_packed.instantiate()
 		_check(tl != null, "test level instantiates")
 		if tl != null:
 			add_child(tl)
@@ -206,8 +206,8 @@ func _run() -> void:
 			await get_tree().process_frame
 
 	# --- Anim check ---
-	var anim_check_scene := load("res://tests/anim_check.tscn")
-	_check(anim_check_scene != null, "anim check scene loads")
+	var anim_check_packed := load("res://tests/anim_check.tscn") as PackedScene
+	_check(anim_check_packed != null, "anim check scene loads")
 
 	# --- Summary ---
 	print("=== %d passed, %d failed ===" % [_passes, _failures])
