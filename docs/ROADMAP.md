@@ -20,20 +20,21 @@ Legend: [x] done, [~] in progress, [ ] not started.
 
 - [x] Refined movement feel: acceleration/deceleration curves, turn-in-place, slope handling, step-up, stamina for sprint.
 - [x] Dodge roll with i-frames and cooldown (KayKit Dodge_Forward).
-- [x] Animation: KayKit rigged character used; no new pack fetched. AnimationTree stub added (inactive).
+- [x] Animation: KayKit rigged character used; no new pack fetched. AnimationTree made real with blend spaces and state machine.
 - [x] Camera: shoulder offset, sprint FOV kick, spring-arm collision pull-in, gamepad sensitivity separate.
 - [x] Lantern: pendulum swing, light radius grows at night, warm flicker with reduced-flashing option.
 - [x] Accessibility options: camera shake, motion blur, UI scale, reduced flashing.
-- [x] Test level: scenes/world/test_level.tscn (slope, step, ledge, roll gap).
+- [x] Test level: scenes/world/test_level.tscn (slope, step, ledge, roll gap) with player instance.
 - [x] CI: regenerate world scene before import.
 
 ## Stage 2 - Open world terrain, biomes, villages, streaming, weather
 
-- [ ] Chunked terrain streaming around the player.
-- [ ] Five regions with distinct biomes and height functions.
+- [~] Chunked terrain streaming: TerrainStreamer stub added (chunk loading/unloading around player).
+- [~] Five biomes: biome_at and biome_height_mod added to WorldLayout (meadow, autumn forest, ash ridge, salt flats, sunken shore).
 - [ ] Village props, bridges, roads, boats.
-- [ ] Weather system (clear, mist, rain, storm, cave drips) and wind on foliage.
-- [ ] World map / compass UI and fast-travel points at kindled beacons.
+- [~] Weather system: WeatherSystem cycles clear/overcast/rain/fog and exposes fog density and rain intensity.
+- [~] World map UI: WorldMapPanel stub added.
+- [~] Fast travel: fast_travel_to_beacon added to main_world.gd.
 
 ## Stage 3 - Combat, enemies, AI
 

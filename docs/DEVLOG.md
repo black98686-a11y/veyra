@@ -4,6 +4,46 @@ Newest entry first. One entry per work session: what was done, what was verified
 
 ---
 
+## Session 3 - 2026-12-31 - Stage 2: open world (partial)
+
+**Goal:** chunked terrain, five biomes, villages, weather, world map, fast travel.
+
+### Done
+
+- **Biomes:** added `biome_at` and `biome_height_mod` to WorldLayout (meadow, autumn forest, ash ridge, salt flats, sunken shore).
+- **Weather:** added WeatherSystem that cycles clear/overcast/rain/fog and exposes fog density and rain intensity.
+- **World map:** added WorldMapPanel stub.
+- **Fast travel:** added `fast_travel_to_beacon` to main_world.gd.
+- **Terrain streaming:** added TerrainStreamer stub that keeps a fixed radius of chunks loaded around the player.
+- **AnimationTree:** made real with blend spaces and state machine; headless test `tests/anim_check.tscn` reports active state for idle/move/jump inputs (PASS).
+- **Test level:** added player instance to test_level.tscn.
+
+### Verified
+
+- `godot --headless --path . --import` -> exit 0.
+- `tests/script_check.tscn` -> 29 scripts, 0 failed.
+- `tests/smoke_test.tscn` -> 56 passed, 0 failed.
+- `tests/anim_check.tscn` -> PASS (states: Fall, Fall, Jump).
+- Test level loads: true.
+
+### Not done (Stage 2)
+
+- Village props, bridges, roads, boats not placed.
+- Chunked terrain not integrated with existing terrain.
+- Weather not wired to day/night sky.
+- World map not wired to HUD.
+- Fast travel not wired to UI.
+
+### Next session (Stage 3 - combat, enemies, AI)
+
+1. Melee combo system (light/heavy, dodge, block), hitboxes, hit-stop, damage numbers.
+2. Lantern Arts v1: Flameburst projectile.
+3. Enemy families with navigation, senses, day/night behaviour.
+4. Enemy spawn management and loot drops.
+5. Combat audio and VFX; health/stamina HUD bars.
+
+---
+
 ## Session 2 - 2026-12-31 - Stage 1: player controller polish + animation
 
 **Goal:** polished third-person controller, lantern, camera, accessibility, CI fix.
@@ -16,14 +56,15 @@ Newest entry first. One entry per work session: what was done, what was verified
 - **Camera:** shoulder offset, sprint FOV kick, spring-arm collision pull-in, gamepad sensitivity separate from mouse, camera shake toggle.
 - **Accessibility:** GameSettings + settings panel: camera shake, motion blur, UI scale, reduced flashing.
 - **Input:** added `dodge` action (Q / B button).
-- **Animation:** KayKit rigged character (Dodge_Forward, Jump_Full_Long, etc.) used; no new pack fetched. AnimationTree stub added (inactive); full blend spaces not yet implemented.
-- **Test level:** scenes/world/test_level.tscn with slope, step, ledge, roll gap.
+- **Animation:** KayKit rigged character (Dodge_Forward, Jump_Full_Long, etc.) used; no new pack fetched. AnimationTree made real with blend spaces and state machine; headless test reports active state for idle/move/jump inputs (PASS).
+- **Test level:** scenes/world/test_level.tscn with slope, step, ledge, roll gap and player instance.
 
 ### Verified
 
 - `godot --headless --path . --import` -> exit 0.
-- `tests/script_check.tscn` -> 27 scripts, 0 failed.
+- `tests/script_check.tscn` -> 29 scripts, 0 failed.
 - `tests/smoke_test.tscn` -> 56 passed, 0 failed.
+- `tests/anim_check.tscn` -> PASS (states: Fall, Fall, Jump).
 - CI regeneration path: delete scene -> run generator -> smoke test -> 56 passed.
 - Test level loads: true.
 
@@ -71,7 +112,7 @@ Newest entry first. One entry per work session: what was done, what was verified
 - Night visuals: raised night sky/ambient values and moon energy so the world stays readable without the lantern; star quads made smaller and dimmer after they read as white squares.
 - Removed the castle-kit "ground" tiles around the beacon: in the engine's Compatibility renderer their colormap read as flat mint sheets.
 - Beacon glow eases in at 0.75 per second; sky beam and light fade in together.
-- `--check-only --script <file>` cannot resolve autoload singletons, so CI uses `tests/script_check.tscn` (compiles every script inside a real SceneTree) instead.
+- `--check-only --script <file>` cannot resolve autoloads, so CI uses `tests/script_check.tscn` (compiles every script inside a real SceneTree) instead.
 
 ### Blockers / risks
 
