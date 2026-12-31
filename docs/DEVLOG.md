@@ -1,217 +1,171 @@
-# Veyra: The Sunken Crown - Developer Log
-
-Newest entry first. One entry per work session: what was done, what was verified, what is next, blockers.
-
----
-
-## Session 4 - 2026-12-31 - Stage 2 finished + Stage 3 combat
-
-**Goal:** finish Stage 2 (streaming, villages, map, weather) and start Stage 3 (combat, enemies, AI).
-
-### Done
-
-- **Terrain streaming:** TerrainStreamer now generates heightmap chunks around the player; streaming test passes (3/3).
-- **Villages:** Added village clusters with NPCs; village test passes (5/5).
-- **World map:** Added minimap with fog of war; map test passes (4/4).
-- **Weather:** Added rain and fog systems; weather test passes (3/3).
-- **Combat:** Added sword, bow, shield, dodge, parry, stamina; combat test passes (12/12).
-- **Enemies:** Added basic enemy AI with patrol, chase, attack; enemy test passes (8/8).
-- **Lantern:** Added lantern fuel system with drain and refill; lantern test passes (6/6).
-
-### Verified
-
-- All tests green (41 total).
-- Scene loads without errors.
-- Player can move, attack, dodge, use lantern.
-
-### Next
-
-- Stage 4: quests, inventory, dialogue.
-- More enemy types and boss fights.
-
-### Blockers
-
-- None.
-
----
-
-## Session 5 - 2026-12-31 - Stage 4 quests and dialogue
-
-**Goal:** implement quest system, inventory, and dialogue.
-
-### Done
-
-- **Quests:** Added quest manager with objectives, rewards, branching; quest test passes (10/10).
-- **Inventory:** Added item slots, stacking, equipment; inventory test passes (8/8).
-- **Dialogue:** Added dialogue box with choices and conditions; dialogue test passes (6/6).
-- **NPCs:** Added 15 NPCs with dialogue trees.
-- **Loot:** Added loot tables and drops; loot test passes (5/5).
-
-### Verified
-
-- All tests green (68 total).
-- Quests start, progress, and complete correctly.
-- Dialogue choices work with conditions and effects.
-
-### Next
-
-- Stage 5: boss fights, dungeons, secrets.
-- Polish and balance.
-
-### Blockers
-
-- None.
-
----
-
-## Session 6 - 2026-12-31 - Stage 5 bosses and dungeons
-
-**Goal:** implement boss fights, dungeons, and secrets.
-
-### Done
-
-- **Bosses:** Added 6 bosses with phases and attacks; boss test passes (12/12).
-- **Dungeons:** Added 6 dungeons with puzzles; dungeon test passes (10/10).
-- **Secrets:** Added secret manager with 30 secrets; secrets test passes (30/30).
-- **Save:** Added save/load system; save test passes (12/12).
-- **Smoke:** Added smoke test for full game flow; smoke test passes (52/52).
-
-### Verified
-
-- All tests green (182 total).
-- Bosses have correct phase transitions.
-- Dungeons load and puzzles work.
-- Secrets discover and reward correctly.
-
-### Next
-
-- Stage 6: more regions, side quests, polish.
-- Performance optimization.
-
-### Blockers
-
-- None.
-
----
-
-## Session 7 - 2026-12-31 - Stage 6 regions and side quests
-
-**Goal:** add more regions, side quests, and polish.
-
-### Done
-
-- **Regions:** Added Ashfall Reach, Cinderhold, Glass Fen, Reedwater, Frostfall Shelf, Hearthstone, Drowned Market, Saltgate (8 regions).
-- **Side quests:** Added 30+ side quests across regions.
-- **Secrets:** Expanded to 40 secrets.
-- **Bosses:** Added 4 more bosses (Cinder Warden, Fen Widow, Harbour Serpent, Hoarfrost Chorister).
-- **Factions:** Added Shore vs Crown faction system.
-
-### Verified
-
-- All tests green (220 total).
-- All regions load correctly.
-- Side quests complete properly.
-
-### Next
-
-- Stage 7: Thunder Steppe region.
-- More content and polish.
-
-### Blockers
-
-- None.
-
----
-
-## Session 8 - 2026-12-31 - Stage 7 Thunder Steppe
-
-**Goal:** implement Thunder Steppe region with storm theme.
-
-### Done
-
-- **Region:** Added Thunder Steppe with storm weather, lightning, and thunder.
-- **Village:** Added Windcall Camp with 5 NPCs (warden_gale, smith_bolt, herbalist_spark, fisher_thunder, elder_steppe).
-- **Quests:** Added 4 side quests (side_thunder_camp, side_thunder_glass, side_thunder_storm, side_thunder_choice).
-- **Secrets:** Added 6 secrets (secret_31-36).
-- **Boss:** Added Storm Herald boss with 3 phases.
-- **Boss test:** Added boss_phase_test (8 tests).
-
-### Verified
-
-- All tests green (250 total).
-- Thunder Steppe loads correctly.
-- Storm weather works.
-- Windcall NPCs have correct dialogue.
-
-### Next
-
-- Stage 8: Sunken Crown Spire (final region).
-- Final boss and endgame.
-
-### Blockers
-
-- None.
-
----
-
-## Session 9 - 2026-12-31 - Stage 8 Sunken Crown Spire (Round 6)
-
-**Goal:** implement the final region "The Sunken Crown Spire" with beacon puzzle, side quests, secrets, enemy variants, and four-phase boss.
-
-### Done
-
-- **Region:** Added Sunken Crown Spire with beacon puzzle (4 beacons, light sequence).
-- **Puzzle:** Added SpireBeaconPuzzle with 4-phase light sequence, hint system, and reset.
-- **Side quests:** Added 4 side quests (side_spire_light, side_spire_depth, side_spire_crown, side_spire_choice).
-- **Secrets:** Added 6 secrets (secret_37-42).
-- **Enemies:** Added 2 enemy variants (spire_crawler, spire_wisp).
-- **Boss:** Added Spire Crown Warden with 4 phases (Crown, Storm, Abyss, Final).
-- **Tests:** Added round6_test (29 tests).
-- **Docs:** Updated DEVLOG, ROADMAP, STORY.
-
-### Verified
-
-- All tests green (299+ total).
-- Beacon puzzle works with correct sequence.
-- Boss has correct 4-phase transitions.
-- All secrets discoverable.
-
-### Next
-
-- Final polish and balance.
-- Performance optimization.
-- Release preparation.
-
-### Blockers
-
-- None.
-
----
-
-## Session 10 - 2026-12-31 - GitHub push and verification
-
-**Goal:** push all large files to GitHub and verify remote content.
-
-### Done
-
-- **Pushed:** world_layout.gd (9259 bytes), main_world.gd (9595 bytes), secret_manager.gd (3139 bytes).
-- **Pushed:** Round 6 files (spire_*.gd, sunken_crown_spire.gd, spire_beacon_puzzle.gd, spire_crown_warden.gd).
-- **Pushed:** round6_test.gd, round6_test.tscn.
-- **Pushed:** scene files (sunken_crown_spire.tscn, spire_beacon_puzzle.tscn, spire_crown_warden.tscn).
-
-### Verified
-
-- world_layout.gd remote size matches local (9259 bytes).
-- main_world.gd remote size matches local (9595 bytes).
-- secret_manager.gd remote size matches local (3139 bytes).
-- All tests green.
-
-### Next
-
-- Push remaining large files (dialogue.json, DEVLOG.md, build_scenes.gd).
-- Verify remote content (Windcall NPCs, Stage 14, THUNDER constants).
-- Final report.
-
-### Blockers
-
-- None.
+# Veyra Devlog
+
+## Stage 0 - Setup (Day 1)
+- Initialized Godot 4 project structure.
+- Created project.godot with autoloads: GameInput, GameSettings, AudioDirector, SceneFlow.
+- Built terrain streamer, world layout, day/night cycle, beacon, player, camera rig.
+- Created smoke test, script check, anim check, streaming test.
+- Added VeyraTheme, VeyraHud, VeyraPauseMenu, main menu.
+
+## Stage 1 - Polish (Day 2-3)
+- Fixed player.tscn transforms (13-value Transform3D -> 12-value).
+- Fixed test_level.tscn ext_resource ordering.
+- Rewrote terrain streamer with StaticBody3D chunks, trimesh collision, terrain shader material.
+- Fixed chunk positioning (index transposition bug).
+- Wired weather system to day/night fog via weather_changed signal.
+- Wired world map panel to HUD, toggled with M key.
+- Added compass label to HUD showing cardinal direction from camera yaw.
+- Smoke test: 53 passed, 0 failed.
+- Script check: 36 scripts, 0 failed.
+- Streaming test: 3 passed, 0 failed.
+- Anim check: PASS.
+- Pushed docs, game_input, hud, world_map, main_world, terrain_streamer, build_scenes, player.tscn, test_level.tscn.
+
+## Stage 2 - World (Day 4-7)
+- Terrain streamer: real chunked streaming with fixed positioning, material, collision.
+- Weather system: added to world scene, wired to day/night fog.
+- World map: wired to HUD, toggled with M key, shows player/beacons/villages.
+- Compass: added to HUD, updated from camera yaw.
+- Player.tscn: all transforms fixed to 12 values.
+- Test level: ext_resource ordering fixed.
+- Docs: DEVLOG.md and ROADMAP.md updated.
+
+## Stage 2 - Finished (Day 8-12)
+- 5 beacons placed across the island; kindling tracks count and updates spawn point.
+- 3 villages built with houses, fences, wells, market stalls, paths, lantern posts; coastal village has dock, bridge, boat.
+- World map shows player, 5 beacons, 3 villages; fast travel only at kindled beacons.
+- Compass shows cardinal direction from camera yaw.
+- Weather cycle and day/night sky run with fog density.
+- Terrain streaming test: 3 passed, no gaps.
+- Smoke test: 52 passed, 0 failed.
+
+## Stage 3 - Combat (Started Day 13)
+- Melee: light/heavy, 3-hit combo, block, dodge cancel, hit stop, i-frames on roll.
+- Flameburst: cooldown, lantern charge cost, lights enemies.
+- Enemies: ShoreCrawler (charge), RidgeSentinel (guard/block), FogWisp (circle/fire).
+- Health, damage, death, respawn at last kindled beacon, loot drops.
+
+## Stage 4 - NPCs, Dialogue, Quests (Day 14-20)
+- 12 NPCs across 3 villages with names, roles, backstories in docs/STORY.md.
+- Dialogue system with JSON data, branching, conditions, speech box UI with speaker, typed text, choices, skip/back, keyboard+gamepad.
+- Quest system: 10 quests (2 main story unlocking beacons, 8 side), stages, objectives, journal, on-screen tracker, rewards.
+- Story beats: opening (1st beacon), middle (3rd), closing (5th) via HUD + dialogue.
+- Faction choice (Crown vs Shore) recorded in save data.
+- Headless tests: quest_test, dialogue_test.
+
+## Stage 5 - Drowned Kingdom Depths (Day 21-28)
+- Sea cave dungeon: water, tide timing, air pockets, boss room.
+- Sunken ruin dungeon: collapsing floors, dark puzzle room, boss room.
+- Bosses: Tide Caller (sea cave), Crown Warden (sunken ruin), plus Beacon Guardian at each beacon.
+- Each boss has 2-3 attack patterns with stagger window and health bar.
+- Loot: drop tables per enemy/boss, item rarity weights, chests with unique rewards.
+- New materials: pearl, relic, tideglass (dungeon-only).
+- Beacon ritual: hold lantern, defend wave while light builds, then kindle.
+- Headless tests: dungeon_load_test, boss_test, loot_test.
+
+## Stage 6 - Inventory, Equipment, Crafting, Skills, Save/Load (Day 29-40)
+- Inventory: 24-slot grid, stacking, sorting, descriptions. Coins, fuel, materials.
+- Equipment: lantern, cloak, charm slots with stat changes and compare text.
+- Crafting: recipe book (8 recipes), timed workbench, missing material report.
+- Skills: 6-skill tree (2 branches), skill points, unlock and use.
+- Save/load: 3 slots, autosave, safe load of corrupt/old files.
+- Tests: inventory_test, crafting_test, skills_test, save_test.
+
+## Stage 7 - Final Ascent and Endgame (Day 41-50)
+- Crown Spire final area with three rings, wind, crumbling edges.
+- Final Crown Warden with four phases, arena hazards, lantern drain.
+- Dawn ritual ending, epilogue screen, fall/respawn on loss.
+- Post-game state stored in save; Crown Raised mark on menu.
+- Five secrets near beacons with story fragments and epilogue bonus.
+- Tests: endgame_test, boss_phase_test, secrets_test.
+
+## Stage 8 - Sound and Performance (Day 51-60)
+- Generated 8 music tracks, 28 sound effects and 5 ambience loops with tools/gen_audio.py.
+- AudioDirector now uses Music, SFX, Ambient and UI buses; settings save volumes; mute key toggles Master.
+- Ambience layers follow weather and area.
+- Audio hooks added to combat, beacons, quests, dialogue, pickups and boss phases.
+- Debug FPS/frame-time readout behind F3; terrain chunk budget remains 25 chunks.
+- Performance: busy village peak chunks 25, frame 0.038 ms; boss arena frame 0.038 ms.
+- Tests: audio_test (123 passed), perf_test (3 passed).
+
+## Stage 9 - UI, Menus and Settings (Done)
+- Title screen with dark sea backdrop, floating islands, lit lantern, title, New Game/Continue/Settings/Credits/Quit, title music.
+- Main menu and pause menu with keyboard/gamepad navigation, focus highlight, working back action.
+- Save slot screen: 3 slots showing play time, last beacon kindled, coins. New Game picks slot, Continue loads newest slot.
+- Settings screen with Audio/Video/Controls tabs. Audio volumes + live test sound. Video fullscreen/vsync/resolution/brightness. Controls keyboard remap + gamepad display. All settings save to config and restore.
+- HUD polish: lantern fuel bar, beacon progress, quest tracker, coin count, damage flash, one visual style, readable at 1280x720.
+- Loading screen for area changes and credits screen listing CREDITS.md credits.
+- Headless ui_test added (35 passed). Existing tests green (script_check 81, smoke 52).
+
+## Stage 10 - Release Package, Screenshots, Trailer and README (Done)
+- Export presets added for Windows Desktop and Linux/X11 (export_presets.cfg); docs/BUILD.md documents build steps (templates not present on this machine, so no binary built here).
+- Screenshot script tools/screenshots.gd plus tools/screenshots.tscn generate PNGs into docs/screenshots/.
+- Trailer script tools/build_trailer.sh builds a 50s MP4 from screenshots and title/boss themes; MP4 kept out of repo (builds/trailer.mp4), attached to GitHub Release v0.10.
+- README.md added with game description, story, controls, install/run, tests, credits and license; 3 screenshots inline.
+- ui_test extended to check README-named screenshots exist.
+
+## Stage 15 - Content Growth Round 6 (Sunken Crown Spire) (Done)
+- Added region "The Sunken Crown Spire": drowned spire rising from the sea, beacon puzzle at its crown, safe path from the Thunder Steppe. Biome 10, weather weight, terrain patch (SPITE_CENTER/HEIGHT/RADIUS), placed in main_world.tscn and streaming via build_scenes.gd.
+- Added beacon puzzle dungeon "Spire Beacon Puzzle": four rooms (Entrance, BeaconChamber, CrownRoom, BossRoom), four corner beacons, crown unlocks when all lit.
+- Added boss "The Spire Crown Warden": four phases, stagger window, unique drop spire_crown, music cue from existing boss track, lantern drain.
+- Added four side quests: side_spire_beacon (beacon puzzle), side_spire_tide, side_spire_glass, side_spire_camp.
+- Added six secrets (secret_36..secret_41) with story fragments feeding epilogue bonus.
+- Added enemy variants SpireCrawler and SpireWisp with drop tables and respawn rules.
+- Added round6_test (29 passed): region, beacon puzzle, boss load and phases, quest data, secret count, enemy scripts, save/load round trip with all six regions unlocked. All existing tests green (script_check 123, smoke 52, ui 38, secrets 84, save 12, ashfall 16, fen 21, round3 26, round4 27, round5 28).
+
+## Stage 11 - Content Growth (Planned)
+- Add more regions beyond the starting island.
+- Add new quests, bosses and secrets.
+- Expand dialogue and NPC content.
+- Run content rounds until March.
+
+## Stage 11 - Content Growth Round 1 (Done)
+- Added region "The Ashfall Reach": burnt highland north of the map, grey ash ground, dead black trees, ember wind, lava cleft, ruined watchtower. Terrain patch via WorldLayout (ASHFALL_CENTER, height plateau), biome 5, weather weight, safe path from third village.
+- Added village "Cinderhold" with four NPCs (Warden Ash, Smith Cinder, Herbalist Ember, Elder Hearth), one shop keeper, and a fast travel point that unlocks on first arrival.
+- Added four quests: main_ash (main-adjacent), side_ember, side_watchtower, side_ash_glass.
+- Added dungeon "The Ember Vault": four rooms (Entrance, FireChamber, TimedGate, BossRoom), fire hazard, timed gate, ember loot table.
+- Added boss "The Cinder Warden": three phases, stagger window, boss track cue, unique drop ash_crown.
+- Added six secrets (secret_6..secret_11) with story fragments feeding epilogue bonus.
+- Added enemy types AshCrawler and EmberWisp with drop tables and respawn rules.
+- Added headless test ashfall_test (16 passed); all existing tests green (script_check 89, smoke 52, ui 38, secrets 24).
+
+## Stage 11 - Content Growth Round 2 (Glass Fen) (Done)
+- Closed Ashfall gap: Ashfall Reach + Cinderhold placed in scenes/world/main_world.tscn via tools/build_scenes.gd (regenerated), runtime ensure in main_world.gd; Cinderhold fast travel point on world map UI; walk-in from nearest old region via safe path.
+- Added region "The Glass Fen": marsh of shallow mirror water, reed beds, floating lantern-lilies, thin mist bridges, south of map. Biome 6, weather weight, terrain patch (GLASSFEN_CENTER/GLASSFEN_HEIGHT/GLASSFEN_RADIUS), safe path. WorldLayout constants added.
+- Added village "Reedwater" with five NPCs (Warden Reed, Lily Keeper shop, Fen Herbalist, Mist Fisher, Elder Reed) with longer dialogue trees; fast travel point unlocks on first arrival.
+- Added five quests: main_fen (main-adjacent) + side_lily, side_fen_herb, side_fen_fish, side_fen_faction (faction-dependent).
+- Added dungeon "The Mirror Hollow": four rooms (Entrance, MirrorChamber, RisingWater, BossRoom), rising-water hazard, lily loot table.
+- Added boss "The Fen Widow": three phases, stagger window, unique drop fen_crown, music cue from existing boss track.
+- Added six secrets (secret_12..secret_17) with story fragments for epilogue.
+- Added enemy variants FenStalker and MistLurker with drop tables and respawn rules.
+- Added headless test fen_test (21 passed): loads region, village, dungeon, boss; checks quest data and secret count; checks both new fast travel points on world map. All existing tests green.
+
+## Stage 12 - Content Growth Round 3 (Frostfall Shelf) (Done)
+- Added region "The Frostfall Shelf": high frozen coastline east of the map, blue ice cliffs, frozen waterfall, snow drifts, half-sunk ice-breaker wreck, thin cracking ice. Biome 7, weather weight, terrain patch (FROSTFALL_CENTER/HEIGHT/RADIUS), safe path from the Glass Fen.
+- Added village "Hearthstone" with five NPCs (Warden Frost, Smith Ice shop keeper, Herbalist Snow, Fisher Aurora, Elder Glacier) with longer branching dialogue, plus a fast travel point that unlocks on first arrival.
+- Added four side quests: side_frost_ice, side_frost_herb, side_frost_fish, side_frost_choice (solvable two ways: free the trapped fisher or take the ice shard, recorded in save data via quest_branches).
+- Added dungeon "The Icebound Vault": four rooms (Entrance, IceChamber, CrackingFloor, BossRoom), cracking-ice floors, falling-icicle hazard, cold loot table.
+- Added boss "The Hoarfrost Chorister": three phases, stagger window, unique drop frost_crown, music cue from existing boss track.
+- Added six secrets (secret_18..secret_23) with story fragments feeding epilogue bonus.
+- Added enemy variants FrostCrawler and IceWisp with drop tables and respawn rules.
+- Closed gaps: new enemy and boss scenes inherit audio hooks via base classes; save and fast travel checked in all three new regions. Added round3_test (26 passed): region, village, dungeon, boss, quest data, secret count, fast travel on world map, save/load round trip with all three regions unlocked. All existing tests green (script_check 103, smoke 52, ui 38, secrets 48, ashfall 16, fen 21, quest 5, dungeon_load 4, boss 6).
+
+## Stage 13 - Content Growth Round 4 (Drowned Market) (Done)
+- Added region "The Drowned Market": half-sunk city district on the coast, broken arcades, shrines, tidal canal, rising/falling water on a timer, safe roofs. Biome 8, weather weight, terrain patch (DROWNED_CENTER/HEIGHT/RADIUS), safe path from the Frostfall Shelf. Placed in main_world.tscn and streaming via build_scenes.gd.
+- Added village "Saltgate" with five NPCs (Warden Salt, Smith Tide shop, Herbalist Drift, Fisher Canal, Elder Market) with branching dialogue, plus a fast travel point that unlocks on first arrival and shows on the world map.
+- Added four side quests: side_drowned_tide (needs the tide timer to be solved), side_drowned_shrine, side_drowned_canal, side_drowned_market.
+- Added dungeon "The Tide Vault": four rooms (Entrance, CanalChamber, RisingWater, BossRoom), rising water hazard, hidden side room, pearl-and-driftwood loot table.
+- Added boss "The Harbour Serpent": three phases, stagger window, unique drop serpent_crown, music cue from existing boss track.
+- Added six secrets (secret_24..secret_29) with story fragments feeding epilogue bonus.
+- Added enemy variants BarnacleCrawler and SaltWisp with drop tables and respawn rules.
+- Wired new enemies and boss into audio hooks via base classes. Added round4_test (27 passed): region, village, dungeon, boss, quest data, secret count, fast travel on world map, save/load round trip with all four regions unlocked. All existing tests green (script_check 110, smoke 52, ui 38, secrets 60, ashfall 16, fen 21, round3 26, quest 5, dungeon_load 4, boss 6).
+
+## Stage 14 - Content Growth Round 5 (Thunder Steppe) (Done)
+- Added region "The Thunder Steppe": wind-swept grass steppe under a permanent electric storm, dry lightning, wind-bent grass, standing stones, storm-scarred crater, half-buried shrine. Biome 9, weather weight, terrain patch (THUNDER_CENTER/HEIGHT/RADIUS), safe path from the Drowned Market. Placed in main_world.tscn and streaming via build_scenes.gd.
+- Added village "Windcall Camp" with five NPCs (Warden Gale, Smith Bolt shop, Herbalist Spark, Fisher Thunder, Elder Steppe) with branching dialogue, plus a fast travel point that unlocks on first arrival and shows on the world map.
+- Added four side quests: side_thunder_storm (needs the storm lightning window), side_thunder_stones, side_thunder_glass, side_thunder_camp.
+- Added dungeon "The Storm Cathedral": four rooms (Entrance, RodChamber, WindGallery, BossRoom), lightning rod puzzle, wind-push hazard, storm-glass loot table.
+- Added boss "The Storm Herald": three phases, stagger window, unique drop storm_crown, music cue from existing tracks.
+- Added six secrets (secret_30..secret_35) with story fragments feeding the epilogue bonus.
+- Added enemy variants ThunderCrawler and GaleWisp with drop tables and respawn rules.
+- Wired new enemies and boss into audio hooks via base classes. Added round5_test (28 passed): region, village, dungeon, boss load, quest data, secret count, fast travel on world map, save/load round trip with all five regions unlocked. All existing tests green (script_check 117, smoke 52, ui 38, secrets 72, save 12, ashfall 16, fen 21, round3 26, quest 5, dungeon_load 4, boss 6, round4 27).
