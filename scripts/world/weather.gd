@@ -43,5 +43,7 @@ func region_weight(region: String) -> float:
 			return 0.9
 		"The Lantern Orchard":
 			return 0.6
+		"The Saltwind Terraces":
+			return 0.8
 		_:
 			return 1.0
