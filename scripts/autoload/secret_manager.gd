@@ -7,7 +7,13 @@ var fragments: Dictionary = {
 	"secret_2": "The crown sank, but its will did not.",
 	"secret_3": "Five lights make one dawn.",
 	"secret_4": "The bearer carries more than a lantern.",
-	"secret_5": "The kingdom wakes when the crown rises."
+	"secret_5": "The kingdom wakes when the crown rises.",
+	"secret_6": "Ash falls where the crown once burned.",
+	"secret_7": "The watchtower fell, but its log remains.",
+	"secret_8": "Ember glass remembers the old fire.",
+	"secret_9": "The warden's line guards the highland still.",
+	"secret_10": "Cinderhold rose from the ash of the crown.",
+	"secret_11": "Six lights make the dawn complete."
 }
 
 signal secret_collected(secret_id: String)

@@ -10,10 +10,9 @@ func _ready() -> void:
 func _run() -> void:
 	var sm = get_node("/root/SecretManager")
 	sm.collected.clear()
-	for i in 5:
-		var sid := "secret_%d" % (i + 1)
-		_check(sm.collect(sid), "collect " + sid)
-		_check(sm.get_fragment(sid) != "", "fragment " + sid)
+	for sid in sm.fragments.keys():
+		_check(sm.collect(String(sid)), "collect " + String(sid))
+		_check(sm.get_fragment(String(sid)) != "", "fragment " + String(sid))
 	_check(sm.all_collected(), "all secrets collected")
 	_check(sm.epilogue_bonus(), "epilogue bonus unlocked")
 	print("Epilogue bonus: " + str(sm.epilogue_bonus()))
