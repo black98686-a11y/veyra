@@ -51,3 +51,9 @@ Long ago the Sunken Crown ruled the shore. Five beacons held back the fog. When 
 - The crown, beacons and villages now carry generated sound.
 - Weather and area change the ambient layers.
 - The debug readout shows frame time and chunk count.
+
+### Village 4 (Cinderhold, Ashfall Reach)
+13. **Warden Ash** - Village Warden. Guards the safe path into the Ashfall Reach; lost his family to the ember wind.
+14. **Smith Cinder** - Shop Keeper. Sells ember-forged gear and fuel in exchange for ash glass.
+15. **Herbalist Ember** - Herbalist. Studies fire-resistant herbs that grow on the burnt highland.
+16. **Elder Hearth** - Elder. Keeps the memory of the watchtower before it fell.
