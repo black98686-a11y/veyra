@@ -98,6 +98,20 @@ const SPIRE_HEIGHT: float = 18.0
 const SPIRE_RADIUS: float = 30.0
 const CROWN_CENTER: Vector2 = Vector2(0.0, -160.0)
 
+## Drowned orchard north-east of the spire: "The Lantern Orchard".
+const ORCHARD_CENTER: Vector2 = Vector2(130.0, -130.0)
+const ORCHARD_HEIGHT: float = 6.0
+const ORCHARD_RADIUS: float = 45.0
+const FRUITMERE_CENTER: Vector2 = Vector2(120.0, -120.0)
+
+## Safe path from the Sunken Crown Spire into the Lantern Orchard.
+const ORCHARD_PATH: Array[Vector2] = [
+	Vector2(0.0, -160.0),
+	Vector2(40.0, -150.0),
+	Vector2(80.0, -140.0),
+	Vector2(120.0, -130.0),
+]
+
 ## Safe path from the spawn area into the Glass Fen.
 const GLASSFEN_PATH: Array[Vector2] = [
 	Vector2(10.0, 50.0),
@@ -213,6 +227,11 @@ static func height_at(x: float, z: float) -> float:
 	var tsp: float = 1.0 - smoothstep(SPIRE_RADIUS, SPIRE_RADIUS + 16.0, dsp)
 	h = lerpf(h, SPIRE_HEIGHT, tsp)
 
+	# Lantern Orchard terraces.
+	var dor: float = Vector2(x, z).distance_to(ORCHARD_CENTER)
+	var tor: float = 1.0 - smoothstep(ORCHARD_RADIUS, ORCHARD_RADIUS + 16.0, dor)
+	h = lerpf(h, ORCHARD_HEIGHT, tor)
+
 	return h
 
 
@@ -265,13 +284,15 @@ static func forest_density(x: float, z: float) -> float:
 	return _noise_forest.get_noise_2d(x, z)
 
 
-## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken crown spire.
+## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken crown spire,11=lantern orchard.
 static func biome_at(x: float, z: float) -> int:
 	_ensure_noise()
 	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
 	var r: float = Vector2(x, z).length()
 	if z < -150.0:
 		return 10
+	if z < -110.0 and x > 80.0:
+		return 11
 	if z < -80.0 and x < -80.0:
 		return 9
 	if z < -80.0:
@@ -307,4 +328,5 @@ static func biome_height_mod(biome: int) -> float:
 		8: return -1.0
 		9: return 1.0
 		10: return 2.0
+		11: return 1.5
 		_: return 0.0
