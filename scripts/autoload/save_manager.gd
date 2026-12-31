@@ -67,6 +67,10 @@ func load_slot(slot: int) -> Dictionary:
 		out["game_finished"] = false
 	if not out.has("post_game_objectives"):
 		out["post_game_objectives"] = []
+	if not out.has("game_plus"):
+		out["game_plus"] = false
+	if not out.has("game_plus_active"):
+		out["game_plus_active"] = false
 	load_completed.emit(slot, true)
 	return out
 
@@ -116,6 +120,12 @@ func collect_state(world = null) -> Dictionary:
 		data["secrets"] = get_node("/root/SecretManager").to_dict()
 	data["game_finished"] = false
 	data["post_game_objectives"] = ["Help villagers", "Find secrets"]
+	var gp: bool = false
+	if has_node("/root/QuestManager"):
+		var qm = get_node("/root/QuestManager")
+		gp = (qm.chosen_ending != "")
+	data["game_plus"] = gp
+	data["game_plus_active"] = gp
 	return data
 
 func apply_state(data: Dictionary, world = null) -> void:
@@ -145,3 +155,24 @@ func apply_state(data: Dictionary, world = null) -> void:
 		for b in world.beacons:
 			if b != null and names.has(b.beacon_name):
 				b.force_lit()
+	if has_node("/root/QuestManager") and data.has("quest"):
+		var qdata: Dictionary = data["quest"]
+		var qm = get_node("/root/QuestManager")
+		if qdata.has("epilogue"):
+			qm.epilogue_text = String(qdata["epilogue"])
+		if qdata.has("ending"):
+			qm.chosen_ending = String(qdata["ending"])
+
+func is_game_plus(data: Dictionary) -> bool:
+	if data.has("game_plus"):
+		return bool(data["game_plus"])
+	if data.has("game_plus_active"):
+		return bool(data["game_plus_active"])
+	return false
+
+func is_game_plus_active(data: Dictionary) -> bool:
+	if data.has("game_plus_active"):
+		return bool(data["game_plus_active"])
+	if data.has("game_plus"):
+		return bool(data["game_plus"])
+	return false
