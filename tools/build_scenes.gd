@@ -263,6 +263,31 @@ func _build_world() -> Array[String]:
 			b.set("beacon_name", "Beacon %d" % (i + 1))
 		root.add_child(b)
 
+	# --- New regions (Ashfall Reach, Glass Fen) ---
+	var ashfall := Node3D.new()
+	ashfall.name = "AshfallReach"
+	ashfall.position = Vector3(WorldLayout.ASHFALL_CENTER.x, WorldLayout.height_at(WorldLayout.ASHFALL_CENTER.x, WorldLayout.ASHFALL_CENTER.y), WorldLayout.ASHFALL_CENTER.y)
+	ashfall.set_script(load("res://scripts/world/ashfall_reach.gd"))
+	root.add_child(ashfall)
+
+	var cinderhold := Node3D.new()
+	cinderhold.name = "Cinderhold"
+	cinderhold.position = Vector3(WorldLayout.CINDERHOLD_CENTER.x, WorldLayout.height_at(WorldLayout.CINDERHOLD_CENTER.x, WorldLayout.CINDERHOLD_CENTER.y), WorldLayout.CINDERHOLD_CENTER.y)
+	cinderhold.set_script(load("res://scripts/world/cinderhold.gd"))
+	root.add_child(cinderhold)
+
+	var glassfen := Node3D.new()
+	glassfen.name = "GlassFen"
+	glassfen.position = Vector3(WorldLayout.GLASSFEN_CENTER.x, WorldLayout.height_at(WorldLayout.GLASSFEN_CENTER.x, WorldLayout.GLASSFEN_CENTER.y), WorldLayout.GLASSFEN_CENTER.y)
+	glassfen.set_script(load("res://scripts/world/glass_fen.gd"))
+	root.add_child(glassfen)
+
+	var reedwater := Node3D.new()
+	reedwater.name = "Reedwater"
+	reedwater.position = Vector3(WorldLayout.REEDWATER_CENTER.x, WorldLayout.height_at(WorldLayout.REEDWATER_CENTER.x, WorldLayout.REEDWATER_CENTER.y), WorldLayout.REEDWATER_CENTER.y)
+	reedwater.set_script(load("res://scripts/world/reedwater.gd"))
+	root.add_child(reedwater)
+
 	# --- Player ---
 	if ResourceLoader.exists(PLAYER_PATH):
 		var player := (load(PLAYER_PATH) as PackedScene).instantiate() as Node3D
