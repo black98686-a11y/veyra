@@ -20,6 +20,7 @@ func _run() -> void:
 	for step in range(20):
 		fake_player.global_position = Vector3(step * 10.0, 0, 0)
 		await get_tree().process_frame
+		await get_tree().process_frame
 		var keys: Array = streamer.get_loaded_keys()
 		counts.append(streamer.loaded_count)
 		# Check no gap: all expected keys present
