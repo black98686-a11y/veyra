@@ -38,6 +38,7 @@ var camera_rig: ThirdPersonCamera
 var visual: Node3D
 var model: Node3D
 var anim: AnimationPlayer
+var anim_tree: AnimationTree
 var lantern_light: OmniLight3D
 var lantern_pivot: Node3D
 
@@ -76,6 +77,13 @@ func _ready() -> void:
 		_prepare_model()
 		anim = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		if anim != null:
+			anim_tree = AnimationTree.new()
+			anim_tree.name = "AnimationTree"
+			anim_tree.anim_player = anim.get_path()
+			var sm := AnimationNodeStateMachine.new()
+			anim_tree.tree_root = sm
+			anim_tree.active = false
+			model.add_child(anim_tree)
 			for anim_name in ["Idle", "Walking_A", "Walking_B", "Running_A", "Running_B", "Jump_Idle", "Dodge_Forward", "Jump_Start", "Jump_Land"]:
 				var full := _anim_name(anim_name)
 				if full != "":
