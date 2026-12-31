@@ -154,3 +154,11 @@
 - [x] 6 secrets (secret_36..secret_41)
 - [x] 2 spire enemy variants (SpireCrawler, SpireWisp)
 - [x] round6_test (29 passed); all existing tests green
+
+## Stage 16 - Content Growth Round 7 (Done)
+- [x] Wired Sunken Crown Spire into main world (main_world.tscn, build_scenes.gd, SPIRE_PATH, fast travel point)
+- [x] Lantern Rest village (5 NPCs, shop, fast travel)
+- [x] 3 new side quests (side_spire_lantern, side_spire_crown, side_spire_depths)
+- [x] 2 new enemy variants (SpireGuard, TideWraith) with drop tables and respawn rules
+- [x] 6 secrets (secret_42..secret_47)
+- [x] round7_test (20 passed); all existing tests green
