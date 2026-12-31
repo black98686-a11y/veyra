@@ -348,6 +348,18 @@ func _build_world() -> Array[String]:
 	fruitmere.set_script(load("res://scripts/world/fruitmere.gd"))
 	root.add_child(fruitmere)
 
+	var saltwind_terraces := Node3D.new()
+	saltwind_terraces.name = "SaltwindTerraces"
+	saltwind_terraces.position = Vector3(WorldLayout.TERRACE_CENTER.x, WorldLayout.height_at(WorldLayout.TERRACE_CENTER.x, WorldLayout.TERRACE_CENTER.y), WorldLayout.TERRACE_CENTER.y)
+	saltwind_terraces.set_script(load("res://scripts/world/saltwind_terraces.gd"))
+	root.add_child(saltwind_terraces)
+
+	var brinewatch := Node3D.new()
+	brinewatch.name = "Brinewatch"
+	brinewatch.position = Vector3(WorldLayout.BRINEWATCH_CENTER.x, WorldLayout.height_at(WorldLayout.BRINEWATCH_CENTER.x, WorldLayout.BRINEWATCH_CENTER.y), WorldLayout.BRINEWATCH_CENTER.y)
+	brinewatch.set_script(load("res://scripts/world/brinewatch.gd"))
+	root.add_child(brinewatch)
+
 	# --- Player ---
 	if ResourceLoader.exists(PLAYER_PATH):
 		var player := (load(PLAYER_PATH) as PackedScene).instantiate() as Node3D
