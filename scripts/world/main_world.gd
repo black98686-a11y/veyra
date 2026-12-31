@@ -22,6 +22,7 @@ var world_builder: WorldBuilder
 var terrain: TerrainStreamer
 var weather: WeatherSystem
 var world_map: WorldMapPanel
+var dialogue_box
 
 var beacons_lit: int = 0
 
@@ -54,8 +55,6 @@ func _exit_tree() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
-# ---------------------------------------------------------------- gameplay ----
-
 func _setup_gameplay() -> void:
 	if weather != null:
 		weather.weather_changed.connect(_on_weather_changed)
@@ -81,7 +80,9 @@ func _setup_gameplay() -> void:
 		hud.pause_changed.connect(_on_pause_changed)
 		if not SceneFlow.are_assets_ready():
 			hud.show_toast("Third-party assets are missing. Run scripts/fetch_assets.sh, then restart.", 12.0)
-	# World map
+	dialogue_box = (load("res://scripts/ui/dialogue_box.gd") as Script).new()
+	if hud != null:
+		hud.add_child(dialogue_box)
 	world_map = WorldMapPanel.new()
 	world_map.player = player
 	world_map.beacons = beacons
@@ -149,17 +150,27 @@ func _on_beacon_kindled(kindled_beacon: VeyraBeacon) -> void:
 	beacons_lit += 1
 	if player != null:
 		player.spawn_position = kindled_beacon.flame_position() + Vector3(0.0, -2.0, 0.0)
-	if kindled_beacon == beacon:
-		var flame: Vector3 = beacon.flame_position()
-		AudioDirector.play_at(&"beacon_before", flame, -2.0, 0.9, 90.0)
-		AudioDirector.play_at(&"beacon_hum", flame, 2.0, 0.72, 140.0)
-		AudioDirector.play_at(&"beacon_chime", flame, 0.0, 1.0, 140.0)
-		_in_range = false
-		if hud != null:
-			hud.set_beacons(beacons_lit, TOTAL_BEACONS)
-			hud.set_prompt("", false)
-			hud.set_objective("The First Beacon burns. Its light wakes the road to the four beacons beyond Emberlight Shore.")
-			hud.show_toast("Aurel's Lantern is kindled!  The dark recedes.", 5.0)
+	var flame: Vector3 = kindled_beacon.flame_position()
+	AudioDirector.play_at(&"beacon_before", flame, -2.0, 0.9, 90.0)
+	AudioDirector.play_at(&"beacon_hum", flame, 2.0, 0.72, 140.0)
+	AudioDirector.play_at(&"beacon_chime", flame, 0.0, 1.0, 140.0)
+	_in_range = false
+	if hud != null:
+		hud.set_beacons(beacons_lit, TOTAL_BEACONS)
+		hud.set_prompt("", false)
+	if beacons_lit == 1:
+		hud.set_objective("The First Beacon burns. Seek Elder Maren.")
+		hud.show_toast("Aurel's Lantern is kindled! The dark recedes.", 5.0)
+		DialogueManager.start_dialogue("elder_maren", "start")
+	elif beacons_lit == 3:
+		hud.set_objective("Three beacons burn. The crown stirs.")
+		hud.show_toast("The middle light burns. The crown stirs.", 5.0)
+	elif beacons_lit == 5:
+		hud.set_objective("All five beacons burn. Stand at the shore at dawn.")
+		hud.show_toast("All five beacons burn! The crown rises.", 5.0)
+	else:
+		hud.set_objective("Kindle the next beacon.")
+		hud.show_toast("A beacon is kindled.", 4.0)
 
 
 func _on_weather_changed(_state: int) -> void:
@@ -199,8 +210,6 @@ func fast_travel_to_beacon(target_beacon: VeyraBeacon = null) -> void:
 		player.global_position = target_beacon.flame_position() + Vector3(0.0, -2.0, 0.0)
 		player.velocity = Vector3.ZERO
 
-
-# ---------------------------------------------------------------- preview ----
 
 func _setup_preview() -> void:
 	if player != null:
