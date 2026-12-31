@@ -46,6 +46,11 @@ Newest entry first. One entry per work session: what was done, what was verified
 - Software rendering for the screenshot tour takes about 6-7 minutes; fine for CI but slow for iteration.
 - No physical gamepad or audio device was available to test input/audio by hand.
 
+### Stage 0 push note (2026-12-31)
+
+- `scenes/world/main_world.tscn` (109 KB) could not be pushed through the GitHub integration tool (message size limit). It remains in the local worktree. A clean clone can regenerate it with `godot --headless --path . --script scripts/gen_world_scene.gd` (added for this purpose) or the full `tools/build_scenes.gd`. All other Stage 0 files are pushed.
+- `scripts/gen_world_scene.gd` added: thin wrapper that calls `tools/build_scenes.gd`'s `_build_world()` to rebuild only the world scene.
+
 ### Next session (Stage 1 - player controller polish + animation)
 
 1. Movement feel pass (accel curves, slope handling, step-up, turn-in-place, dodge roll) and an AnimationTree with blend spaces; add dodge/interact animations from the KayKit set.
