@@ -1,3 +1,4 @@
+class_name Enemy
 extends CharacterBody3D
 ## Base enemy with health, AI states and loot drop.
 

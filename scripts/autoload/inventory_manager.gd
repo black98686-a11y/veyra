@@ -72,6 +72,11 @@ func add_item(item_id: String, count: int = 1) -> bool:
 	_sync_quest_manager()
 	inventory_changed.emit()
 	item_added.emit(item_id, count)
+	if has_node("/root/AudioDirector"):
+		if item_id == "coins":
+			get_node("/root/AudioDirector").play_sfx(&"coin_pickup")
+		else:
+			get_node("/root/AudioDirector").play_sfx(&"item_pickup")
 	return true
 
 func remove_item(item_id: String, count: int = 1) -> bool:

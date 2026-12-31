@@ -7,6 +7,8 @@ var summary_label: Label
 func _ready() -> void:
 	layer = 20
 	_build()
+	if has_node("/root/AudioDirector"):
+		get_node("/root/AudioDirector").play_track("ending")
 
 func _build() -> void:
 	var root := Control.new()
