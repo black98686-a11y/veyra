@@ -19,6 +19,16 @@
       {"item": "coins", "weight": 3}, {"item": "herb", "weight": 2}, {"item": "relic", "weight": 4}, {"item": "tideglass", "weight": 3}, {"item": "lantern_fuel", "weight": 2}
     ], "guaranteed": ["relic", "tideglass"]},
     "sea_cave_chest": {"rolls": 1, "pool": [{"item": "pearl", "weight": 1}], "guaranteed": ["pearl", "coins"]},
-    "sunken_ruin_chest": {"rolls": 1, "pool": [{"item": "relic", "weight": 1}], "guaranteed": ["relic", "tideglass"]}
+    "sunken_ruin_chest": {"rolls": 1, "pool": [{"item": "relic", "weight": 1}], "guaranteed": ["relic", "tideglass"]},
+    "ash_crawler": {"rolls": 1, "pool": [
+      {"item": "coins", "weight": 4}, {"item": "iron", "weight": 3}, {"item": "lantern_fuel", "weight": 2}
+    ]},
+    "ember_wisp": {"rolls": 1, "pool": [
+      {"item": "coins", "weight": 3}, {"item": "herb", "weight": 3}, {"item": "lantern_fuel", "weight": 4}
+    ]},
+    "ember_vault_boss": {"rolls": 3, "pool": [
+      {"item": "coins", "weight": 3}, {"item": "iron", "weight": 2}, {"item": "relic", "weight": 4}, {"item": "tideglass", "weight": 3}, {"item": "lantern_fuel", "weight": 2}
+    ], "guaranteed": ["relic", "tideglass"]},
+    "ember_vault_chest": {"rolls": 1, "pool": [{"item": "relic", "weight": 1}], "guaranteed": ["relic", "tideglass"]}
   }
 }
