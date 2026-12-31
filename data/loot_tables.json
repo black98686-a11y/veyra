@@ -1,0 +1,24 @@
+{
+  "tables": {
+    "shore_crawler": {"rolls": 1, "pool": [
+      {"item": "coins", "weight": 5}, {"item": "iron", "weight": 3}, {"item": "herb", "weight": 2}, {"item": "lantern_fuel", "weight": 1}
+    ]},
+    "ridge_sentinel": {"rolls": 2, "pool": [
+      {"item": "coins", "weight": 4}, {"item": "iron", "weight": 5}, {"item": "lantern_fuel", "weight": 2}
+    ], "guaranteed": ["iron"]},
+    "fog_wisp": {"rolls": 1, "pool": [
+      {"item": "coins", "weight": 3}, {"item": "herb", "weight": 4}, {"item": "lantern_fuel", "weight": 3}
+    ]},
+    "beacon_guardian": {"rolls": 2, "pool": [
+      {"item": "coins", "weight": 4}, {"item": "iron", "weight": 3}, {"item": "herb", "weight": 3}, {"item": "lantern_fuel", "weight": 3}
+    ], "guaranteed": ["lantern_fuel"]},
+    "sea_cave_boss": {"rolls": 3, "pool": [
+      {"item": "coins", "weight": 3}, {"item": "iron", "weight": 2}, {"item": "pearl", "weight": 4}, {"item": "tideglass", "weight": 3}, {"item": "lantern_fuel", "weight": 2}
+    ], "guaranteed": ["pearl", "relic"]},
+    "sunken_ruin_boss": {"rolls": 3, "pool": [
+      {"item": "coins", "weight": 3}, {"item": "herb", "weight": 2}, {"item": "relic", "weight": 4}, {"item": "tideglass", "weight": 3}, {"item": "lantern_fuel", "weight": 2}
+    ], "guaranteed": ["relic", "tideglass"]},
+    "sea_cave_chest": {"rolls": 1, "pool": [{"item": "pearl", "weight": 1}], "guaranteed": ["pearl", "coins"]},
+    "sunken_ruin_chest": {"rolls": 1, "pool": [{"item": "relic", "weight": 1}], "guaranteed": ["relic", "tideglass"]}
+  }
+}
