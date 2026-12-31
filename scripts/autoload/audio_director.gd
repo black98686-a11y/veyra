@@ -7,9 +7,9 @@ var _cache: Dictionary = {}
 var _pool: Array[AudioStreamPlayer] = []
 var _next_player: int = 0
 var _music_player: AudioStreamPlayer
-var _ambience_player: AudioStreamPlayer
+var _ambience_players: Dictionary = {}
+var _ambience_active: Dictionary = {}
 var _current_track: String = ""
-var _current_ambience: String = ""
 
 const TRACKS: Dictionary = {
 	"title": "music/title.wav",
@@ -98,10 +98,6 @@ func _ready() -> void:
 		_music_player.name = "Music"
 		_music_player.bus = &"Music"
 		add_child(_music_player)
-		_ambience_player = AudioStreamPlayer.new()
-		_ambience_player.name = "Ambience"
-		_ambience_player.bus = &"Ambient"
-		add_child(_ambience_player)
 
 var _muted: bool = false
 
@@ -224,36 +220,65 @@ func stop_music() -> void:
 func play_ambience(name: String, volume_db: float = -12.0) -> void:
 	if not AMBIENCE.has(name):
 		return
-	if _ambience_player == null:
+	if DisplayServer.get_name() == "headless":
 		return
-	if _current_ambience == name and _ambience_player.playing:
+	if _ambience_active.get(name, false):
+		var existing := _ambience_players.get(name, null) as AudioStreamPlayer
+		if existing != null:
+			existing.volume_db = volume_db
 		return
-	_current_ambience = name
 	var stream := _load_stream(AMBIENCE[name])
 	if stream == null:
 		return
 	if stream is AudioStreamWAV:
 		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	_ambience_player.stream = stream
-	_ambience_player.volume_db = volume_db
-	_ambience_player.play()
+	var player := AudioStreamPlayer.new()
+	player.name = "Ambience_%s" % name
+	player.bus = &"Ambient"
+	player.stream = stream
+	player.volume_db = volume_db
+	add_child(player)
+	player.play()
+	_ambience_players[name] = player
+	_ambience_active[name] = true
 
-func stop_ambience() -> void:
-	if _ambience_player != null:
-		_ambience_player.stop()
-	_current_ambience = ""
+func stop_ambience(name: String = "") -> void:
+	if name.is_empty():
+		for key in _ambience_players.keys():
+			var p := _ambience_players[key] as AudioStreamPlayer
+			if p != null:
+				p.stop()
+		_ambience_players.clear()
+		_ambience_active.clear()
+		return
+	var player := _ambience_players.get(name, null) as AudioStreamPlayer
+	if player != null:
+		player.stop()
+	_ambience_players.erase(name)
+	_ambience_active.erase(name)
 
 func set_ambience_for_weather(weather: String, area: String) -> void:
+	var desired: Array[String] = []
 	if weather == "rain":
-		play_ambience("rain")
+		desired.append("rain")
 	elif weather == "wind":
-		play_ambience("wind")
+		desired.append("wind")
 	else:
-		play_ambience("sea")
+		desired.append("sea")
 	if area == "village":
-		play_ambience("village")
+		desired.append("village")
 	elif area == "dungeon":
-		play_ambience("dungeon")
+		desired.append("dungeon")
+	for key in AMBIENCE.keys():
+		if desired.has(key):
+			var vol := -12.0
+			if key == "village":
+				vol = -14.0
+			elif key == "dungeon":
+				vol = -16.0
+			play_ambience(key, vol)
+		else:
+			stop_ambience(key)
 
 func _resolve_sfx(sound: StringName) -> AudioStream:
 	if not SFX.has(sound):
