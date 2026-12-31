@@ -16,6 +16,7 @@ var prompt_panel: PanelContainer
 var prompt_label: Label
 var toast_label: Label
 var hint_label: Label
+var quest_tracker_label: Label
 var pause_menu: VeyraPauseMenu
 
 var is_paused: bool = false
@@ -27,6 +28,12 @@ func _ready() -> void:
 	layer = 10
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build()
+	if has_node("/root/QuestManager"):
+		var qm = get_node("/root/QuestManager")
+		qm.quest_started.connect(func(qid: String) -> void: _refresh_tracker())
+		qm.quest_completed.connect(func(qid: String) -> void: _refresh_tracker())
+		qm.objective_updated.connect(func(qid: String, oid: String) -> void: _refresh_tracker())
+	_refresh_tracker()
 
 
 func _build() -> void:
@@ -37,7 +44,6 @@ func _build() -> void:
 	root.theme = VeyraTheme.build()
 	add_child(root)
 
-	# --- Quest card (top-left) ---
 	var quest_card := PanelContainer.new()
 	quest_card.name = "QuestCard"
 	quest_card.custom_minimum_size = Vector2(300, 0)
@@ -53,7 +59,6 @@ func _build() -> void:
 	quest_vbox.add_child(objective_label)
 	root.add_child(quest_card)
 
-	# --- Beacon counter (top-right) ---
 	var beacon_card := PanelContainer.new()
 	beacon_card.name = "BeaconCard"
 	beacon_card.custom_minimum_size = Vector2(180, 0)
@@ -68,7 +73,6 @@ func _build() -> void:
 	beacon_vbox.add_child(beacons_label)
 	root.add_child(beacon_card)
 
-	# --- Clock + compass (top-center) ---
 	var clock_card := PanelContainer.new()
 	clock_card.name = "ClockCard"
 	clock_card.custom_minimum_size = Vector2(160, 0)
@@ -94,7 +98,6 @@ func _build() -> void:
 	clock_vbox.add_child(phase_label)
 	root.add_child(clock_card)
 
-	# --- Interaction prompt (bottom-center) ---
 	prompt_panel = PanelContainer.new()
 	prompt_panel.name = "PromptPanel"
 	prompt_panel.custom_minimum_size = Vector2(320, 0)
@@ -111,7 +114,6 @@ func _build() -> void:
 	prompt_margin.add_child(prompt_label)
 	root.add_child(prompt_panel)
 
-	# --- Toast (bottom-center, above prompt) ---
 	toast_label = VeyraTheme.label("", 16, VeyraTheme.COLOR_TEXT)
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast_label.position = Vector2(320, 560)
@@ -120,12 +122,16 @@ func _build() -> void:
 	toast_label.visible = false
 	root.add_child(toast_label)
 
-	# --- Hint (bottom-left) ---
+	quest_tracker_label = VeyraTheme.label("", 12, VeyraTheme.COLOR_TEXT_DIM)
+	quest_tracker_label.position = Vector2(900, 620)
+	quest_tracker_label.custom_minimum_size = Vector2(360, 0)
+	quest_tracker_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	root.add_child(quest_tracker_label)
+
 	hint_label = VeyraTheme.label("WASD move  |  Shift sprint  |  Space jump  |  E interact  |  Q dodge  |  Esc pause  |  M map", 12, VeyraTheme.COLOR_TEXT_DIM)
 	hint_label.position = Vector2(20, 690)
 	root.add_child(hint_label)
 
-	# --- Pause menu ---
 	pause_menu = VeyraPauseMenu.new()
 	pause_menu.visible = false
 	add_child(pause_menu)
@@ -184,6 +190,22 @@ func set_compass(yaw_rad: float) -> void:
 	if compass_label.text != text:
 		compass_label.text = text
 
+
+func _refresh_tracker() -> void:
+	if quest_tracker_label == null:
+		return
+	var qm = get_node_or_null("/root/QuestManager")
+	if qm == null:
+		quest_tracker_label.text = ""
+		return
+	var lines: Array[String] = []
+	for qid in qm.active_quests.keys():
+		var q = qm.quests.get(qid, {})
+		lines.append(q.get("title", qid))
+		for obj in qm.get_active_objectives(qid):
+			if not obj.get("done", false):
+				lines.append("  - " + obj.get("text", ""))
+	quest_tracker_label.text = "\n".join(lines)
 
 func show_toast(text: String, duration: float = 3.0) -> void:
 	if toast_label == null:
