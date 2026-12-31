@@ -336,6 +336,18 @@ func _build_world() -> Array[String]:
 	lantern_rest.set_script(load("res://scripts/world/lantern_rest.gd"))
 	root.add_child(lantern_rest)
 
+	var lantern_orchard := Node3D.new()
+	lantern_orchard.name = "LanternOrchard"
+	lantern_orchard.position = Vector3(WorldLayout.ORCHARD_CENTER.x, WorldLayout.height_at(WorldLayout.ORCHARD_CENTER.x, WorldLayout.ORCHARD_CENTER.y), WorldLayout.ORCHARD_CENTER.y)
+	lantern_orchard.set_script(load("res://scripts/world/lantern_orchard.gd"))
+	root.add_child(lantern_orchard)
+
+	var fruitmere := Node3D.new()
+	fruitmere.name = "Fruitmere"
+	fruitmere.position = Vector3(WorldLayout.FRUITMERE_CENTER.x, WorldLayout.height_at(WorldLayout.FRUITMERE_CENTER.x, WorldLayout.FRUITMERE_CENTER.y), WorldLayout.FRUITMERE_CENTER.y)
+	fruitmere.set_script(load("res://scripts/world/fruitmere.gd"))
+	root.add_child(fruitmere)
+
 	# --- Player ---
 	if ResourceLoader.exists(PLAYER_PATH):
 		var player := (load(PLAYER_PATH) as PackedScene).instantiate() as Node3D
