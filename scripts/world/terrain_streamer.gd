@@ -20,13 +20,11 @@ func _process(_delta: float) -> void:
 		return
 	var px: int = int(floor(_target.global_position.x / CHUNK_SIZE))
 	var pz: int = int(floor(_target.global_position.z / CHUNK_SIZE))
-	# Load needed chunks
 	for x in range(px - LOAD_RADIUS, px + LOAD_RADIUS + 1):
 		for z in range(pz - LOAD_RADIUS, pz + LOAD_RADIUS + 1):
 			var key := Vector2i(x, z)
 			if not _chunks.has(key):
 				_chunks[key] = _create_chunk(x, z)
-	# Unload distant chunks
 	for key in _chunks.keys():
 		if abs(key.x - px) > LOAD_RADIUS or abs(key.y - pz) > LOAD_RADIUS:
 			var chunk = _chunks[key]
@@ -40,7 +38,6 @@ func get_loaded_keys() -> Array:
 func _create_chunk(cx: int, cz: int) -> MeshInstance3D:
 	var chunk := MeshInstance3D.new()
 	chunk.name = "Chunk_%d_%d" % [cx, cz]
-	# Generate heightmap mesh for this chunk
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var res: int = 9
@@ -51,7 +48,6 @@ func _create_chunk(cx: int, cz: int) -> MeshInstance3D:
 			var wz: float = (cz * CHUNK_SIZE) + j * step
 			var h: float = WorldLayout.height_at(wx, wz)
 			st.add_vertex(Vector3(i * step, h, j * step))
-	# Indices
 	for i in range(res - 1):
 		for j in range(res - 1):
 			var a: int = i * res + j

@@ -20,6 +20,14 @@ const VILLAGE_CENTER: Vector2 = Vector2(30.0, 18.0)
 const VILLAGE_RADIUS: float = 16.0
 const VILLAGE_HEIGHT: float = 2.8
 
+## Second village (coastal, with dock/bridge/boat).
+const VILLAGE2_CENTER: Vector2 = Vector2(-40.0, 50.0)
+const VILLAGE2_HEIGHT: float = 1.5
+
+## Third village (small, inland).
+const VILLAGE3_CENTER: Vector2 = Vector2(60.0, -40.0)
+const VILLAGE3_HEIGHT: float = 5.0
+
 ## Where the lantern-bearer wakes up: a small rise on the south shore.
 const SPAWN_POS: Vector2 = Vector2(10.0, 50.0)
 const SPAWN_HEIGHT: float = 4.6
