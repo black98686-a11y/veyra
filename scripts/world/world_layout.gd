@@ -28,7 +28,19 @@ const VILLAGE2_HEIGHT: float = 1.5
 const VILLAGE3_CENTER: Vector2 = Vector2(60.0, -40.0)
 const VILLAGE3_HEIGHT: float = 5.0
 
-## Where the lantern-bearer wakes up: a small rise on the south shore.
+## Burnt highland north of the shore: "The Ashfall Reach".
+const ASHFALL_CENTER: Vector2 = Vector2(0.0, -130.0)
+const ASHFALL_HEIGHT: float = 14.0
+const ASHFALL_RADIUS: float = 40.0
+
+## Safe path from the third village into the Ashfall Reach.
+const ASHFALL_PATH: Array[Vector2] = [
+	Vector2(60.0, -40.0),
+	Vector2(40.0, -70.0),
+	Vector2(20.0, -95.0),
+	Vector2(0.0, -120.0),
+]
+
 const SPAWN_POS: Vector2 = Vector2(10.0, 50.0)
 const SPAWN_HEIGHT: float = 4.6
 
@@ -96,6 +108,11 @@ static func height_at(x: float, z: float) -> float:
 	var ts: float = 1.0 - smoothstep(5.0, 16.0, ds)
 	h = lerpf(h, SPAWN_HEIGHT, ts)
 
+	# Ashfall highland plateau.
+	var da: float = Vector2(x, z).distance_to(ASHFALL_CENTER)
+	var ta: float = 1.0 - smoothstep(ASHFALL_RADIUS, ASHFALL_RADIUS + 16.0, da)
+	h = lerpf(h, ASHFALL_HEIGHT, ta)
+
 	return h
 
 
@@ -148,11 +165,13 @@ static func forest_density(x: float, z: float) -> float:
 	return _noise_forest.get_noise_2d(x, z)
 
 
-## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore.
+## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach.
 static func biome_at(x: float, z: float) -> int:
 	_ensure_noise()
 	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
 	var r: float = Vector2(x, z).length()
+	if z < -80.0:
+		return 5
 	if r < 60.0:
 		return 0
 	if n > 0.3:
@@ -172,4 +191,5 @@ static func biome_height_mod(biome: int) -> float:
 		2: return 3.5
 		3: return -0.5
 		4: return -2.0
+		5: return 4.0
 		_: return 0.0

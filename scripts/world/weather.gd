@@ -27,3 +27,11 @@ func get_fog_density() -> float:
 
 func get_rain_intensity() -> float:
 	return 1.0 if current_state == State.RAIN else 0.0
+
+## Per-region weather weight (ember wind heavier in the Ashfall Reach).
+func region_weight(region: String) -> float:
+	match region:
+		"Ashfall Reach":
+			return 0.8
+		_:
+			return 1.0
