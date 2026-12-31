@@ -18,7 +18,7 @@ var epilogue_text: String = ""
 var chosen_ending: String = ""
 var endings: Dictionary = {}
 var player_coins: int = 0
-var crafting_materials: Dictionary = {"iron": 0, "herb": 0, "pearl": 0, "relic": 0, "tideglass": 0}
+var crafting_materials: Dictionary = {"iron": 0, "herb": 0, "pearl": 0, "relic": 0, "tideglass": 0, "lanternfruit": 0}
 var lantern_fuel: float = 0.0
 
 func _ready() -> void:
@@ -207,7 +207,7 @@ func _sync_from_inventory() -> void:
 	var inv = get_node("/root/InventoryManager")
 	player_coins = inv.get_count("coins")
 	lantern_fuel = float(inv.get_count("lantern_fuel"))
-	var mats := ["iron", "herb", "pearl", "relic", "tideglass"]
+	var mats := ["iron", "herb", "pearl", "relic", "tideglass", "lanternfruit"]
 	for m in mats:
 		crafting_materials[m] = inv.get_count(m)
 
@@ -218,7 +218,7 @@ func reset() -> void:
 	journal.clear()
 	faction_standing = {"crown": 0, "shore": 0}
 	player_coins = 0
-	crafting_materials = {"iron": 0, "herb": 0, "pearl": 0, "relic": 0, "tideglass": 0}
+	crafting_materials = {"iron": 0, "herb": 0, "pearl": 0, "relic": 0, "tideglass": 0, "lanternfruit": 0}
 	lantern_fuel = 0.0
 	if has_node("/root/InventoryManager"):
 		get_node("/root/InventoryManager").clear()
