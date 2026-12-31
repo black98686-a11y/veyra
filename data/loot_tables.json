@@ -29,6 +29,16 @@
     "ember_vault_boss": {"rolls": 3, "pool": [
       {"item": "coins", "weight": 3}, {"item": "iron", "weight": 2}, {"item": "relic", "weight": 4}, {"item": "tideglass", "weight": 3}, {"item": "lantern_fuel", "weight": 2}
     ], "guaranteed": ["relic", "tideglass"]},
-    "ember_vault_chest": {"rolls": 1, "pool": [{"item": "relic", "weight": 1}], "guaranteed": ["relic", "tideglass"]}
+    "ember_vault_chest": {"rolls": 1, "pool": [{"item": "relic", "weight": 1}], "guaranteed": ["relic", "tideglass"]},
+    "fen_stalker": {"rolls": 1, "pool": [
+      {"item": "coins", "weight": 4}, {"item": "herb", "weight": 4}, {"item": "lantern_fuel", "weight": 2}
+    ]},
+    "mist_lurker": {"rolls": 1, "pool": [
+      {"item": "coins", "weight": 3}, {"item": "herb", "weight": 3}, {"item": "lantern_fuel", "weight": 4}
+    ]},
+    "mirror_hollow_boss": {"rolls": 3, "pool": [
+      {"item": "coins", "weight": 3}, {"item": "herb", "weight": 2}, {"item": "pearl", "weight": 4}, {"item": "tideglass", "weight": 3}, {"item": "lantern_fuel", "weight": 2}
+    ], "guaranteed": ["pearl", "relic"]},
+    "mirror_hollow_chest": {"rolls": 1, "pool": [{"item": "pearl", "weight": 1}], "guaranteed": ["pearl", "coins"]}
   }
 }
