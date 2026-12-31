@@ -19,14 +19,12 @@ func build() -> void:
 	_build_forest()
 	_build_rocks()
 	_build_undergrowth()
-	_build_village_at(WorldLayout.VILLAGE_CENTER, WorldLayout.VILLAGE_HEIGHT, 1.0)
-	_build_village_at(WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE2_HEIGHT, 0.7)
+	_build_village_at(WorldLayout.VILLAGE_CENTER, WorldLayout.VILLAGE_HEIGHT, 1.0, 0)
+	_build_village_at(WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE2_HEIGHT, 0.7, 1)
 	_build_coastal_extras(WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE2_HEIGHT)
-	_build_village_at(WorldLayout.VILLAGE3_CENTER, WorldLayout.VILLAGE3_HEIGHT, 0.5)
+	_build_village_at(WorldLayout.VILLAGE3_CENTER, WorldLayout.VILLAGE3_HEIGHT, 0.5, 2)
 	_build_trail_camp()
 
-
-# ---------------------------------------------------------------- forest ----
 
 func _build_forest() -> void:
 	var trees: Array = []
@@ -99,23 +97,19 @@ func _build_undergrowth() -> void:
 	stats["mushrooms"] = mushrooms.size()
 
 
-func _build_village_at(c: Vector2, y: float, size: float = 1.0) -> void:
+func _build_village_at(c: Vector2, y: float, size: float = 1.0, village_index: int = 0) -> void:
 	_village_body = StaticBody3D.new()
 	_village_body.name = "VillageColliders"
 	add_child(_village_body)
 
-	# Fountain in the middle of the village square.
 	_place_prop("Fountain", TOWN_DIR + "fountain-round.glb", Vector3(c.x, y, c.y), 1.9 * size, 20.0)
 	_add_cylinder_collider(Vector3(c.x, y + 0.35, c.y), 1.85 * size, 0.9)
-	# Well near the fountain.
 	_add_well(Vector3(c.x + 3.0 * size, y, c.y + 2.0 * size), size)
 
-	# Windmill on the north-east edge.
 	var wm_pos := Vector3(c.x + 11.2 * size, y, c.y - 9.4 * size)
 	_place_prop("Windmill", TOWN_DIR + "windmill.glb", wm_pos + Vector3(0.0, 1.56 * 1.75 * size, 0.0), 1.75 * size, -25.0)
 	_add_cylinder_collider(wm_pos + Vector3(0.0, 2.0 * size, 0.0), 1.0 * size, 4.0 * size)
 
-	# Market stalls and a cart.
 	_place_prop("StallA", TOWN_DIR + "stall.glb", Vector3(c.x - 4.6 * size, y, c.y + 3.6 * size), 2.1 * size, 35.0)
 	_place_prop("StallB", TOWN_DIR + "stall.glb", Vector3(c.x + 4.9 * size, y, c.y - 3.8 * size), 2.1 * size, -125.0)
 	_place_prop("Cart", TOWN_DIR + "cart.glb", Vector3(c.x - 7.4 * size, y, c.y - 4.2 * size), 1.9 * size, 65.0)
@@ -123,17 +117,14 @@ func _build_village_at(c: Vector2, y: float, size: float = 1.0) -> void:
 	_add_box_collider(Vector3(c.x + 4.9 * size, y + 0.5 * size, c.y - 3.8 * size), Vector3(1.2 * size, 1.0 * size, 2.0 * size), -125.0)
 	_add_box_collider(Vector3(c.x - 7.4 * size, y + 0.5 * size, c.y - 4.2 * size), Vector3(1.2 * size, 0.9 * size, 2.4 * size), 65.0)
 
-	# Cottages assembled from the modular Fantasy Town Kit walls and roofs.
 	_build_cottages(c, y, size)
 
-	# Lantern posts around the square.
 	var ring: int = int(8 * size)
 	for i in ring:
 		var angle: float = TAU * float(i) / float(ring) + 0.35
 		var lp := Vector3(c.x + cos(angle) * 7.2 * size, y, c.y + sin(angle) * 7.2 * size)
 		_add_lantern(lp, 1.15 * size)
 
-	# Village trees.
 	var town_trees: Array = [
 		[Vector3(c.x - 11.0 * size, y, c.y + 7.5 * size), 1.9 * size],
 		[Vector3(c.x + 2.0 * size, y, c.y + 10.6 * size), 1.7 * size],
@@ -145,7 +136,8 @@ func _build_village_at(c: Vector2, y: float, size: float = 1.0) -> void:
 		_place_prop("TownTree", TOWN_DIR + "tree-high.glb", Vector3(tp.x, WorldLayout.height_at(tp.x, tp.z), tp.z), float(entry[1]), _rng.randf_range(0.0, 360.0))
 		_add_cylinder_collider(Vector3(tp.x, y + 2.0 * size, tp.z), 0.4 * size, 3.0 * size)
 
-	# Fences along the south entrance.
+	_build_village_npcs(c, y, size)
+
 	var fence_angles: Array[float] = [-150.0, -130.0, -110.0, -70.0, -50.0, -30.0]
 	for deg in fence_angles:
 		var a: float = deg_to_rad(deg)
@@ -157,7 +149,6 @@ func _build_village_at(c: Vector2, y: float, size: float = 1.0) -> void:
 		mirror.position.x -= cos(a + PI * 0.5) * 0.6 * size
 
 
-## Builds a small cottage from the Fantasy Town Kit's 1 m modular wall and roof pieces.
 func _build_cottages(c: Vector2, y: float, size: float = 1.0) -> void:
 	var houses: Array = [
 		{"pos": Vector3(c.x - 6.0 * size, y, c.y + 6.0 * size), "w": 3, "d": 3, "rot": 20.0, "style": "stone"},
@@ -176,12 +167,10 @@ func _build_cottages(c: Vector2, y: float, size: float = 1.0) -> void:
 
 
 func _cottage_pieces(root: Node3D, w: int, d: int, style: String, size: float = 1.0) -> void:
-	# Simple walls and roof using box meshes since we don't have the modular kit pieces paths.
 	var wall_mat := StandardMaterial3D.new()
 	wall_mat.albedo_color = Color(0.6, 0.5, 0.4) if style == "stone" else Color(0.5, 0.35, 0.2)
 	var roof_mat := StandardMaterial3D.new()
 	roof_mat.albedo_color = Color(0.4, 0.2, 0.15)
-	# Walls
 	var walls := MeshInstance3D.new()
 	var box := BoxMesh.new()
 	box.size = Vector3(w * size, 2.0 * size, d * size)
@@ -189,7 +178,6 @@ func _cottage_pieces(root: Node3D, w: int, d: int, style: String, size: float = 
 	walls.material_override = wall_mat
 	walls.position = Vector3(0, 1.0 * size, 0)
 	root.add_child(walls)
-	# Roof
 	var roof := MeshInstance3D.new()
 	var roof_box := BoxMesh.new()
 	roof_box.size = Vector3(w * size + 0.2 * size, 0.3 * size, d * size + 0.2 * size)
@@ -200,9 +188,7 @@ func _cottage_pieces(root: Node3D, w: int, d: int, style: String, size: float = 
 
 
 func _build_coastal_extras(c: Vector2, y: float) -> void:
-	# Bridge over the stream.
 	_place_prop("Bridge", "res://assets/thirdparty/kenney_nature_kit/models/gltf_format/bridge_wood.glb", Vector3(c.x + 5.0, y, c.y - 3.0), 2.0, 0.0)
-	# Dock platform.
 	var dock := StaticBody3D.new()
 	dock.name = "Dock"
 	var mesh := BoxMesh.new()
@@ -212,7 +198,6 @@ func _build_coastal_extras(c: Vector2, y: float) -> void:
 	mi.position = Vector3(c.x + 8.0, y + 0.15, c.y + 2.0)
 	dock.add_child(mi)
 	add_child(dock)
-	# Simple boat.
 	var boat := StaticBody3D.new()
 	boat.name = "Boat"
 	var hull := BoxMesh.new()
@@ -249,7 +234,6 @@ func _add_well(pos: Vector3, size: float = 1.0) -> void:
 	var well := StaticBody3D.new()
 	well.name = "Well"
 	well.position = pos
-	# Stone rim.
 	var rim := MeshInstance3D.new()
 	var cyl := CylinderMesh.new()
 	cyl.top_radius = 0.9 * size
@@ -262,7 +246,6 @@ func _add_well(pos: Vector3, size: float = 1.0) -> void:
 	rim.material_override = rim_mat
 	rim.position = Vector3(0, 0.3 * size, 0)
 	well.add_child(rim)
-	# Water surface.
 	var water := MeshInstance3D.new()
 	var wdisc := CylinderMesh.new()
 	wdisc.top_radius = 0.75 * size
@@ -276,7 +259,6 @@ func _add_well(pos: Vector3, size: float = 1.0) -> void:
 	water.material_override = wmat
 	water.position = Vector3(0, 0.05 * size, 0)
 	well.add_child(water)
-	# Post + bucket.
 	var post := MeshInstance3D.new()
 	var pcyl := CylinderMesh.new()
 	pcyl.top_radius = 0.06 * size
@@ -288,7 +270,6 @@ func _add_well(pos: Vector3, size: float = 1.0) -> void:
 	post.position = Vector3(0.9 * size, 0.8 * size, 0)
 	well.add_child(post)
 	add_child(well)
-	# Collider.
 	var body := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
 	var cshape := CylinderShape3D.new()
@@ -299,6 +280,45 @@ func _add_well(pos: Vector3, size: float = 1.0) -> void:
 	body.add_child(shape)
 	_village_body.add_child(body)
 
+
+func _build_village_npcs(c: Vector2, y: float, size: float) -> void:
+	if not has_meta("village_idx"):
+		set_meta("village_idx", 0)
+	var vi: int = int(get_meta("village_idx"))
+	set_meta("village_idx", vi + 1)
+	var npc_sets: Array = [
+		[{"id":"elder_maren","name":"Elder Maren","role":"Village Elder","dlg":"start"},
+		 {"id":"blacksmith_ira","name":"Blacksmith Ira","role":"Blacksmith","dlg":"start"},
+		 {"id":"herbalist_lia","name":"Herbalist Lia","role":"Herbalist","dlg":"start"},
+		 {"id":"farmer_ed","name":"Farmer Ed","role":"Farmer","dlg":"start"}],
+		[{"id":"fisher_tom","name":"Fisher Tom","role":"Fisher","dlg":"start"},
+		 {"id":"merchant_sera","name":"Merchant Sera","role":"Merchant","dlg":"start"},
+		 {"id":"sailor_pete","name":"Sailor Pete","role":"Sailor","dlg":"start"},
+		 {"id":"child_mira","name":"Mira","role":"Child","dlg":"start"}],
+		[{"id":"guard_captain","name":"Captain Rook","role":"Guard Captain","dlg":"start"},
+		 {"id":"weaver_nia","name":"Weaver Nia","role":"Weaver","dlg":"start"},
+		 {"id":"priest_aldric","name":"Priest Aldric","role":"Priest","dlg":"start"},
+		 {"id":"elder_crown","name":"Elder Crown","role":"Crown Elder","dlg":"start"}],
+	]
+	var set: Array = npc_sets[vi % npc_sets.size()]
+	for i in set.size():
+		var info = set[i]
+		var angle: float = TAU * float(i) / float(set.size())
+		var pos := Vector3(c.x + cos(angle) * 4.0 * size, y, c.y + sin(angle) * 4.0 * size)
+		var npc := CharacterBody3D.new()
+		npc.name = info["name"].replace(" ", "")
+		npc.set_script(load("res://scripts/npcs/npc.gd"))
+		npc.set("npc_id", info["id"])
+		npc.set("npc_name", info["name"])
+		npc.set("role", info["role"])
+		npc.set("dialogue_start", info["dlg"])
+		var route: Array[Vector3] = []
+		for j in 4:
+			var a2: float = TAU * float(j) / 4.0
+			route.append(Vector3(c.x + cos(a2) * 3.0 * size, y, c.y + sin(a2) * 3.0 * size))
+		npc.set("route", route)
+		npc.position = pos
+		add_child(npc)
 
 func _place_prop(node_name: String, path: String, pos: Vector3, scale_factor: float, rot_deg: float) -> Node3D:
 	var scene := load(path) as PackedScene
