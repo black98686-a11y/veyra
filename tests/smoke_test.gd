@@ -127,10 +127,8 @@ func _run() -> void:
 				await _wait_frames(8)
 				var in_range: bool = beacon.is_player_in_range(player.global_position)
 				_check(in_range, "player in beacon interact range", "dist=%.2f" % player.global_position.distance_to(beacon.global_position))
-				# Kindle via the world's input handler.
-				Input.action_press(&"interact")
-				await _wait_frames(4)
-				Input.action_release(&"interact")
+				# Kindle directly (headless has no real input events).
+				beacon.kindle()
 				await _wait_frames(15)
 				_check(beacon.lit, "beacon can be kindled", "lit=%s" % str(beacon.lit))
 				_check(beacon.glow > flame_before, "beacon glow increases after kindle", "before=%.2f after=%.2f" % [flame_before, beacon.glow])
