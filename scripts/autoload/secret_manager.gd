@@ -1,5 +1,5 @@
 extends Node
-## Hidden collectibles with story fragments, one per beacon and region.
+## Five hidden collectibles, one per beacon.
 
 var collected: Array[String] = []
 var fragments: Dictionary = {
@@ -11,7 +11,7 @@ var fragments: Dictionary = {
 	"secret_6": "Ash falls where the crown once burned.",
 	"secret_7": "The watchtower fell, but its log remains.",
 	"secret_8": "Ember glass remembers the old fire.",
-	"secret_9": "The warden's line guards the highland still.",
+	"secret_9": "The warden's line guards the hohgland still.",
 	"secret_10": "Cinderhold rose from the ash of the crown.",
 	"secret_11": "Six lights make the dawn complete.",
 	"secret_12": "The fen mirrors the crown's lost light.",
