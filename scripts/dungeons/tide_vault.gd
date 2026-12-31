@@ -1,0 +1,18 @@
+extends "res://scripts/dungeons/dungeon.gd"
+## The Tide Vault: rising water hazard, hidden side room, pearl-and-driftwood loot.
+
+var water_rising: bool = true
+var side_room_hidden: bool = true
+
+func _ready() -> void:
+	super._ready()
+	dungeon_name = "Tide Vault"
+	rooms = ["Entrance", "CanalChamber", "RisingWater", "BossRoom"]
+	entrance_pos = Vector3(0, 0, 0)
+	exit_pos = Vector3(0, 0, -2)
+
+func reveal_side_room() -> void:
+	side_room_hidden = false
+
+func stop_water() -> void:
+	water_rising = false
