@@ -53,6 +53,21 @@ func _axis(axis: int, value: float) -> InputEventJoypadMotion:
 	return e
 
 
+func apply_keybinds(keybinds: Dictionary) -> void:
+	for action in keybinds.keys():
+		var a := StringName(action)
+		if not InputMap.has_action(a):
+			InputMap.add_action(a)
+		else:
+			# remove existing keyboard events
+			for ev in InputMap.action_get_events(a):
+				if ev is InputEventKey:
+					InputMap.action_erase_event(a, ev)
+		var keycode: int = int(keybinds[action])
+		var e := InputEventKey.new()
+		e.physical_keycode = keycode
+		InputMap.action_add_event(a, e)
+
 ## True when the most recent input came from a gamepad.
 static func is_using_gamepad() -> bool:
 	return false

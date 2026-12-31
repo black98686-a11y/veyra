@@ -20,13 +20,34 @@ var fullscreen: bool = false
 var camera_shake: bool = true
 var motion_blur: bool = true
 var ui_scale: float = 1.0
+var vsync: bool = true
+var resolution_index: int = 0
+var brightness: float = 1.0
+var keybinds: Dictionary = {}
 var reduced_flashing: bool = false
+
+const RESOLUTIONS: Array[Vector2i] = [Vector2i(1024, 576), Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)]
+const DEFAULT_KEYBINDS: Dictionary = {
+	"move_forward": KEY_W,
+	"move_back": KEY_S,
+	"move_left": KEY_A,
+	"move_right": KEY_D,
+	"attack_light": KEY_J,
+	"attack_heavy": KEY_K,
+	"block": KEY_CTRL,
+	"dodge": KEY_Q,
+	"interact": KEY_E,
+	"lantern": KEY_F,
+}
 
 
 func _ready() -> void:
 	load_settings()
+	if keybinds.is_empty():
+		keybinds = DEFAULT_KEYBINDS.duplicate()
 	apply_audio()
 	apply_display()
+	apply_keybinds()
 
 
 func load_settings() -> void:
@@ -46,6 +67,14 @@ func load_settings() -> void:
 	motion_blur = bool(config.get_value("accessibility", "motion_blur", motion_blur))
 	ui_scale = clampf(float(config.get_value("accessibility", "ui_scale", ui_scale)), 0.8, 1.5)
 	reduced_flashing = bool(config.get_value("accessibility", "reduced_flashing", reduced_flashing))
+	vsync = bool(config.get_value("video", "vsync", vsync))
+	resolution_index = clampi(int(config.get_value("video", "resolution_index", resolution_index)), 0, RESOLUTIONS.size() - 1)
+	brightness = clampf(float(config.get_value("video", "brightness", brightness)), 0.3, 1.5)
+	var kb = config.get_value("controls", "keybinds", {})
+	if kb is Dictionary:
+		keybinds = kb
+	if keybinds.is_empty():
+		keybinds = DEFAULT_KEYBINDS.duplicate()
 
 
 func save_settings() -> void:
@@ -63,6 +92,10 @@ func save_settings() -> void:
 	config.set_value("accessibility", "motion_blur", motion_blur)
 	config.set_value("accessibility", "ui_scale", ui_scale)
 	config.set_value("accessibility", "reduced_flashing", reduced_flashing)
+	config.set_value("video", "vsync", vsync)
+	config.set_value("video", "resolution_index", resolution_index)
+	config.set_value("video", "brightness", brightness)
+	config.set_value("controls", "keybinds", keybinds)
 	config.save(SETTINGS_PATH)
 
 
@@ -88,6 +121,11 @@ func apply_display() -> void:
 	var wanted := DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
 	if DisplayServer.window_get_mode() != wanted:
 		DisplayServer.window_set_mode(wanted)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
+	if resolution_index >= 0 and resolution_index < RESOLUTIONS.size():
+		var r: Vector2i = RESOLUTIONS[resolution_index]
+		if DisplayServer.window_get_size() != r:
+			DisplayServer.window_set_size(r)
 
 
 func reset_to_defaults() -> void:
@@ -103,8 +141,16 @@ func reset_to_defaults() -> void:
 	motion_blur = true
 	ui_scale = 1.0
 	reduced_flashing = false
+	vsync = true
+	resolution_index = 1
+	brightness = 1.0
+	keybinds = DEFAULT_KEYBINDS.duplicate()
 	commit()
 
+
+func apply_keybinds() -> void:
+	if has_node("/root/GameInput"):
+		get_node("/root/GameInput").apply_keybinds(keybinds)
 
 func _set_bus_volume(bus_name: StringName, linear: float) -> void:
 	var index := AudioServer.get_bus_index(bus_name)
