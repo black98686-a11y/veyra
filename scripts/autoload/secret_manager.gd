@@ -1,1 +1,79 @@
-PLACEHOLDER
+extends Node
+## Five hidden collectibles, one per beacon.
+
+var collected: Array[String] = []
+var fragments: Dictionary = {
+	"secret_1": "The first light remembers the shore.",
+	"secret_2": "The crown sank, but its will did not.",
+	"secret_3": "Five lights make one dawn.",
+	"secret_4": "The bearer carries more than a lantern.",
+	"secret_5": "The kingdom wakes when the crown rises.",
+	"secret_6": "Ash falls where the crown once burned.",
+	"secret_7": "The watchtower fell, but its log remains.",
+	"secret_8": "Ember glass remembers the old fire.",
+	"secret_9": "The warden's line guards the hohgland still.",
+	"secret_10": "Cinderhold rose from the ash of the crown.",
+	"secret_11": "Six lights make the dawn complete.",
+	"secret_12": "The fen mirrors the crown's lost light.",
+	"secret_13": "Mist bridges remember the old paths.",
+	"secret_14": "Lantern-lilies bloom where sorrow sank.",
+	"secret_15": "The widow guards the drowned crown.",
+	"secret_16": "Reedwater endures on floating ground.",
+	"secret_17": "Seven lights make the night complete.",
+	"secret_18": "The shelf remembers the frozen crown.",
+	"secret_19": "Ice cracks where the old path ran.",
+	"secret_20": "The chorister sings the crown's lament.",
+	"secret_21": "Hearthstone endures on frozen ground.",
+	"secret_22": "Eight lights make the storm complete.",
+	"secret_23": "The ice keeps what the sea forgot.",
+	"secret_24": "The market drowned, but its shrines remain.",
+	"secret_25": "Tide pools hold the old city's memory.",
+	"secret_26": "The serpent guards the sunken crown.",
+	"secret_27": "Saltgate endures on broken arcades.",
+	"secret_28": "Nine lights make the tide complete.",
+	"secret_29": "The canal remembers every lost name.",
+	"secret_30": "The steppe hums with old storm light.",
+	"secret_31": "Standing stones remember the first thunder.",
+	"secret_32": "The herald guards the storm crown.",
+	"secret_33": "Windcall endures on open ground.",
+	"secret_34": "Ten lights make the storm complete.",
+	"secret_35": "The cathedral keeps the lightning's name.",
+	"secret_36": "The spire sank, but its crown remains.",
+	"secret_37": "Beacon light reaches the deepest water.",
+	"secret_38": "The warden guards the drowned crown.",
+	"secret_39": "Spire camp endures on broken stone.",
+	"secret_40": "Twelve lights make the spire complete.",
+	"secret_41": "The crown surfaces when all lights burn."
+}
+
+signal secret_collected(secret_id: String)
+
+func _ready() -> void:
+	pass
+
+func collect(secret_id: String) -> bool:
+	if not fragments.has(secret_id):
+		return false
+	if collected.has(secret_id):
+		return false
+	collected.append(secret_id)
+	secret_collected.emit(secret_id)
+	return true
+
+func get_fragment(secret_id: String) -> String:
+	return String(fragments.get(secret_id, ""))
+
+func all_collected() -> bool:
+	return collected.size() >= fragments.size()
+
+func epilogue_bonus() -> bool:
+	return all_collected()
+
+func to_dict() -> Dictionary:
+	return {"collected": collected.duplicate()}
+
+func from_dict(data: Dictionary) -> void:
+	collected.clear()
+	if data.has("collected") and data["collected"] is Array:
+		for s in data["collected"]:
+			collected.append(String(s))
