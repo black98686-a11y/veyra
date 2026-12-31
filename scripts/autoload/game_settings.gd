@@ -11,6 +11,8 @@ const DEFAULT_GAMEPAD_SENSITIVITY := 2.6
 var master_volume: float = 0.9
 var music_volume: float = 0.7
 var sfx_volume: float = 0.9
+var ambience_volume: float = 0.8
+var ui_volume: float = 0.9
 var mouse_sensitivity: float = DEFAULT_SENSITIVITY
 var gamepad_sensitivity: float = DEFAULT_GAMEPAD_SENSITIVITY
 var invert_y: bool = false
@@ -34,6 +36,8 @@ func load_settings() -> void:
 	master_volume = clampf(float(config.get_value("audio", "master", master_volume)), 0.0, 1.0)
 	music_volume = clampf(float(config.get_value("audio", "music", music_volume)), 0.0, 1.0)
 	sfx_volume = clampf(float(config.get_value("audio", "sfx", sfx_volume)), 0.0, 1.0)
+	ambience_volume = clampf(float(config.get_value("audio", "ambience", ambience_volume)), 0.0, 1.0)
+	ui_volume = clampf(float(config.get_value("audio", "ui", ui_volume)), 0.0, 1.0)
 	mouse_sensitivity = clampf(float(config.get_value("controls", "mouse_sensitivity", mouse_sensitivity)), 0.0004, 0.01)
 	gamepad_sensitivity = clampf(float(config.get_value("controls", "gamepad_sensitivity", gamepad_sensitivity)), 0.5, 7.0)
 	invert_y = bool(config.get_value("controls", "invert_y", invert_y))
@@ -49,6 +53,8 @@ func save_settings() -> void:
 	config.set_value("audio", "master", master_volume)
 	config.set_value("audio", "music", music_volume)
 	config.set_value("audio", "sfx", sfx_volume)
+	config.set_value("audio", "ambience", ambience_volume)
+	config.set_value("audio", "ui", ui_volume)
 	config.set_value("controls", "mouse_sensitivity", mouse_sensitivity)
 	config.set_value("controls", "gamepad_sensitivity", gamepad_sensitivity)
 	config.set_value("controls", "invert_y", invert_y)
@@ -72,6 +78,8 @@ func apply_audio() -> void:
 	_set_bus_volume(&"Master", master_volume)
 	_set_bus_volume(&"Music", music_volume)
 	_set_bus_volume(&"SFX", sfx_volume)
+	_set_bus_volume(&"Ambient", ambience_volume)
+	_set_bus_volume(&"UI", ui_volume)
 
 
 func apply_display() -> void:

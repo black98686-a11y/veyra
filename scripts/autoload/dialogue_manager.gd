@@ -33,6 +33,8 @@ func start_dialogue(npc_id: String, start_node: String = "start") -> void:
 		return
 	current_npc = npc_id
 	current_node = start_node
+	if has_node("/root/AudioDirector"):
+		get_node("/root/AudioDirector").play_sfx(&"dialogue_open")
 	dialogue_started.emit(npc_id)
 	_show_current()
 

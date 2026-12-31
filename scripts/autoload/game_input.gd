@@ -22,6 +22,8 @@ func _ready() -> void:
 	_register(&"attack_heavy", [_key(KEY_K)])
 	_register(&"flameburst", [_key(KEY_F)])
 	_register(&"pause", [_key(KEY_ESCAPE), _button(JOY_BUTTON_START)])
+	_register(&"mute", [_key(KEY_BACKSLASH)])
+	_register(&"debug_toggle", [_key(KEY_F3)])
 
 
 func _register(action: StringName, events: Array) -> void:

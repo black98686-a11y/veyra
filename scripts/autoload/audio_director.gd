@@ -1,56 +1,93 @@
 extends Node
-## Central sound helper: creates the audio buses, maps short sound names to the
-## fetched CC0 packs and plays UI / world sounds through a small player pool.
+## Central audio helper: buses, generated music/SFX/ambience, player pools.
 
-const KENNEY_DIR: String = "res://assets/thirdparty/"
-
-## Sound name -> file path (relative to assets/thirdparty/).
-const SOUNDS: Dictionary = {
-	&"ui_hover": "kenney_ui_audio/Audio/rollover2.ogg",
-	&"ui_click": "kenney_ui_audio/Audio/click1.ogg",
-	&"ui_toggle": "kenney_ui_audio/Audio/switch2.ogg",
-	&"ui_confirm": "kenney_interface_sounds/Audio/confirmation_002.ogg",
-	&"ui_back": "kenney_interface_sounds/Audio/back_002.ogg",
-	&"jump": "kenney_rpg_audio/Audio/cloth1.ogg",
-	&"land": "kenney_rpg_audio/Audio/cloth3.ogg",
-	&"beacon_chime": "kenney_interface_sounds/Audio/confirmation_004.ogg",
-	&"beacon_hum": "kenney_interface_sounds/Audio/bong_001.ogg",
-	&"beacon_before": "kenney_rpg_audio/Audio/metalLatch.ogg",
-}
-
-## Footstep variants from Kenney RPG Audio (CC0).
-const FOOTSTEPS: Array[String] = [
-	"kenney_rpg_audio/Audio/footstep00.ogg",
-	"kenney_rpg_audio/Audio/footstep01.ogg",
-	"kenney_rpg_audio/Audio/footstep02.ogg",
-	"kenney_rpg_audio/Audio/footstep03.ogg",
-	"kenney_rpg_audio/Audio/footstep04.ogg",
-	"kenney_rpg_audio/Audio/footstep05.ogg",
-	"kenney_rpg_audio/Audio/footstep06.ogg",
-	"kenney_rpg_audio/Audio/footstep07.ogg",
-	"kenney_rpg_audio/Audio/footstep08.ogg",
-	"kenney_rpg_audio/Audio/footstep09.ogg",
-]
-
-const POOL_SIZE: int = 10
+const AUDIO_ROOT: String = "res://assets/audio/"
 
 var _cache: Dictionary = {}
-var _warned: Dictionary = {}
 var _pool: Array[AudioStreamPlayer] = []
 var _next_player: int = 0
 var _music_player: AudioStreamPlayer
+var _ambience_player: AudioStreamPlayer
+var _current_track: String = ""
+var _current_ambience: String = ""
 
+const TRACKS: Dictionary = {
+	"title": "music/title.wav",
+	"world_day": "music/world_day.wav",
+	"world_night": "music/world_night.wav",
+	"village": "music/village.wav",
+	"dungeon": "music/dungeon.wav",
+	"boss": "music/boss.wav",
+	"crown_spire": "music/crown_spire.wav",
+	"ending": "music/ending.wav",
+}
+
+const SFX: Dictionary = {
+	&"footstep_grass": "sfx/footstep_grass.wav",
+	&"footstep_stone": "sfx/footstep_stone.wav",
+	&"footstep_water": "sfx/footstep_water.wav",
+	&"melee_swing": "sfx/melee_swing.wav",
+	&"heavy_swing": "sfx/heavy_swing.wav",
+	&"hit": "sfx/hit.wav",
+	&"block": "sfx/block.wav",
+	&"dodge": "sfx/dodge.wav",
+	&"flameburst": "sfx/flameburst.wav",
+	&"lantern_ignite": "sfx/lantern_ignite.wav",
+	&"lantern_low_fuel": "sfx/lantern_low_fuel.wav",
+	&"beacon_kindle": "sfx/beacon_kindle.wav",
+	&"coin_pickup": "sfx/coin_pickup.wav",
+	&"item_pickup": "sfx/item_pickup.wav",
+	&"quest_accept": "sfx/quest_accept.wav",
+	&"quest_done": "sfx/quest_done.wav",
+	&"dialogue_open": "sfx/dialogue_open.wav",
+	&"page_turn": "sfx/page_turn.wav",
+	&"chest_open": "sfx/chest_open.wav",
+	&"door": "sfx/door.wav",
+	&"gate_lock": "sfx/gate_lock.wav",
+	&"enemy_alert": "sfx/enemy_alert.wav",
+	&"enemy_death_1": "sfx/enemy_death_1.wav",
+	&"enemy_death_2": "sfx/enemy_death_2.wav",
+	&"boss_roar": "sfx/boss_roar.wav",
+	&"boss_phase_change": "sfx/boss_phase_change.wav",
+	&"water_splash": "sfx/water_splash.wav",
+	&"wind_gust": "sfx/wind_gust.wav",
+	&"ui_click": "sfx/page_turn.wav",
+	&"ui_hover": "sfx/dialogue_open.wav",
+	&"ui_confirm": "sfx/quest_done.wav",
+	&"ui_back": "sfx/door.wav",
+	&"jump": "sfx/dodge.wav",
+	&"land": "sfx/hit.wav",
+	&"beacon_chime": "sfx/beacon_kindle.wav",
+	&"beacon_hum": "sfx/lantern_low_fuel.wav",
+	&"beacon_before": "sfx/gate_lock.wav",
+}
+
+const AMBIENCE: Dictionary = {
+	"rain": "ambience/rain.wav",
+	"wind": "ambience/wind.wav",
+	"sea": "ambience/sea.wav",
+	"village": "ambience/village.wav",
+	"dungeon": "ambience/dungeon.wav",
+}
+
+const FOOTSTEPS: Array[String] = [
+	"sfx/footstep_grass.wav",
+	"sfx/footstep_stone.wav",
+	"sfx/footstep_water.wav",
+]
+
+const POOL_SIZE: int = 12
 
 func _enter_tree() -> void:
 	_ensure_bus(&"Music", &"Master")
 	_ensure_bus(&"SFX", &"Master")
-	_ensure_bus(&"Ambient", &"SFX")
-
+	_ensure_bus(&"Ambient", &"Master")
+	_ensure_bus(&"UI", &"Master")
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	GameSettings.apply_audio()
-	if not DisplayServer.get_name() == "headless" or get_tree() != null:
+	if DisplayServer.get_name() != "headless":
 		for i in POOL_SIZE:
 			var player := AudioStreamPlayer.new()
 			player.name = "Sfx%d" % i
@@ -61,15 +98,25 @@ func _ready() -> void:
 		_music_player.name = "Music"
 		_music_player.bus = &"Music"
 		add_child(_music_player)
+		_ambience_player = AudioStreamPlayer.new()
+		_ambience_player.name = "Ambience"
+		_ambience_player.bus = &"Ambient"
+		add_child(_ambience_player)
 
+var _muted: bool = false
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed(&"mute"):
+		_muted = not _muted
+		var idx := AudioServer.get_bus_index(&"Master")
+		if idx >= 0:
+			AudioServer.set_bus_mute(idx, _muted)
 
 func has_sound(sound: StringName) -> bool:
-	return _resolve(sound) != null
+	return SFX.has(sound)
 
-
-## Plays a named UI / world sound in 2D. Returns true when the sound existed.
 func play_ui(sound: StringName, volume_db: float = -4.0, pitch: float = 1.0) -> bool:
-	var stream := _resolve(sound)
+	var stream := _resolve_sfx(sound)
 	if stream == null:
 		return false
 	if _pool.is_empty():
@@ -77,31 +124,29 @@ func play_ui(sound: StringName, volume_db: float = -4.0, pitch: float = 1.0) -> 
 	var player := _pool[_next_player]
 	_next_player = (_next_player + 1) % _pool.size()
 	player.stream = stream
+	player.bus = &"UI"
 	player.volume_db = volume_db
 	player.pitch_scale = pitch
 	player.play()
 	return true
 
-
-## Plays a random footstep sound in 2D.
-func play_footstep(volume_db: float = -14.0, pitch: float = 1.0) -> void:
-	if _pool.is_empty():
-		return
-	var rel_path: String = FOOTSTEPS[randi() % FOOTSTEPS.size()]
-	var stream := _load_stream(rel_path)
+func play_sfx(sound: StringName, volume_db: float = -6.0, pitch: float = 1.0) -> bool:
+	var stream := _resolve_sfx(sound)
 	if stream == null:
-		return
+		return false
+	if _pool.is_empty():
+		return true
 	var player := _pool[_next_player]
 	_next_player = (_next_player + 1) % _pool.size()
 	player.stream = stream
+	player.bus = &"SFX"
 	player.volume_db = volume_db
-	player.pitch_scale = pitch * randf_range(0.92, 1.08)
+	player.pitch_scale = pitch
 	player.play()
+	return true
 
-
-## Plays a named sound at a world position (3D falloff). The player frees itself.
 func play_at(sound: StringName, world_position: Vector3, volume_db: float = 0.0, pitch: float = 1.0, max_distance: float = 45.0) -> void:
-	var stream := _resolve(sound)
+	var stream := _resolve_sfx(sound)
 	if stream == null:
 		return
 	var scene := get_tree().current_scene
@@ -119,13 +164,50 @@ func play_at(sound: StringName, world_position: Vector3, volume_db: float = 0.0,
 	player.finished.connect(player.queue_free)
 	player.play()
 
+func play_footstep(surface: String = "grass", volume_db: float = -14.0, pitch: float = 1.0) -> void:
+	if _pool.is_empty():
+		return
+	var rel := "sfx/footstep_grass.wav"
+	if surface == "stone":
+		rel = "sfx/footstep_stone.wav"
+	elif surface == "water":
+		rel = "sfx/footstep_water.wav"
+	var stream := _load_stream(rel)
+	if stream == null:
+		return
+	var player := _pool[_next_player]
+	_next_player = (_next_player + 1) % _pool.size()
+	player.stream = stream
+	player.bus = &"SFX"
+	player.volume_db = volume_db
+	player.pitch_scale = pitch * randf_range(0.92, 1.08)
+	player.play()
 
-## Starts looping music from a path relative to assets/thirdparty/. Empty string stops it.
-func play_music(rel_path: String, volume_db: float = -8.0) -> void:
+func play_track(track_name: String, volume_db: float = -8.0) -> void:
+	if not TRACKS.has(track_name):
+		return
 	if _music_player == null:
 		return
+	if _current_track == track_name and _music_player.playing:
+		return
+	_current_track = track_name
+	var stream := _load_stream(TRACKS[track_name])
+	if stream == null:
+		return
+	if stream is AudioStreamWAV:
+		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	_music_player.stream = stream
+	_music_player.volume_db = volume_db
+	_music_player.play()
+
+func play_music(rel_path: String, volume_db: float = -8.0) -> void:
 	if rel_path.is_empty():
-		_music_player.stop()
+		stop_music()
+		return
+	if TRACKS.has(rel_path):
+		play_track(rel_path, volume_db)
+		return
+	if _music_player == null:
 		return
 	var stream := _load_stream(rel_path)
 	if stream == null:
@@ -134,28 +216,60 @@ func play_music(rel_path: String, volume_db: float = -8.0) -> void:
 	_music_player.volume_db = volume_db
 	_music_player.play()
 
+func stop_music() -> void:
+	if _music_player != null:
+		_music_player.stop()
+	_current_track = ""
 
-func _resolve(sound: StringName) -> AudioStream:
-	if not SOUNDS.has(sound):
-		push_warning("AudioDirector: unknown sound '%s'" % sound)
+func play_ambience(name: String, volume_db: float = -12.0) -> void:
+	if not AMBIENCE.has(name):
+		return
+	if _ambience_player == null:
+		return
+	if _current_ambience == name and _ambience_player.playing:
+		return
+	_current_ambience = name
+	var stream := _load_stream(AMBIENCE[name])
+	if stream == null:
+		return
+	if stream is AudioStreamWAV:
+		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	_ambience_player.stream = stream
+	_ambience_player.volume_db = volume_db
+	_ambience_player.play()
+
+func stop_ambience() -> void:
+	if _ambience_player != null:
+		_ambience_player.stop()
+	_current_ambience = ""
+
+func set_ambience_for_weather(weather: String, area: String) -> void:
+	if weather == "rain":
+		play_ambience("rain")
+	elif weather == "wind":
+		play_ambience("wind")
+	else:
+		play_ambience("sea")
+	if area == "village":
+		play_ambience("village")
+	elif area == "dungeon":
+		play_ambience("dungeon")
+
+func _resolve_sfx(sound: StringName) -> AudioStream:
+	if not SFX.has(sound):
 		return null
-	return _load_stream(String(SOUNDS[sound]))
-
+	return _load_stream(String(SFX[sound]))
 
 func _load_stream(rel_path: String) -> AudioStream:
 	if _cache.has(rel_path):
 		return _cache[rel_path]
-	var full_path := KENNEY_DIR + rel_path
+	var full_path := AUDIO_ROOT + rel_path
 	if not ResourceLoader.exists(full_path):
-		if not _warned.has(rel_path):
-			_warned[rel_path] = true
-			push_warning("AudioDirector: missing audio '%s' (run scripts/fetch_assets.sh)" % full_path)
 		_cache[rel_path] = null
 		return null
 	var stream := load(full_path) as AudioStream
 	_cache[rel_path] = stream
 	return stream
-
 
 func _ensure_bus(bus_name: StringName, send_to: StringName) -> void:
 	if AudioServer.get_bus_index(bus_name) >= 0:
