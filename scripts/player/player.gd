@@ -26,6 +26,11 @@ const DODGE_DURATION: float = 0.4
 const DODGE_SPEED: float = 9.0
 const I_FRAMES: float = 0.3
 const STEP_UP_HEIGHT: float = 0.5
+const MAX_HEALTH: float = 100.0
+const LIGHT_ATTACK_DAMAGE: float = 15.0
+const HEAVY_ATTACK_DAMAGE: float = 35.0
+const FLAMEBURST_COST: float = 20.0
+const FLAMEBURST_COOLDOWN: float = 3.0
 
 @export var camera_rig_path: NodePath
 @export var visual_path: NodePath
@@ -44,6 +49,8 @@ var input_enabled: bool = true
 var spawn_position: Vector3 = Vector3.ZERO
 
 var stamina: float = MAX_STAMINA
+var health: float = MAX_HEALTH
+var lantern_charge: float = 100.0
 var is_dodging: bool = false
 var dodge_timer: float = 0.0
 var dodge_cooldown: float = 0.0
@@ -61,6 +68,12 @@ var _time: float = 0.0
 var _lantern_base_energy: float = 1.7
 var _lantern_swing: float = 0.0
 var _dodge_dir: Vector3 = Vector3.ZERO
+var _combo_count: int = 0
+var _combo_timer: float = 0.0
+var _attack_timer: float = 0.0
+var _blocking: bool = false
+var _flameburst_cooldown: float = 0.0
+var _hit_stop_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -68,81 +81,49 @@ func _ready() -> void:
 	visual = get_node_or_null(visual_path) as Node3D
 	model = get_node_or_null(model_path) as Node3D
 	lantern_light = get_node_or_null(lantern_light_path) as OmniLight3D
-	if visual != null:
-		lantern_pivot = visual.get_node_or_null("LanternPivot") as Node3D
-	spawn_position = global_position
-	if model != null:
-		_prepare_model()
-		anim = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
-		if anim != null:
-			anim_tree = AnimationTree.new()
-			anim_tree.name = "AnimationTree"
-			anim_tree.anim_player = anim.get_path()
-			var sm := AnimationNodeStateMachine.new()
-			var move_blend := AnimationNodeBlendSpace1D.new()
-			move_blend.add_blend_point(_make_anim_node("Walking_A"), 0.0)
-			move_blend.add_blend_point(_make_anim_node("Running_A"), 1.0)
-			sm.add_node("Idle", _make_anim_node("Idle"), Vector2(0, 0))
-			sm.add_node("Move", move_blend, Vector2(120, 0))
-			sm.add_node("Jump", _make_anim_node("Jump_Start"), Vector2(240, 0))
-			sm.add_node("Fall", _make_anim_node("Jump_Idle"), Vector2(360, 0))
-			sm.add_node("Land", _make_anim_node("Jump_Land"), Vector2(480, 0))
-			sm.add_node("Roll", _make_anim_node("Dodge_Forward"), Vector2(600, 0))
-			var t := AnimationNodeStateMachineTransition.new()
-			t.advance_mode = 1
-			sm.add_transition("Idle", "Move", t)
-			var t2 := AnimationNodeStateMachineTransition.new()
-			t2.advance_mode = 1
-			sm.add_transition("Move", "Idle", t2)
-			var t3 := AnimationNodeStateMachineTransition.new()
-			t3.advance_mode = 1
-			sm.add_transition("Idle", "Jump", t3)
-			var t4 := AnimationNodeStateMachineTransition.new()
-			t4.advance_mode = 1
-			sm.add_transition("Move", "Jump", t4)
-			var t5 := AnimationNodeStateMachineTransition.new()
-			t5.advance_mode = 1
-			sm.add_transition("Jump", "Fall", t5)
-			var t6 := AnimationNodeStateMachineTransition.new()
-			t6.advance_mode = 1
-			sm.add_transition("Fall", "Land", t6)
-			var t7 := AnimationNodeStateMachineTransition.new()
-			t7.advance_mode = 1
-			sm.add_transition("Land", "Idle", t7)
-			var t8 := AnimationNodeStateMachineTransition.new()
-			t8.advance_mode = 1
-			sm.add_transition("Idle", "Roll", t8)
-			var t9 := AnimationNodeStateMachineTransition.new()
-			t9.advance_mode = 1
-			sm.add_transition("Move", "Roll", t9)
-			var t10 := AnimationNodeStateMachineTransition.new()
-			t10.advance_mode = 1
-			sm.add_transition("Roll", "Idle", t10)
-			anim_tree.set("parameters/playback/start_node", "Idle")
-			anim_tree.tree_root = sm
-			anim_tree.active = true
-			model.add_child(anim_tree)
-			for anim_name in ["Idle", "Walking_A", "Walking_B", "Running_A", "Running_B", "Jump_Idle", "Dodge_Forward", "Jump_Start", "Jump_Land"]:
-				var full := _anim_name(anim_name)
-				if full != "":
-					anim.get_animation(full).loop_mode = Animation.LOOP_LINEAR if anim_name in ["Idle", "Walking_A", "Walking_B", "Running_A", "Running_B"] else Animation.LOOP_NONE
+	add_to_group("player")
+	# Setup AnimationTree
+	anim = model.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if anim != null:
+		anim_tree = AnimationTree.new()
+		anim_tree.name = "AnimationTree"
+		anim_tree.anim_player = anim.get_path()
+		var sm := AnimationNodeStateMachine.new()
+		var idle_node := _make_anim_node("Idle")
+		var move_node := _make_anim_node("Move")
+		var jump_node := _make_anim_node("Jump")
+		var fall_node := _make_anim_node("Fall")
+		var land_node := _make_anim_node("Land")
+		var roll_node := _make_anim_node("Roll")
+		sm.add_node("Idle", idle_node)
+		sm.add_node("Move", move_node)
+		sm.add_node("Jump", jump_node)
+		sm.add_node("Fall", fall_node)
+		sm.add_node("Land", land_node)
+		sm.add_node("Roll", roll_node)
+		sm.add_transition("Idle", "Move", AnimationNodeStateMachineTransition.new())
+		sm.add_transition("Move", "Idle", AnimationNodeStateMachineTransition.new())
+		sm.add_transition("Idle", "Jump", AnimationNodeStateMachineTransition.new())
+		sm.add_transition("Move", "Jump", AnimationNodeStateMachineTransition.new())
+		sm.add_transition("Jump", "Fall", AnimationNodeStateMachineTransition.new())
+		sm.add_transition("Fall", "Land", AnimationNodeStateMachineTransition.new())
+		sm.add_transition("Land", "Idle", AnimationNodeStateMachineTransition.new())
+		sm.add_transition("Idle", "Roll", AnimationNodeStateMachineTransition.new())
+		sm.add_transition("Move", "Roll", AnimationNodeStateMachineTransition.new())
+		sm.add_transition("Roll", "Idle", AnimationNodeStateMachineTransition.new())
+		anim_tree.tree_root = sm
+		anim_tree.active = true
+		model.add_child(anim_tree)
 		_travel_state("Idle")
-	if camera_rig != null and DisplayServer.get_name() != "headless":
-		camera_rig.set_capture_mouse(true)
-
-
-func _prepare_model() -> void:
-	for node in model.find_children("*", "MeshInstance3D", true, false):
-		var mesh_node := node as MeshInstance3D
-		var n: String = String(mesh_node.name)
-		var keep: bool = n.begins_with("Rogue_Arm") or n.begins_with("Rogue_Body") or n.begins_with("Rogue_Head") or n.begins_with("Rogue_Leg")
-		mesh_node.visible = keep
 
 
 func _physics_process(delta: float) -> void:
 	_time += delta
 	dodge_cooldown = maxf(dodge_cooldown - delta, 0.0)
 	i_frames = maxf(i_frames - delta, 0.0)
+	_hit_stop_timer = maxf(_hit_stop_timer - delta, 0.0)
+	if _hit_stop_timer <= 0.0 and Engine.time_scale != 1.0:
+		Engine.time_scale = 1.0
 
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
@@ -180,6 +161,33 @@ func _physics_process(delta: float) -> void:
 			velocity.z *= 0.4
 
 	if not is_dodging:
+		_combo_timer = maxf(_combo_timer - delta, 0.0)
+		_attack_timer = maxf(_attack_timer - delta, 0.0)
+		_flameburst_cooldown = maxf(_flameburst_cooldown - delta, 0.0)
+		if _combo_timer <= 0.0:
+			_combo_count = 0
+
+		_blocking = input_enabled and Input.is_action_pressed(&"block")
+
+		if input_enabled and Input.is_action_just_pressed(&"attack_light") and _attack_timer <= 0.0:
+			_combo_count = (_combo_count + 1) % 4
+			if _combo_count == 0:
+				_combo_count = 1
+			_attack_timer = 0.35
+			_combo_timer = 1.2
+			_travel_state("Jump")
+			_deal_damage(LIGHT_ATTACK_DAMAGE * (1.0 + 0.2 * (_combo_count - 1)))
+
+		if input_enabled and Input.is_action_just_pressed(&"attack_heavy") and _attack_timer <= 0.0:
+			_attack_timer = 0.6
+			_travel_state("Jump")
+			_deal_damage(HEAVY_ATTACK_DAMAGE)
+
+		if input_enabled and Input.is_action_just_pressed(&"flameburst") and _flameburst_cooldown <= 0.0 and lantern_charge >= FLAMEBURST_COST:
+			lantern_charge -= FLAMEBURST_COST
+			_flameburst_cooldown = FLAMEBURST_COOLDOWN
+			_spawn_flameburst()
+
 		var sprinting: bool = input_enabled and Input.is_action_pressed(&"sprint") and move_input.y < -0.05 and stamina > 5.0
 		var target_speed: float = SPRINT_SPEED if sprinting else WALK_SPEED
 		var target_velocity: Vector3 = direction * target_speed
@@ -198,68 +206,51 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, target_velocity.x, accel * delta)
 			velocity.z = move_toward(velocity.z, target_velocity.z, accel * delta)
 
-		if sprinting:
+		# Stamina
+		if sprinting and direction.length() > 0.1:
 			stamina = maxf(stamina - STAMINA_DRAIN * delta, 0.0)
 		else:
 			stamina = minf(stamina + STAMINA_REGEN * delta, MAX_STAMINA)
 
-	if input_enabled and not is_dodging and Input.is_action_just_pressed(&"jump"):
-		_jump_buffer = 0.14
-	_jump_buffer = maxf(_jump_buffer - delta, 0.0)
+		# Step-up
+		if is_on_floor() and direction.length() > 0.1:
+			var step_check := _try_step_up(direction, delta)
+			if step_check:
+				pass
+
+	_update_visual(delta, direction, sprinting if not is_dodging else false, is_on_floor())
+
+	# Coyote time
 	if is_on_floor():
 		_coyote = 0.12
 	else:
 		_coyote = maxf(_coyote - delta, 0.0)
-	if _jump_buffer > 0.0 and _coyote > 0.0 and not is_dodging:
+
+	# Jump buffer
+	if Input.is_action_just_pressed(&"jump"):
+		_jump_buffer = 0.12
+	else:
+		_jump_buffer = maxf(_jump_buffer - delta, 0.0)
+
+	# Jump
+	if _jump_buffer > 0.0 and (_coyote > 0.0 or is_on_floor()):
 		velocity.y = JUMP_VELOCITY
 		_jump_buffer = 0.0
 		_coyote = 0.0
-		_jump_anim_timer = 0.16
+		_jump_anim_timer = 0.35
 		jumped.emit()
-		AudioDirector.play_ui(&"jump", -10.0, randf_range(0.92, 1.08))
-
-	if is_on_floor() and direction.length() > 0.1 and not is_dodging:
-		_try_step_up(direction, delta)
 
 	move_and_slide()
 
-	if is_on_floor():
-		var floor_normal := get_floor_normal()
-		if floor_normal.dot(Vector3.UP) < cos(deg_to_rad(48.0)):
-			velocity.x *= 0.5
-			velocity.z *= 0.5
+	# Lantern swing
+	_lantern_swing += delta * (8.0 if direction.length() > 0.1 else 3.0)
+	if lantern_pivot != null:
+		lantern_pivot.rotation.z = sin(_lantern_swing) * 0.06
 
-	var on_floor: bool = is_on_floor()
-	if on_floor and not _was_on_floor:
-		_land_anim_timer = 0.22
-		landed.emit()
-		AudioDirector.play_ui(&"land", -11.0, randf_range(0.9, 1.05))
-	_was_on_floor = on_floor
-
+	# Fall reset
 	if global_position.y < FALL_RESET_Y:
-		respawn()
-
-	var sprinting_now: bool = input_enabled and Input.is_action_pressed(&"sprint") and move_input.y < -0.05 and stamina > 5.0
-	_update_visual(delta, direction, sprinting_now, on_floor)
-
-
-func _try_step_up(direction: Vector3, delta: float) -> void:
-	var space := get_world_3d().direct_space_state
-	var from := global_position + Vector3(0.0, 0.1, 0.0)
-	var to := from + direction.normalized() * 0.5
-	var query := PhysicsRayQueryParameters3D.create(from, to)
-	query.collision_mask = 1
-	var hit := space.intersect_ray(query)
-	if hit.is_empty():
-		return
-	var step_pos := global_position + Vector3(0.0, STEP_UP_HEIGHT, 0.0) + direction.normalized() * 0.3
-	var test_query := PhysicsRayQueryParameters3D.create(step_pos + Vector3(0.0, 0.5, 0.0), step_pos + Vector3(0.0, -STEP_UP_HEIGHT, 0.0))
-	test_query.collision_mask = 1
-	var ground_hit := space.intersect_ray(test_query)
-	if not ground_hit.is_empty():
-		var step_height: float = ground_hit.position.y - global_position.y
-		if step_height > 0.05 and step_height <= STEP_UP_HEIGHT:
-			global_position.y = ground_hit.position.y + 0.01
+		global_position = spawn_position
+		velocity = Vector3.ZERO
 
 
 func _update_visual(delta: float, direction: Vector3, sprinting: bool, on_floor: bool) -> void:
@@ -291,35 +282,6 @@ func _update_visual(delta: float, direction: Vector3, sprinting: bool, on_floor:
 			AudioDirector.play_footstep(-15.0, 1.25 if sprinting else 1.0)
 	else:
 		_travel_state("Idle")
-
-	if lantern_light != null:
-		var flicker: float = 0.9 + 0.07 * sin(_time * 9.7) + 0.04 * sin(_time * 21.3 + 0.7)
-		if GameSettings.reduced_flashing:
-			flicker = 1.0
-		lantern_light.light_energy = _lantern_base_energy * flicker
-		lantern_light.omni_range = lerpf(6.0, 12.0, clampf(_lantern_base_energy / 2.6, 0.0, 1.0))
-
-	if lantern_pivot != null:
-		_lantern_swing = lerpf(_lantern_swing, horizontal_speed * 0.03, 1.0 - exp(-6.0 * delta))
-		lantern_pivot.rotation.z = sin(_time * 4.0) * 0.06 + _lantern_swing
-		lantern_pivot.rotation.x = cos(_time * 3.0) * 0.04
-
-
-func set_lantern_for_night(night_factor: float) -> void:
-	_lantern_base_energy = lerpf(1.1, 2.6, clampf(night_factor, 0.0, 1.0))
-
-
-func respawn() -> void:
-	velocity = Vector3.ZERO
-	global_position = spawn_position + Vector3(0.0, 0.4, 0.0)
-	if camera_rig != null:
-		camera_rig.global_position = global_position + Vector3(0.0, camera_rig.follow_height, 0.0)
-	respawned.emit()
-
-
-func face_direction(dir: Vector3) -> void:
-	if visual != null and dir.length() > 0.01:
-		visual.rotation.y = atan2(-dir.x, -dir.z)
 
 
 func _make_anim_node(anim_name: String) -> AnimationNodeAnimation:
@@ -356,3 +318,85 @@ func _anim_name(base_name: String) -> String:
 	if anim.has_animation(prefixed):
 		return prefixed
 	return ""
+
+
+func _try_step_up(direction: Vector3, _delta: float) -> bool:
+	# Simple step-up: check if there's a small ledge ahead.
+	var space := get_world_3d().direct_space_state
+	if space == null:
+		return false
+	var origin := global_position + Vector3(0, 0.3, 0)
+	var forward := direction.normalized()
+	var query := PhysicsRayQueryParameters3D.create(origin, origin + forward * 0.6)
+	var result := space.intersect_ray(query)
+	if result.has("collider"):
+		var hit_pos: Vector3 = result.position
+		var height_diff: float = hit_pos.y - global_position.y
+		if height_diff > 0.05 and height_diff < STEP_UP_HEIGHT:
+			global_position.y = hit_pos.y + 0.05
+			return true
+	return false
+
+
+func set_lantern_for_night(night_factor: float) -> void:
+	if lantern_light != null:
+		lantern_light.light_energy = lerpf(_lantern_base_energy, _lantern_base_energy * 1.6, night_factor)
+		lantern_light.omni_range = lerpf(12.0, 18.0, night_factor)
+
+
+func _deal_damage(amount: float) -> void:
+	# Simple: damage enemies in front within 2 m.
+	var space := get_world_3d().direct_space_state
+	if space == null:
+		return
+	var origin := global_position + Vector3(0, 1.0, 0)
+	var forward := -visual.global_transform.basis.z if visual != null else Vector3.FORWARD
+	var query := PhysicsRayQueryParameters3D.create(origin, origin + forward * 2.5)
+	var result := space.intersect_ray(query)
+	if result.has("collider"):
+		var collider = result.collider
+		if collider != null and collider.has_method("take_damage"):
+			collider.take_damage(amount, self)
+	# Hit stop
+	_hit_stop_timer = 0.06
+	Engine.time_scale = 0.1
+
+
+func _spawn_flameburst() -> void:
+	# Spawn a simple projectile (sphere) that travels forward.
+	var proj := MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = 0.3
+	proj.mesh = sphere
+	proj.global_position = global_position + Vector3(0, 1.2, 0) - (visual.global_transform.basis.z if visual != null else Vector3.FORWARD) * 1.0
+	get_tree().current_scene.add_child(proj)
+	# Add a small light
+	var light := OmniLight3D.new()
+	light.light_color = Color(1.0, 0.6, 0.2)
+	light.light_energy = 3.0
+	light.omni_range = 8.0
+	proj.add_child(light)
+	# Move it forward over time via a tween
+	var tween := create_tween()
+	var forward := -(visual.global_transform.basis.z if visual != null else Vector3.FORWARD)
+	tween.tween_property(proj, "global_position", proj.global_position + forward * 15.0, 0.6)
+	tween.tween_callback(proj.queue_free)
+
+
+func take_damage(amount: float, _source: Node = null) -> void:
+	if i_frames > 0.0:
+		return
+	if _blocking:
+		amount *= 0.3
+	health -= amount
+	if health <= 0.0:
+		_die()
+
+
+func _die() -> void:
+	# Respawn at last kindled beacon or spawn point
+	health = MAX_HEALTH
+	lantern_charge = 100.0
+	global_position = spawn_position
+	velocity = Vector3.ZERO
+	respawned.emit()
