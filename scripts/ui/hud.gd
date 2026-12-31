@@ -92,7 +92,7 @@ func _build() -> void:
 	clock_label = VeyraTheme.label("17:00", 40, VeyraTheme.COLOR_GOLD_BRIGHT, true)
 	clock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	clock_rows.add_child(clock_label)
-	compass_label = VeyraTheme.label("N", 24, VeyraTheme.COLOR_GOLD_BRIGHT, true)
+	compass_label = VeyraTheme.label("0", 24, VeyraTheme.COLOR_GOLD_BRIGHT, true)
 	compass_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	clock_rows.add_child(compass_label)
 	phase_label = VeyraTheme.label("Day", 14, VeyraTheme.COLOR_TEXT)
@@ -135,7 +135,7 @@ func _build() -> void:
 	debug_label.visible = false
 	root.add_child(debug_label)
 
-	hint_label = VeyraTheme.label("WASD move  |  Shift sprint  |  Space jump  |  E interact  |  Q dodge  |  Esc pause  |  M map", 12, VeyraTheme.COLOR_TEXT_DIM)
+	hint_label = VeyraTheme.label("WASD move  |  Shift sprint  |  Space jump  |  E interact  |  M map", 12, VeyraTheme.COLOR_TEXT_DIM)
 	hint_label.position = Vector2(20, 690)
 	root.add_child(hint_label)
 
@@ -143,94 +143,3 @@ func _build() -> void:
 	pause_menu.visible = false
 	add_child(pause_menu)
 	pause_menu.resume_requested.connect(func() -> void: set_paused(false))
-
-
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed(&"debug_toggle"):
-		_debug_visible = not _debug_visible
-		if debug_label != null:
-			debug_label.visible = _debug_visible
-	if _debug_visible and debug_label != null:
-		var fps := Engine.get_frames_per_second()
-		var frame_ms := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
-		debug_label.text = "FPS %d  Frame %.2f ms  Nodes %d" % [fps, frame_ms, get_tree().get_node_count()]
-
-func set_paused(paused: bool) -> void:
-	if is_paused == paused:
-		return
-	is_paused = paused
-	if paused:
-		get_tree().paused = true
-		pause_menu.visible = true
-		pause_menu.grab_focus()
-	else:
-		get_tree().paused = false
-		pause_menu.visible = false
-		pause_menu.release_focus()
-	pause_changed.emit(paused)
-
-
-func set_objective(text: String) -> void:
-	if objective_label != null:
-		objective_label.text = text
-
-
-func set_beacons(lit_count: int, total: int = TOTAL_BEACONS) -> void:
-	if beacons_label != null:
-		beacons_label.text = "%d / %d" % [lit_count, total]
-
-
-func set_prompt(text: String, visible_now: bool) -> void:
-	if prompt_panel == null:
-		return
-	_prompt_visible = visible_now
-	prompt_panel.visible = visible_now
-	if visible_now:
-		prompt_label.text = text
-
-
-func set_clock(time_text: String, phase_text: String) -> void:
-	if clock_label != null and clock_label.text != time_text:
-		clock_label.text = time_text
-	if phase_label != null and phase_label.text != phase_text:
-		phase_label.text = phase_text
-
-func set_compass(yaw_rad: float) -> void:
-	if compass_label == null:
-		return
-	var deg: float = rad_to_deg(yaw_rad)
-	var dirs: Array[String] = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
-	var idx: int = int(round(deg / 45.0)) % 8
-	if idx < 0:
-		idx += 8
-	var text: String = dirs[idx]
-	if compass_label.text != text:
-		compass_label.text = text
-
-
-func _refresh_tracker() -> void:
-	if quest_tracker_label == null:
-		return
-	var qm = get_node_or_null("/root/QuestManager")
-	if qm == null:
-		quest_tracker_label.text = ""
-		return
-	var lines: Array[String] = []
-	for qid in qm.active_quests.keys():
-		var q = qm.quests.get(qid, {})
-		lines.append(q.get("title", qid))
-		for obj in qm.get_active_objectives(qid):
-			if not obj.get("done", false):
-				lines.append("  - " + obj.get("text", ""))
-	quest_tracker_label.text = "\n".join(lines)
-
-func show_toast(text: String, duration: float = 3.0) -> void:
-	if toast_label == null:
-		return
-	toast_label.text = text
-	toast_label.visible = true
-	if _toast_tween != null and _toast_tween.is_valid():
-		_toast_tween.kill()
-	_toast_tween = create_tween()
-	_toast_tween.tween_interval(duration)
-	_toast_tween.tween_callback(func() -> void: toast_label.visible = false)
