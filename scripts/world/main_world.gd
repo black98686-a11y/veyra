@@ -87,8 +87,8 @@ func _setup_gameplay() -> void:
 	world_map = WorldMapPanel.new()
 	world_map.player = player
 	world_map.beacons = beacons
-	world_map.villages = [WorldLayout.VILLAGE_CENTER, WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE3_CENTER, WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER, WorldLayout.WINDCALL_CENTER, WorldLayout.SPIRE_CENTER]
-	world_map.fast_travel_points = [WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER, WorldLayout.WINDCALL_CENTER, WorldLayout.SPIRE_CENTER]
+	world_map.villages = [WorldLayout.VILLAGE_CENTER, WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE3_CENTER, WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER, WorldLayout.WINDCALL_CENTER, WorldLayout.SPIRE_CENTER, WorldLayout.FRUITMERE_CENTER]
+	world_map.fast_travel_points = [WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER, WorldLayout.WINDCALL_CENTER, WorldLayout.SPIRE_CENTER, WorldLayout.FRUITMERE_CENTER]
 	world_map.fast_travel_callback = fast_travel_to_beacon
 	if hud != null:
 		hud.add_child(world_map)
@@ -227,6 +227,8 @@ func _ensure_region_nodes() -> void:
 		{"name": "WindcallCamp", "script": "res://scripts/world/windcall_camp.gd", "center": WorldLayout.WINDCALL_CENTER},
 		{"name": "SunkenCrownSpire", "script": "res://scripts/world/sunken_crown_spire.gd", "center": WorldLayout.SPIRE_CENTER},
 		{"name": "LanternRest", "script": "res://scripts/world/lantern_rest.gd", "center": WorldLayout.SPIRE_CENTER},
+		{"name": "LanternOrchard", "script": "res://scripts/world/lantern_orchard.gd", "center": WorldLayout.ORCHARD_CENTER},
+		{"name": "Fruitmere", "script": "res://scripts/world/fruitmere.gd", "center": WorldLayout.FRUITMERE_CENTER},
 	]
 	for spec in specs:
 		if get_node_or_null(spec["name"]) != null:
