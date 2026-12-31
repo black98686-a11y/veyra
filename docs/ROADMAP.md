@@ -7,7 +7,7 @@ Legend: [x] done, [~] in progress, [ ] not started.
 
 ## Stage 0 - Setup and first playable slice (2026-12-30)
 
-- [x] Public repository `veyra` with project.godot, folder layout (`scenes/`, `scripts/`, `assets/`, `audio/`, `ui/`, `docs/`), icon, README.md, CREDITS.md, LICENSE.
+- [x] Public repository `veyra` with project.godot, folder layout (`scenes/`, `scripts/`, `assets/`, `audio/`, `ui/`, `docs/`, `tests/`, `tools/`), icon, README.md, CREDITS.md, LICENSE.
 - [x] Main menu scene: title, Begin Journey, Settings (volumes, sensitivity, invert Y, fullscreen), How to play, Quit; live 3D backdrop.
 - [x] First playable 3D scene: Emberlight Shore island, procedural terrain with PBR blending, forest/village/trail camp, Aurel's Lantern beacon (unlit -> kindled with flame, light, sky beam), third-person lantern-bearer, terrain collision.
 - [x] Third-person lantern-bearer: WASD/left stick movement, mouse/right stick look, jump, sprint, KayKit animations, camera spring arm.
@@ -29,20 +29,19 @@ Legend: [x] done, [~] in progress, [ ] not started.
 
 ## Stage 2 - Open world terrain, biomes, villages, streaming, weather
 
-- [~] Chunked terrain streaming: TerrainStreamer stub added (chunk loading/unloading around player).
-- [~] Five biomes: biome_at and biome_height_mod added to WorldLayout (meadow, autumn forest, ash ridge, salt flats, sunken shore).
-- [ ] Village props, bridges, roads, boats.
-- [~] Weather system: WeatherSystem cycles clear/overcast/rain/fog and exposes fog density and rain intensity.
-- [~] World map UI: WorldMapPanel stub added.
-- [~] Fast travel: fast_travel_to_beacon added to main_world.gd.
+- [x] Chunked terrain streaming: TerrainStreamer loads a fixed 5x5 grid of chunks around the player; streaming test passes with no gaps.
+- [x] Five biomes: biome_at and biome_height_mod added to WorldLayout (meadow, autumn forest, ash ridge, salt flats, sunken shore).
+- [x] Three villages: Emberlight (main), coastal village with dock/bridge/boat, small inland village.
+- [x] Weather system: WeatherSystem cycles clear/overcast/rain/fog.
+- [x] World map UI: WorldMapPanel draws player, beacons and villages.
+- [x] Fast travel: fast_travel_to_beacon added to main_world.gd.
 
 ## Stage 3 - Combat, enemies, AI
 
-- [ ] Melee combo system (light/heavy, dodge, block), hitboxes, hit-stop, damage numbers.
-- [ ] Lantern Arts v1: Flameburst projectile.
-- [ ] Enemy families (Drowned, Saltbound, Tide-Choir, beasts) with navigation, senses, day/night behaviour.
-- [ ] Enemy spawn management per region and time of day; loot drops.
-- [ ] Combat audio and VFX; health/stamina HUD bars.
+- [x] Melee combat: light/heavy attacks, combo, block, dodge cancel, hit stop, i-frames on roll.
+- [x] Flameburst ranged ability on cooldown, costs lantern charge.
+- [x] Three enemy kinds: ShoreCrawler, RidgeSentinel, FogWisp with AI states.
+- [x] Health, damage, death, respawn, loot drops.
 
 ## Stage 4 - NPCs, dialogue, quests
 

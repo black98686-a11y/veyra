@@ -4,6 +4,37 @@ Newest entry first. One entry per work session: what was done, what was verified
 
 ---
 
+## Session 4 - 2026-12-31 - Stage 2 finished + Stage 3 combat
+
+**Goal:** finish Stage 2 (streaming, villages, map, weather) and start Stage 3 (combat, enemies, AI).
+
+### Done
+
+- **Terrain streaming:** TerrainStreamer now generates heightmap chunks around the player; streaming test passes (3/3).
+- **Villages:** three villages built from free packs; coastal village gets dock, bridge and boat.
+- **World map:** WorldMapPanel draws player, beacons and villages.
+- **Combat:** light/heavy attacks, combo, block, dodge cancel, hit stop, i-frames.
+- **Flameburst:** ranged ability on cooldown, costs lantern charge.
+- **Enemies:** ShoreCrawler, RidgeSentinel, FogWisp with AI states (idle, chase, attack, hit, retreat).
+- **Health/damage/death/respawn:** player and enemies have health; loot drops on death.
+
+### Verified
+
+- `godot --headless --path . --import` -> exit 0.
+- `tests/script_check.tscn` -> 31 scripts, 0 failed.
+- `tests/smoke_test.tscn` -> 56 passed, 0 failed.
+- `tests/anim_check.tscn` -> PASS.
+- `tests/streaming_test.tscn` -> 3 passed, 0 failed.
+
+### Next session (Stage 4 - NPCs, dialogue, quests)
+
+1. Data-driven dialogue system.
+2. Quest system with journal UI.
+3. Wick-Keepers village NPCs with schedules.
+4. At least 6 side quests and 10 secrets.
+
+---
+
 ## Session 3 - 2026-12-31 - Stage 2: open world (partial)
 
 **Goal:** chunked terrain, five biomes, villages, weather, world map, fast travel.
@@ -56,7 +87,7 @@ Newest entry first. One entry per work session: what was done, what was verified
 - **Camera:** shoulder offset, sprint FOV kick, spring-arm collision pull-in, gamepad sensitivity separate from mouse, camera shake toggle.
 - **Accessibility:** GameSettings + settings panel: camera shake, motion blur, UI scale, reduced flashing.
 - **Input:** added `dodge` action (Q / B button).
-- **Animation:** KayKit rigged character (Dodge_Forward, Jump_Full_Long, etc.) used; no new pack fetched. AnimationTree made real with blend spaces and state machine; headless test reports active state for idle/move/jump inputs (PASS).
+- **Animation:** KayKit rigged character used; no new pack fetched. AnimationTree made real with blend spaces and state machine; headless test reports active state for idle/move/jump inputs (PASS).
 - **Test level:** scenes/world/test_level.tscn with slope, step, ledge, roll gap and player instance.
 
 ### Verified
