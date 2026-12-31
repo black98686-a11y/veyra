@@ -135,3 +135,13 @@
 - [x] 6 secrets (secret_24..secret_29)
 - [x] 2 sunken enemy variants (BarnacleCrawler, SaltWisp)
 - [x] round4_test (27 passed); all existing tests green
+
+## Stage 14 - Content Growth Round 5 (Done)
+- [x] Thunder Steppe region (biome 9, weather, terrain, safe path from Drowned Market)
+- [x] Windcall Camp village (5 NPCs, shop, fast travel)
+- [x] 4 side quests (one needs the storm lightning window)
+- [x] Storm Cathedral dungeon (4 rooms, lightning rod puzzle, wind-push hazard, storm-glass loot)
+- [x] Storm Herald boss (3 phases, stagger, unique drop, music cue)
+- [x] 6 secrets (secret_30..secret_35)
+- [x] 2 steppe enemy variants (ThunderCrawler, GaleWisp)
+- [x] round5_test (28 passed); all existing tests green
