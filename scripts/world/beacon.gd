@@ -16,6 +16,9 @@ const INTERACT_RADIUS: float = 6.5
 
 var lit: bool = false
 var glow: float = 0.0
+var ritual_active: bool = false
+var ritual_progress: float = 0.0
+var ritual_duration: float = 6.0
 
 var _light: OmniLight3D
 var _flame: GPUParticles3D
@@ -37,21 +40,18 @@ func _ready() -> void:
 		_apply_glow(0.0)
 
 
-## True when the player is close enough to kindle this beacon.
 func is_player_in_range(player_position: Vector3) -> bool:
 	var dx: float = player_position.x - global_position.x
 	var dz: float = player_position.z - global_position.z
 	return Vector2(dx, dz).length() <= INTERACT_RADIUS and absf(player_position.y - global_position.y) < 8.0
 
 
-## Lights the beacon without emitting `kindled` (used by the menu backdrop).
 func force_lit() -> void:
 	lit = true
 	glow = 1.0
 	_apply_glow(0.0)
 
 
-## Lights the beacon. Emits `kindled` once; later calls do nothing.
 func kindle() -> void:
 	if lit:
 		return
@@ -59,13 +59,25 @@ func kindle() -> void:
 	kindled.emit(self)
 
 
-## World position of the flame (for audio and camera hints).
+func begin_ritual() -> void:
+	if lit or ritual_active:
+		return
+	ritual_active = true
+	ritual_progress = 0.0
+
+
 func flame_position() -> Vector3:
 	return global_position + Vector3(0.0, FLAME_HEIGHT + 0.6, 0.0)
 
 
 func _process(delta: float) -> void:
 	_time += delta
+	if ritual_active and not lit:
+		ritual_progress = min(ritual_progress + delta / ritual_duration, 1.0)
+		glow = ritual_progress
+		if ritual_progress >= 1.0:
+			ritual_active = false
+			kindle()
 	if display_glow_needed():
 		_apply_glow(delta)
 
@@ -99,7 +111,6 @@ func _apply_glow(delta: float) -> void:
 
 
 func _build_tower() -> void:
-	# (piece name, height in kit units, rotation in degrees around Y)
 	var pieces: Array = [
 		["tower-square-base", 0.0, 0.0],
 		["tower-square-mid-door", 1.0, 0.0],
@@ -116,7 +127,6 @@ func _build_tower() -> void:
 		piece.scale = Vector3.ONE * TOWER_SCALE
 		add_child(piece)
 
-	# Pennant flags on the four corners of the gallery.
 	var corners: Array[Vector2] = [Vector2(-0.46, -0.46), Vector2(0.46, -0.46), Vector2(0.46, 0.46), Vector2(-0.46, 0.46)]
 	for i in corners.size():
 		var flag: Node3D = _instance_piece("castle", "flag-pennant" if i % 2 == 0 else "flag")
@@ -127,7 +137,6 @@ func _build_tower() -> void:
 		flag.scale = Vector3.ONE * TOWER_SCALE
 		add_child(flag)
 
-	# Broken ruin walls and boulders around the plateau edge.
 	var ruins: Array = [
 		["wall-half", Vector3(5.6, 0.0, 2.2), 20.0, 2.2],
 		["wall-half", Vector3(6.4, 0.0, 4.2), -12.0, 2.2],
@@ -146,7 +155,6 @@ func _build_tower() -> void:
 		ruin.scale = Vector3.ONE * float(entry[3])
 		add_child(ruin)
 
-	# Solid body so the player cannot walk through the tower.
 	var body := StaticBody3D.new()
 	body.name = "TowerBody"
 	var shape := CollisionShape3D.new()
@@ -159,7 +167,6 @@ func _build_tower() -> void:
 
 
 func _build_effects() -> void:
-	# Glowing ember bowl on top of the tower.
 	_ember = MeshInstance3D.new()
 	_ember.name = "Ember"
 	var sphere := SphereMesh.new()
@@ -175,7 +182,6 @@ func _build_effects() -> void:
 	_ember.position = Vector3(0.0, FLAME_HEIGHT + 0.1, 0.0)
 	add_child(_ember)
 
-	# Warm light.
 	_light = OmniLight3D.new()
 	_light.name = "BeaconLight"
 	_light.light_color = Color(1.0, 0.62, 0.3)
@@ -188,13 +194,11 @@ func _build_effects() -> void:
 	_light.visible = false
 	add_child(_light)
 
-	# Leap of flame.
 	_flame = _make_particles(64, 1.15, 0.55, 9.0, 0.58, 0.95)
 	_flame.name = "Flame"
 	_flame.position = Vector3(0.0, FLAME_HEIGHT + 0.35, 0.0)
 	add_child(_flame)
 
-	# Sparks that rise much higher.
 	_sparks = _make_particles(22, 2.4, 3.0, 22.0, 0.06, 0.13)
 	_sparks.name = "Sparks"
 	_sparks.position = Vector3(0.0, FLAME_HEIGHT + 0.5, 0.0)
@@ -204,7 +208,6 @@ func _build_effects() -> void:
 		spark_process.spread = 22.0
 	add_child(_sparks)
 
-	# Sky beam: a tall additive column that marks the beacon from across the island.
 	_pillar = MeshInstance3D.new()
 	_pillar.name = "SkyBeam"
 	var cylinder := CylinderMesh.new()
