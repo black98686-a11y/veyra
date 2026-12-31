@@ -1,0 +1,147 @@
+extends Node
+## Manages quests, objectives, journal and rewards.
+
+signal quest_started(quest_id: String)
+signal quest_completed(quest_id: String)
+signal objective_updated(quest_id: String, objective_id: String)
+signal faction_changed(faction: String, value: int)
+
+const QUESTS_PATH := "res://data/quests.json"
+
+var quests: Dictionary = {}
+var active_quests: Dictionary = {}
+var completed_quests: Array[String] = []
+var journal: Array[String] = []
+var faction_standing: Dictionary = {"crown": 0, "shore": 0}
+var player_coins: int = 0
+var crafting_materials: Dictionary = {"iron": 0, "herb": 0}
+
+func _ready() -> void:
+	_load_quests()
+
+func _load_quests() -> void:
+	if not FileAccess.file_exists(QUESTS_PATH):
+		return
+	var file := FileAccess.open(QUESTS_PATH, FileAccess.READ)
+	var text := file.get_as_text()
+	file.close()
+	var json := JSON.new()
+	if json.parse(text) != OK:
+		push_error("QuestManager: failed to parse quests.json")
+		return
+	var data = json.data
+	if data is Dictionary and data.has("quests"):
+		for q in data["quests"]:
+			quests[q["id"]] = q
+
+func start_quest(quest_id: String) -> bool:
+	if not quests.has(quest_id):
+		return false
+	if active_quests.has(quest_id) or completed_quests.has(quest_id):
+		return false
+	var q = quests[quest_id]
+	active_quests[quest_id] = {"stage": 0, "objectives": q["stages"][0]["objectives"].duplicate(true)}
+	journal.append(q["title"] + ": " + q["stages"][0]["journal"])
+	quest_started.emit(quest_id)
+	return true
+
+func advance_stage(quest_id: String) -> void:
+	if not active_quests.has(quest_id):
+		return
+	var q = quests[quest_id]
+	var state = active_quests[quest_id]
+	state["stage"] += 1
+	if state["stage"] >= q["stages"].size():
+		_complete_quest(quest_id)
+		return
+	var stage = q["stages"][state["stage"]]
+	state["objectives"] = stage["objectives"].duplicate(true)
+	journal.append(q["title"] + ": " + stage["journal"])
+	if state["objectives"].is_empty():
+		_complete_quest(quest_id)
+
+func complete_objective(quest_id: String, objective_id: String) -> void:
+	if not active_quests.has(quest_id):
+		return
+	var state = active_quests[quest_id]
+	for obj in state["objectives"]:
+		if obj["id"] == objective_id:
+			obj["done"] = true
+	objective_updated.emit(quest_id, objective_id)
+	var all_done := true
+	for obj in state["objectives"]:
+		if not obj.get("done", false):
+			all_done = false
+			break
+	if all_done:
+		advance_stage(quest_id)
+
+func _complete_quest(quest_id: String) -> void:
+	var q = quests[quest_id]
+	active_quests.erase(quest_id)
+	completed_quests.append(quest_id)
+	if q.has("reward"):
+		var r = q["reward"]
+		if r.has("coins"):
+			player_coins += r["coins"]
+		if r.has("material"):
+			var m = r["material"]
+			if crafting_materials.has(m):
+				crafting_materials[m] += r.get("amount", 1)
+		if r.has("faction"):
+			set_faction(r["faction"], r.get("faction_value", 1))
+	journal.append(q["title"] + " completed.")
+	quest_completed.emit(quest_id)
+
+func set_faction(faction: String, value: int) -> void:
+	if not faction_standing.has(faction):
+		faction_standing[faction] = 0
+	faction_standing[faction] += value
+	faction_changed.emit(faction, faction_standing[faction])
+
+func is_quest_active(quest_id: String) -> bool:
+	return active_quests.has(quest_id)
+
+func is_quest_completed(quest_id: String) -> bool:
+	return completed_quests.has(quest_id)
+
+func get_quest_state(quest_id: String) -> String:
+	if completed_quests.has(quest_id):
+		return "completed"
+	if active_quests.has(quest_id):
+		return "active"
+	return "inactive"
+
+func get_active_objectives(quest_id: String) -> Array:
+	if not active_quests.has(quest_id):
+		return []
+	return active_quests[quest_id]["objectives"]
+
+func save_data() -> Dictionary:
+	return {
+		"active": active_quests,
+		"completed": completed_quests,
+		"faction": faction_standing,
+		"coins": player_coins,
+		"materials": crafting_materials,
+	}
+
+func load_data(data: Dictionary) -> void:
+	if data.has("active"):
+		active_quests = data["active"]
+	if data.has("completed"):
+		completed_quests = data["completed"]
+	if data.has("faction"):
+		faction_standing = data["faction"]
+	if data.has("coins"):
+		player_coins = data["coins"]
+	if data.has("materials"):
+		crafting_materials = data["materials"]
+
+func reset() -> void:
+	active_quests.clear()
+	completed_quests.clear()
+	journal.clear()
+	faction_standing = {"crown": 0, "shore": 0}
+	player_coins = 0
+	crafting_materials = {"iron": 0, "herb": 0}
