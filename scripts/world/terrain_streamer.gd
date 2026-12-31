@@ -18,15 +18,16 @@ var loaded_count: int = 0
 
 func set_target(t: Node3D) -> void:
 	_target = t
-	_update_chunks()
+	if _target != null and _target.is_inside_tree():
+		_update_chunks()
 
 func _process(_delta: float) -> void:
-	if _target == null:
+	if _target == null or not _target.is_inside_tree():
 		return
 	_update_chunks()
 
 func _update_chunks() -> void:
-	if _target == null:
+	if _target == null or not _target.is_inside_tree():
 		return
 	var px: int = int(floor(_target.global_position.x / CHUNK_SIZE))
 	var pz: int = int(floor(_target.global_position.z / CHUNK_SIZE))

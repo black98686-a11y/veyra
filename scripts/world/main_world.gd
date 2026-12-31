@@ -14,6 +14,7 @@ extends Node3D
 const TOTAL_BEACONS: int = 5
 
 var beacon: VeyraBeacon
+var beacons: Array = []
 var player: LanternBearer
 var day_night: DayNightCycle
 var hud: VeyraHud
@@ -25,6 +26,7 @@ var world_map: WorldMapPanel
 var beacons_lit: int = 0
 
 var _in_range: bool = false
+var _active_beacon: VeyraBeacon
 var _preview_camera: Camera3D
 var _preview_angle: float = 0.0
 var _clock_accum: float = 0.0
@@ -32,6 +34,9 @@ var _clock_accum: float = 0.0
 
 func _ready() -> void:
 	beacon = get_node_or_null("Beacon") as VeyraBeacon
+	for child in get_children():
+		if child is VeyraBeacon:
+			beacons.append(child)
 	player = get_node_or_null("Player") as LanternBearer
 	day_night = get_node_or_null("DayNight") as DayNightCycle
 	hud = get_node_or_null("HUD") as VeyraHud
@@ -65,8 +70,11 @@ func _setup_gameplay() -> void:
 			player.camera_rig.yaw = 0.0
 			player.camera_rig.pitch = deg_to_rad(-13.0)
 			player.camera_rig._follow(1.0, true)
-	if beacon != null:
-		beacon.kindled.connect(_on_beacon_kindled)
+	for b in beacons:
+		if b != null:
+			b.kindled.connect(_on_beacon_kindled)
+	if beacon != null and not beacons.has(beacon):
+		beacons.append(beacon)
 	if hud != null:
 		hud.set_objective("Follow the dirt trail up the hill and kindle Aurel's Lantern, the first of the five lost beacons.")
 		hud.set_beacons(0, TOTAL_BEACONS)
@@ -76,8 +84,9 @@ func _setup_gameplay() -> void:
 	# World map
 	world_map = WorldMapPanel.new()
 	world_map.player = player
-	world_map.beacons = [beacon] if beacon != null else []
+	world_map.beacons = beacons
 	world_map.villages = [WorldLayout.VILLAGE_CENTER, WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE3_CENTER]
+	world_map.fast_travel_callback = fast_travel_to_beacon
 	if hud != null:
 		hud.add_child(world_map)
 		world_map.position = Vector2(20, 80)
@@ -99,12 +108,17 @@ func _process(delta: float) -> void:
 		if hud != null and player != null and player.camera_rig != null:
 			hud.set_compass(player.camera_rig.yaw)
 
-	if beacon != null and player != null and hud != null and not hud.is_paused:
-		var in_range: bool = not beacon.lit and beacon.is_player_in_range(player.global_position)
+	if player != null and hud != null and not hud.is_paused:
+		_active_beacon = null
+		for b in beacons:
+			if b != null and not b.lit and b.is_player_in_range(player.global_position):
+				_active_beacon = b
+				break
+		var in_range: bool = _active_beacon != null
 		if in_range != _in_range or _in_range:
 			_in_range = in_range
 			if _in_range:
-				hud.set_prompt(_interact_text(beacon.beacon_name), true)
+				hud.set_prompt(_interact_text(_active_beacon.beacon_name), true)
 			else:
 				hud.set_prompt("", false)
 
@@ -120,9 +134,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				world_map.open()
 		get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed(&"interact") and _in_range and beacon != null and not beacon.lit:
+	if event.is_action_pressed(&"interact") and _in_range and _active_beacon != null and not _active_beacon.lit:
 		get_viewport().set_input_as_handled()
-		beacon.kindle()
+		_active_beacon.kindle()
 
 
 func _interact_text(beacon_label: String) -> String:
@@ -133,6 +147,8 @@ func _interact_text(beacon_label: String) -> String:
 
 func _on_beacon_kindled(kindled_beacon: VeyraBeacon) -> void:
 	beacons_lit += 1
+	if player != null:
+		player.spawn_position = kindled_beacon.flame_position() + Vector3(0.0, -2.0, 0.0)
 	if kindled_beacon == beacon:
 		var flame: Vector3 = beacon.flame_position()
 		AudioDirector.play_at(&"beacon_before", flame, -2.0, 0.9, 90.0)
@@ -176,9 +192,11 @@ func _update_clock() -> void:
 	hud.set_clock(text, phase)
 
 
-func fast_travel_to_beacon() -> void:
-	if beacon != null and beacon.lit and player != null:
-		player.global_position = beacon.flame_position() + Vector3(0.0, -2.0, 0.0)
+func fast_travel_to_beacon(target_beacon: VeyraBeacon = null) -> void:
+	if target_beacon == null:
+		target_beacon = beacon
+	if target_beacon != null and target_beacon.lit and player != null:
+		player.global_position = target_beacon.flame_position() + Vector3(0.0, -2.0, 0.0)
 		player.velocity = Vector3.ZERO
 
 
