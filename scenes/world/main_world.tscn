@@ -1,195 +1,205 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/world/main_world.gd" id="1_slxqu"]
-[ext_resource type="Script" path="res://scripts/world/day_night.gd" id="2_nfa86"]
-[ext_resource type="Script" path="res://scripts/world/terrain_streamer.gd" id="3_2ig3r"]
-[ext_resource type="Shader" path="res://assets/shaders/water.gdshader" id="4_duq3d"]
-[ext_resource type="Script" path="res://scripts/world/world_builder.gd" id="5_bapty"]
-[ext_resource type="Script" path="res://scripts/world/beacon.gd" id="6_53s68"]
-[ext_resource type="Script" path="res://scripts/world/ashfall_reach.gd" id="7_16fg6"]
-[ext_resource type="Script" path="res://scripts/world/cinderhold.gd" id="8_me2lj"]
-[ext_resource type="Script" path="res://scripts/world/glass_fen.gd" id="9_cbcrl"]
-[ext_resource type="Script" path="res://scripts/world/reedwater.gd" id="10_qwnyo"]
-[ext_resource type="Script" path="res://scripts/world/frostfall_shelf.gd" id="11_jhfxd"]
-[ext_resource type="Script" path="res://scripts/world/hearthstone.gd" id="12_2ohvw"]
-[ext_resource type="Script" path="res://scripts/world/drowned_market.gd" id="13_wh5d6"]
-[ext_resource type="Script" path="res://scripts/world/saltgate.gd" id="14_gsnqu"]
-[ext_resource type="Script" path="res://scripts/world/thunder_steppe.gd" id="15_fbmpv"]
-[ext_resource type="Script" path="res://scripts/world/windcall_camp.gd" id="16_icc78"]
-[ext_resource type="Script" path="res://scripts/world/sunken_crown_spire.gd" id="17_21ayd"]
-[ext_resource type="Script" path="res://scripts/world/lantern_rest.gd" id="18_yyx2q"]
-[ext_resource type="Script" path="res://scripts/world/lantern_orchard.gd" id="19_lrtfv"]
-[ext_resource type="Script" path="res://scripts/world/fruitmere.gd" id="20_bmtn1"]
-[ext_resource type="Script" path="res://scripts/world/saltwind_terraces.gd" id="21_cgeuq"]
-[ext_resource type="Script" path="res://scripts/world/brinewatch.gd" id="22_jmkvn"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="23_5isvj"]
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="24_7h6hf"]
-[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="25_53qx7"]
-[ext_resource type="Script" path="res://scripts/world/weather.gd" id="26_0cp8s"]
-[ext_resource type="Script" path="res://scripts/world/starfield.gd" id="27_6rpju"]
+[ext_resource type="Script" path="res://scripts/world/main_world.gd" id="1_2ig3r"]
+[ext_resource type="Script" path="res://scripts/world/day_night.gd" id="2_duq3d"]
+[ext_resource type="Script" path="res://scripts/world/terrain_streamer.gd" id="3_bapty"]
+[ext_resource type="Shader" path="res://assets/shaders/water.gdshader" id="4_53s68"]
+[ext_resource type="Script" path="res://scripts/world/world_builder.gd" id="5_16fg6"]
+[ext_resource type="Script" path="res://scripts/world/beacon.gd" id="6_me2lj"]
+[ext_resource type="Script" path="res://scripts/world/ashfall_reach.gd" id="7_cbcrl"]
+[ext_resource type="Script" path="res://scripts/world/cinderhold.gd" id="8_qwnyo"]
+[ext_resource type="Script" path="res://scripts/world/glass_fen.gd" id="9_jhfxd"]
+[ext_resource type="Script" path="res://scripts/world/reedwater.gd" id="10_2ohvw"]
+[ext_resource type="Script" path="res://scripts/world/frostfall_shelf.gd" id="11_wh5d6"]
+[ext_resource type="Script" path="res://scripts/world/hearthstone.gd" id="12_gsnqu"]
+[ext_resource type="Script" path="res://scripts/world/drowned_market.gd" id="13_fbmpv"]
+[ext_resource type="Script" path="res://scripts/world/saltgate.gd" id="14_icc78"]
+[ext_resource type="Script" path="res://scripts/world/thunder_steppe.gd" id="15_21ayd"]
+[ext_resource type="Script" path="res://scripts/world/windcall_camp.gd" id="16_yyx2q"]
+[ext_resource type="Script" path="res://scripts/world/sunken_crown_spire.gd" id="17_lrtfv"]
+[ext_resource type="Script" path="res://scripts/world/lantern_rest.gd" id="18_bmtn1"]
+[ext_resource type="Script" path="res://scripts/world/lantern_orchard.gd" id="19_cgeuq"]
+[ext_resource type="Script" path="res://scripts/world/fruitmere.gd" id="20_jmkvn"]
+[ext_resource type="Script" path="res://scripts/world/saltwind_terraces.gd" id="21_5isvj"]
+[ext_resource type="Script" path="res://scripts/world/brinewatch.gd" id="22_7h6hf"]
+[ext_resource type="Script" path="res://scripts/world/hollow_observatory.gd" id="23_53qx7"]
+[ext_resource type="Script" path="res://scripts/world/starfall.gd" id="24_0cp8s"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="25_6rpju"]
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="26_ekweq"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="27_lnnat"]
+[ext_resource type="Script" path="res://scripts/world/weather.gd" id="28_bb8i4"]
+[ext_resource type="Script" path="res://scripts/world/starfield.gd" id="29_vu5ka"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ekweq"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ccwdh"]
 
-[sub_resource type="Sky" id="Sky_lnnat"]
-sky_material = SubResource("ProceduralSkyMaterial_ekweq")
+[sub_resource type="Sky" id="Sky_348ey"]
+sky_material = SubResource("ProceduralSkyMaterial_ccwdh")
 
-[sub_resource type="Environment" id="Environment_bb8i4"]
-sky = SubResource("Sky_lnnat")
+[sub_resource type="Environment" id="Environment_8btox"]
+sky = SubResource("Sky_348ey")
 ambient_light_source = 3
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vu5ka"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dsvco"]
 render_priority = 0
-shader = ExtResource("4_duq3d")
+shader = ExtResource("4_53s68")
 shader_parameter/shallow_color = null
 shader_parameter/deep_color = null
 shader_parameter/wave_scale = null
 shader_parameter/wave_speed = null
 shader_parameter/night_glow = null
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_ccwdh"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_q3eye"]
 size = Vector2(900, 900)
 
-[node name="World" type="Node3D" unique_id=1389306776]
-script = ExtResource("1_slxqu")
+[node name="World" type="Node3D" unique_id=1483449514]
+script = ExtResource("1_2ig3r")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1346118163]
-environment = SubResource("Environment_bb8i4")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2138705049]
+environment = SubResource("Environment_8btox")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=25357520]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2144367099]
 transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
 light_color = Color(1, 0.96, 0.88, 1)
 light_energy = 1.2
 
-[node name="Moon" type="DirectionalLight3D" parent="." unique_id=1531947198]
+[node name="Moon" type="DirectionalLight3D" parent="." unique_id=83966579]
 transform = Transform3D(0.49999997, 0.43301272, -0.75, 0, 0.8660254, 0.5, 0.86602545, -0.24999999, 0.43301266, 0, 0, 0)
 visible = false
 light_color = Color(0.55, 0.68, 0.98, 1)
 light_energy = 0.3
 
-[node name="DayNight" type="Node3D" parent="." unique_id=1968807862]
-script = ExtResource("2_nfa86")
+[node name="DayNight" type="Node3D" parent="." unique_id=6262087]
+script = ExtResource("2_duq3d")
 sun_path = NodePath("../Sun")
 moon_path = NodePath("../Moon")
 environment_path = NodePath("../WorldEnvironment")
 stars_path = NodePath("../Stars")
 time_of_day = 16.3
 
-[node name="Terrain" type="Node3D" parent="." unique_id=1050655110]
-script = ExtResource("3_2ig3r")
+[node name="Terrain" type="Node3D" parent="." unique_id=2081314583]
+script = ExtResource("3_bapty")
 
-[node name="Water" type="MeshInstance3D" parent="." unique_id=1852351912]
+[node name="Water" type="MeshInstance3D" parent="." unique_id=51064653]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
-material_override = SubResource("ShaderMaterial_vu5ka")
+material_override = SubResource("ShaderMaterial_dsvco")
 cast_shadow = 0
-mesh = SubResource("PlaneMesh_ccwdh")
+mesh = SubResource("PlaneMesh_q3eye")
 
-[node name="WorldBuilder" type="Node3D" parent="." unique_id=1147722146]
-script = ExtResource("5_bapty")
+[node name="WorldBuilder" type="Node3D" parent="." unique_id=1542751854]
+script = ExtResource("5_16fg6")
 
-[node name="Beacon" type="Node3D" parent="." unique_id=690250003]
+[node name="Beacon" type="Node3D" parent="." unique_id=1021259698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 13, -28)
-script = ExtResource("6_53s68")
+script = ExtResource("6_me2lj")
 
-[node name="Beacon2" type="Node3D" parent="." unique_id=1527382113]
+[node name="Beacon2" type="Node3D" parent="." unique_id=96424062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 3.3328612, -60)
-script = ExtResource("6_53s68")
+script = ExtResource("6_me2lj")
 beacon_name = "Beacon 2"
 
-[node name="Beacon3" type="Node3D" parent="." unique_id=2120039439]
+[node name="Beacon3" type="Node3D" parent="." unique_id=1162832697]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 0.35191754, -40)
-script = ExtResource("6_53s68")
+script = ExtResource("6_me2lj")
 beacon_name = "Beacon 3"
 
-[node name="Beacon4" type="Node3D" parent="." unique_id=438257488]
+[node name="Beacon4" type="Node3D" parent="." unique_id=627554965]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, -4.1609564, 70)
-script = ExtResource("6_53s68")
+script = ExtResource("6_me2lj")
 beacon_name = "Beacon 4"
 
-[node name="Beacon5" type="Node3D" parent="." unique_id=2069540157]
+[node name="Beacon5" type="Node3D" parent="." unique_id=1766873727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, -4.510706, 80)
-script = ExtResource("6_53s68")
+script = ExtResource("6_me2lj")
 beacon_name = "Beacon 5"
 
-[node name="AshfallReach" type="Node3D" parent="." unique_id=2092191232]
+[node name="AshfallReach" type="Node3D" parent="." unique_id=999348237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.265625, -130)
-script = ExtResource("7_16fg6")
+script = ExtResource("7_cbcrl")
 
-[node name="Cinderhold" type="Node3D" parent="." unique_id=919060107]
+[node name="Cinderhold" type="Node3D" parent="." unique_id=68565029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, -120)
-script = ExtResource("8_me2lj")
+script = ExtResource("8_qwnyo")
 
-[node name="GlassFen" type="Node3D" parent="." unique_id=726366550]
+[node name="GlassFen" type="Node3D" parent="." unique_id=1827439775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 130)
-script = ExtResource("9_cbcrl")
+script = ExtResource("9_jhfxd")
 
-[node name="Reedwater" type="Node3D" parent="." unique_id=407868517]
+[node name="Reedwater" type="Node3D" parent="." unique_id=526061633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 120)
-script = ExtResource("10_qwnyo")
+script = ExtResource("10_2ohvw")
 
-[node name="FrostfallShelf" type="Node3D" parent="." unique_id=958345514]
+[node name="FrostfallShelf" type="Node3D" parent="." unique_id=1694864637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 12, 0)
-script = ExtResource("11_jhfxd")
+script = ExtResource("11_wh5d6")
 
-[node name="Hearthstone" type="Node3D" parent="." unique_id=932103743]
+[node name="Hearthstone" type="Node3D" parent="." unique_id=1816272065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 12, 0)
-script = ExtResource("12_2ohvw")
+script = ExtResource("12_gsnqu")
 
-[node name="DrownedMarket" type="Node3D" parent="." unique_id=437461899]
+[node name="DrownedMarket" type="Node3D" parent="." unique_id=661044418]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 3, 0)
-script = ExtResource("13_wh5d6")
+script = ExtResource("13_fbmpv")
 
-[node name="Saltgate" type="Node3D" parent="." unique_id=1364562528]
+[node name="Saltgate" type="Node3D" parent="." unique_id=1678236920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 3, 0)
-script = ExtResource("14_gsnqu")
+script = ExtResource("14_icc78")
 
-[node name="ThunderSteppe" type="Node3D" parent="." unique_id=1615445353]
+[node name="ThunderSteppe" type="Node3D" parent="." unique_id=265646796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 8, -130)
-script = ExtResource("15_fbmpv")
+script = ExtResource("15_21ayd")
 
-[node name="WindcallCamp" type="Node3D" parent="." unique_id=2108322008]
+[node name="WindcallCamp" type="Node3D" parent="." unique_id=478726433]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 8, -120)
-script = ExtResource("16_icc78")
+script = ExtResource("16_yyx2q")
 
-[node name="SunkenCrownSpire" type="Node3D" parent="." unique_id=246614380]
+[node name="SunkenCrownSpire" type="Node3D" parent="." unique_id=409428967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, -170)
-script = ExtResource("17_21ayd")
+script = ExtResource("17_lrtfv")
 
-[node name="LanternRest" type="Node3D" parent="." unique_id=1482535583]
+[node name="LanternRest" type="Node3D" parent="." unique_id=1532427141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, -170)
-script = ExtResource("18_yyx2q")
+script = ExtResource("18_bmtn1")
 
-[node name="LanternOrchard" type="Node3D" parent="." unique_id=1644119368]
+[node name="LanternOrchard" type="Node3D" parent="." unique_id=1764122550]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 6, -130)
-script = ExtResource("19_lrtfv")
+script = ExtResource("19_cgeuq")
 
-[node name="Fruitmere" type="Node3D" parent="." unique_id=1739042078]
+[node name="Fruitmere" type="Node3D" parent="." unique_id=1949588053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 6, -120)
-script = ExtResource("20_bmtn1")
+script = ExtResource("20_jmkvn")
 
-[node name="SaltwindTerraces" type="Node3D" parent="." unique_id=130807255]
+[node name="SaltwindTerraces" type="Node3D" parent="." unique_id=1907475703]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 9, -130)
-script = ExtResource("21_cgeuq")
+script = ExtResource("21_5isvj")
 
-[node name="Brinewatch" type="Node3D" parent="." unique_id=455796433]
+[node name="Brinewatch" type="Node3D" parent="." unique_id=2140434842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 9, -120)
-script = ExtResource("22_jmkvn")
+script = ExtResource("22_7h6hf")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=456986041 instance=ExtResource("23_5isvj")]
+[node name="HollowObservatory" type="Node3D" parent="." unique_id=445730391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 10, 130)
+script = ExtResource("23_53qx7")
+
+[node name="Starfall" type="Node3D" parent="." unique_id=1879719980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 10, 120)
+script = ExtResource("24_0cp8s")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1601129575 instance=ExtResource("25_6rpju")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5.2, 50)
 collision_layer = 2
 floor_max_angle = 0.83775806
 floor_snap_length = 0.35
-script = ExtResource("24_7h6hf")
+script = ExtResource("26_ekweq")
 camera_rig_path = NodePath("CameraRig")
 visual_path = NodePath("Visual")
 model_path = NodePath("Visual/Model")
 lantern_light_path = NodePath("Visual/LanternPivot/LanternRoot/LanternLight")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=737237866]
-script = ExtResource("25_53qx7")
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1806576068]
+script = ExtResource("27_lnnat")
 
-[node name="Weather" type="Node" parent="." unique_id=1230380716]
-script = ExtResource("26_0cp8s")
+[node name="Weather" type="Node" parent="." unique_id=113048438]
+script = ExtResource("28_bb8i4")
 
-[node name="Stars" type="MeshInstance3D" parent="." unique_id=1572435464]
-script = ExtResource("27_6rpju")
+[node name="Stars" type="MeshInstance3D" parent="." unique_id=575701650]
+script = ExtResource("29_vu5ka")
