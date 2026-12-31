@@ -143,12 +143,31 @@ func give_loot(items: Array) -> void:
 	for it in items:
 		match it:
 			"coins":
-				player_coins += 10
+				if has_node("/root/InventoryManager"):
+					get_node("/root/InventoryManager").add_item("coins", 10)
+				else:
+					player_coins += 10
 			"lantern_fuel":
-				lantern_fuel += 5.0
+				if has_node("/root/InventoryManager"):
+					get_node("/root/InventoryManager").add_item("lantern_fuel", 5)
+				else:
+					lantern_fuel += 5.0
 			_:
-				if crafting_materials.has(it):
+				if has_node("/root/InventoryManager"):
+					get_node("/root/InventoryManager").add_item(it, 1)
+				elif crafting_materials.has(it):
 					crafting_materials[it] += 1
+	_sync_from_inventory()
+
+func _sync_from_inventory() -> void:
+	if not has_node("/root/InventoryManager"):
+		return
+	var inv = get_node("/root/InventoryManager")
+	player_coins = inv.get_count("coins")
+	lantern_fuel = float(inv.get_count("lantern_fuel"))
+	var mats := ["iron", "herb", "pearl", "relic", "tideglass"]
+	for m in mats:
+		crafting_materials[m] = inv.get_count(m)
 
 func reset() -> void:
 	active_quests.clear()
@@ -158,3 +177,5 @@ func reset() -> void:
 	player_coins = 0
 	crafting_materials = {"iron": 0, "herb": 0, "pearl": 0, "relic": 0, "tideglass": 0}
 	lantern_fuel = 0.0
+	if has_node("/root/InventoryManager"):
+		get_node("/root/InventoryManager").clear()
