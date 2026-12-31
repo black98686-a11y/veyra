@@ -1,1 +1,1 @@
-<°s‹Dv
+{"quests": [{"id": "main_1", "title": "Wake the First Beacon", "stages": [{"journal": "Kindle the first beacon on the plateau.", "objectives": [{"id": "kindle_b1", "text": "Kindle beacon 1", "done": false}]}, {"journal": "Speak to Elder Maren about the crown.", "objectives": [{"id": "talk_maren", "text": "Talk to Elder Maren", "done": false}]}, {"journal": "Done. The first light burns.", "objectives": []}], "reward": {"coins": 50, "faction": "crown", "faction_value": 1}}]}
