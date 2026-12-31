@@ -1,0 +1,12 @@
+{
+  "recipes": [
+    {"id": "iron_lantern", "name": "Iron Lantern", "result": "lantern_mk2", "time": 2.0, "ingredients": {"iron": 3, "coins": 5}},
+    {"id": "tideglass_lantern", "name": "Tideglass Lantern", "result": "tideglass_lantern", "time": 3.0, "ingredients": {"tideglass": 2, "pearl": 1, "iron": 2}},
+    {"id": "iron_cloak", "name": "Iron Cloak", "result": "cloak_iron", "time": 2.0, "ingredients": {"iron": 4, "herb": 2}},
+    {"id": "herb_cloak", "name": "Herb Cloak", "result": "herb_cloak", "time": 1.5, "ingredients": {"herb": 4, "coins": 3}},
+    {"id": "pearl_charm", "name": "Pearl Charm", "result": "charm_pearl", "time": 2.0, "ingredients": {"pearl": 2, "coins": 5}},
+    {"id": "relic_charm", "name": "Relic Charm", "result": "relic_charm", "time": 2.0, "ingredients": {"relic": 2, "iron": 2}},
+    {"id": "healing_salve", "name": "Healing Salve", "result": "healing_salve", "time": 1.0, "ingredients": {"herb": 2, "coins": 2}},
+    {"id": "light_elixir", "name": "Light Elixir", "result": "light_elixir", "time": 1.0, "ingredients": {"tideglass": 1, "lantern_fuel": 2}}
+  ]
+}

@@ -75,6 +75,14 @@ var _blocking: bool = false
 var _flameburst_cooldown: float = 0.0
 var _hit_stop_timer: float = 0.0
 
+var equipment_damage_bonus: float = 0.0
+var equipment_defence: float = 0.0
+var equipment_light_radius: float = 0.0
+var equipment_burn_rate: float = 0.0
+var lantern_burn_multiplier: float = 1.0
+var damage_taken_multiplier: float = 1.0
+var heavy_damage_multiplier: float = 1.0
+
 
 func _ready() -> void:
 	camera_rig = get_node_or_null(camera_rig_path) as ThirdPersonCamera
@@ -175,12 +183,12 @@ func _physics_process(delta: float) -> void:
 			_attack_timer = 0.35
 			_combo_timer = 1.2
 			_travel_state("Jump")
-			_deal_damage(LIGHT_ATTACK_DAMAGE * (1.0 + 0.2 * (_combo_count - 1)))
+			_deal_damage((LIGHT_ATTACK_DAMAGE + equipment_damage_bonus) * (1.0 + 0.2 * (_combo_count - 1)))
 
 		if input_enabled and Input.is_action_just_pressed(&"attack_heavy") and _attack_timer <= 0.0:
 			_attack_timer = 0.6
 			_travel_state("Jump")
-			_deal_damage(HEAVY_ATTACK_DAMAGE)
+			_deal_damage((HEAVY_ATTACK_DAMAGE + equipment_damage_bonus) * heavy_damage_multiplier)
 
 		if input_enabled and Input.is_action_just_pressed(&"flameburst") and _flameburst_cooldown <= 0.0 and lantern_charge >= FLAMEBURST_COST:
 			lantern_charge -= FLAMEBURST_COST
@@ -374,9 +382,21 @@ func take_damage(amount: float, _source: Node = null) -> void:
 		return
 	if _blocking:
 		amount *= 0.3
+	amount *= damage_taken_multiplier
+	amount = maxf(amount - equipment_defence, 0.0)
 	health -= amount
 	if health <= 0.0:
 		_die()
+
+
+func apply_skill_effect(effect: String) -> void:
+	match effect:
+		"dash_trail":
+			pass
+		"lantern_burst":
+			pass
+		"counter":
+			pass
 
 
 func _die() -> void:
