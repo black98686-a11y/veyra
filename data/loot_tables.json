@@ -101,6 +101,16 @@
     "orchard_boss": {"rolls": 3, "pool": [
       {"item": "coins", "weight": 3}, {"item": "lanternfruit", "weight": 4}, {"item": "tideglass", "weight": 2}, {"item": "lantern_fuel", "weight": 2}
     ], "guaranteed": ["orchard_heart", "relic"]},
-    "orchard_chest": {"rolls": 1, "pool": [{"item": "lanternfruit", "weight": 1}], "guaranteed": ["lanternfruit", "coins"]}
+    "orchard_chest": {"rolls": 1, "pool": [{"item": "lanternfruit", "weight": 1}], "guaranteed": ["lanternfruit", "coins"]},
+    "terrace_crawler": {"rolls": 1, "pool": [
+      {"item": "coins", "weight": 4}, {"item": "saltglass", "weight": 3}, {"item": "lantern_fuel", "weight": 2}
+    ]},
+    "terrace_wisp": {"rolls": 1, "pool": [
+      {"item": "coins", "weight": 3}, {"item": "saltglass", "weight": 4}, {"item": "lantern_fuel", "weight": 3}
+    ]},
+    "terrace_boss": {"rolls": 3, "pool": [
+      {"item": "coins", "weight": 3}, {"item": "saltglass", "weight": 4}, {"item": "tideglass", "weight": 2}, {"item": "lantern_fuel", "weight": 2}
+    ], "guaranteed": ["saltglass_heart", "relic"]},
+    "terrace_chest": {"rolls": 1, "pool": [{"item": "saltglass", "weight": 1}], "guaranteed": ["saltglass", "coins"]}
   }
 }
