@@ -164,8 +164,8 @@ func _run() -> void:
 			if world.day_night != null:
 				_check(world.day_night.sun != null, "day/night has sun")
 				_check(world.day_night.moon != null, "day/night has moon")
-				_check(world.day_night.sky != null, "day/night has sky")
-				_check(world.day_night.stars != null, "day/night has stars")
+				_check(world.day_night.sky_mat != null, "day/night has sky")
+				_check(world.day_night.stars_material != null or world.day_night.stars_path != null, "day/night has stars")
 
 			# Pause.
 			if hud != null:
