@@ -164,7 +164,7 @@ func _build_player() -> Array[String]:
 	return failures
 
 
-func _add_mesh(parent: Node, node_name: String, mesh: Mesh, material: Material, xform: Transform3D) -> MeshInstance3D:
+func _add_mesh(parent: Node, node_name: String, node_name: String, mesh: Mesh, material: Material, xform: Transform3D) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.name = node_name
 	mi.mesh = mesh
@@ -288,6 +288,18 @@ func _build_world() -> Array[String]:
 	reedwater.set_script(load("res://scripts/world/reedwater.gd"))
 	root.add_child(reedwater)
 
+	var frostfall := Node3D.new()
+	frostfall.name = "FrostfallShelf"
+	frostfall.position = Vector3(WorldLayout.FROSTFALL_CENTER.x, WorldLayout.height_at(WorldLayout.FROSTFALL_CENTER.x, WorldLayout.FROSTFALL_CENTER.y), WorldLayout.FROSTFALL_CENTER.y)
+	frostfall.set_script(load("res://scripts/world/frostfall_shelf.gd"))
+	root.add_child(frostfall)
+
+	var hearthstone := Node3D.new()
+	hearthstone.name = "Hearthstone"
+	hearthstone.position = Vector3(WorldLayout.HEARTHSTONE_CENTER.x, WorldLayout.height_at(WorldLayout.HEARTHSTONE_CENTER.x, WorldLayout.HEARTHSTONE_CENTER.y), WorldLayout.HEARTHSTONE_CENTER.y)
+	hearthstone.set_script(load("res://scripts/world/hearthstone.gd"))
+	root.add_child(hearthstone)
+
 	# --- Player ---
 	if ResourceLoader.exists(PLAYER_PATH):
 		var player := (load(PLAYER_PATH) as PackedScene).instantiate() as Node3D
@@ -405,7 +417,7 @@ func _set_owner_recursive(node: Node, owner_root: Node) -> void:
 			_set_owner_recursive(child, owner_root)
 
 
-func _save_scene(root: Node, path: String, failures: Array[String]) -> void:
+func _save_scene(root: Node, root: Node, path: String, failures: Array[String]) -> void:
 	_set_owner_recursive(root, root)
 	var packed := PackedScene.new()
 	var pack_error := packed.pack(root)
@@ -418,5 +430,5 @@ func _save_scene(root: Node, path: String, failures: Array[String]) -> void:
 	if save_error != OK:
 		failures.append("save(%s) failed: %d" % [path, save_error])
 	else:
-		print("[build_scenes] wrote %s (%d bytes)" % [path, FileAccess.open(path, FileAccess.READ).get_length()])
+		print("[build_scenes] wrote %s (%d bytes)" % [path, FileAccess.open(path, "r").get_length()])
 	root.free()

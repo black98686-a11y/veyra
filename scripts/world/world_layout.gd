@@ -38,6 +38,21 @@ const GLASSFEN_HEIGHT: float = 1.0
 const GLASSFEN_RADIUS: float = 45.0
 const REEDWATER_CENTER: Vector2 = Vector2(0.0, 120.0)
 
+## Frozen coastline east of the shore: "The Frostfall Shelf".
+const FROSTFALL_CENTER: Vector2 = Vector2(130.0, 0.0)
+const FROSTFALL_HEIGHT: float = 12.0
+const FROSTFALL_RADIUS: float = 45.0
+const HEARTHSTONE_CENTER: Vector2 = Vector2(120.0, 0.0)
+
+## Safe path from the Glass Fen into the Frostfall Shelf.
+const FROSTFALL_PATH: Array[Vector2] = [
+	Vector2(0.0, 120.0),
+	Vector2(40.0, 90.0),
+	Vector2(80.0, 50.0),
+	Vector2(110.0, 20.0),
+	Vector2(120.0, 0.0),
+]
+
 ## Safe path from the spawn area into the Glass Fen.
 const GLASSFEN_PATH: Array[Vector2] = [
 	Vector2(10.0, 50.0),
@@ -133,6 +148,11 @@ static func height_at(x: float, z: float) -> float:
 	var tg: float = 1.0 - smoothstep(GLASSFEN_RADIUS, GLASSFEN_RADIUS + 16.0, dg)
 	h = lerpf(h, GLASSFEN_HEIGHT, tg)
 
+	# Frostfall high shelf.
+	var df: float = Vector2(x, z).distance_to(FROSTFALL_CENTER)
+	var tf: float = 1.0 - smoothstep(FROSTFALL_RADIUS, FROSTFALL_RADIUS + 16.0, df)
+	h = lerpf(h, FROSTFALL_HEIGHT, tf)
+
 	return h
 
 
@@ -185,7 +205,7 @@ static func forest_density(x: float, z: float) -> float:
 	return _noise_forest.get_noise_2d(x, z)
 
 
-## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen.
+## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf.
 static func biome_at(x: float, z: float) -> int:
 	_ensure_noise()
 	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
@@ -194,6 +214,8 @@ static func biome_at(x: float, z: float) -> int:
 		return 5
 	if z > 80.0:
 		return 6
+	if x > 80.0:
+		return 7
 	if r < 60.0:
 		return 0
 	if n > 0.3:
@@ -215,4 +237,5 @@ static func biome_height_mod(biome: int) -> float:
 		4: return -2.0
 		5: return 4.0
 		6: return -0.5
+		7: return 2.0
 		_: return 0.0
