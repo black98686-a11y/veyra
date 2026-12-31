@@ -49,7 +49,11 @@ var fragments: Dictionary = {
 	"secret_44": "Beacon light reaches the deepest water.",
 	"secret_45": "The warden's line guards the spire still.",
 	"secret_46": "Thirteen lights make the crown complete.",
-	"secret_47": "The spire keeps what the sea forgot."
+	"secret_47": "The spire keeps what the sea forgot.",
+	"secret_48": "The deep glass remembers every drowned name.",
+	"secret_49": "The last warden guards the final crown.",
+	"secret_50": "Glass breaks, but the light endures.",
+	"secret_51": "The epilogue is written in light."
 }
 
 signal secret_collected(secret_id: String)
