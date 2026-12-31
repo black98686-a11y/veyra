@@ -16,14 +16,16 @@ Newest entry first. One entry per work session: what was done, what was verified
 - **Camera:** shoulder offset, sprint FOV kick, spring-arm collision pull-in, gamepad sensitivity separate from mouse, camera shake toggle.
 - **Accessibility:** GameSettings + settings panel: camera shake, motion blur, UI scale, reduced flashing.
 - **Input:** added `dodge` action (Q / B button).
-- **Animation:** KayKit rigged character (Dodge_Forward, Jump_Full_Long, etc.) used; no new pack fetched.
+- **Animation:** KayKit rigged character (Dodge_Forward, Jump_Full_Long, etc.) used; no new pack fetched. AnimationTree stub added (inactive); full blend spaces not yet implemented.
+- **Test level:** scenes/world/test_level.tscn with slope, step, ledge, roll gap.
 
 ### Verified
 
 - `godot --headless --path . --import` -> exit 0.
-- `tests/script_check.tscn` -> 26 scripts, 0 failed.
+- `tests/script_check.tscn` -> 27 scripts, 0 failed.
 - `tests/smoke_test.tscn` -> 56 passed, 0 failed.
 - CI regeneration path: delete scene -> run generator -> smoke test -> 56 passed.
+- Test level loads: true.
 
 ### Next session (Stage 2 - open world terrain, biomes, villages, streaming, weather)
 
