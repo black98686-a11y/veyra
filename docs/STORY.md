@@ -96,3 +96,9 @@ Long ago the Sunken Crown ruled the shore. Five beacons held back the fog. When 
 - Saltgate village endures on broken arcades.
 - The Tide Vault dungeon holds the Harbour Serpent and rising water.
 - Six new secrets (secret_24..secret_29) add to the epilogue text.
+
+## Stage 14 - Thunder Steppe
+- The Thunder Steppe is a wide grass steppe north-west of the shore under a permanent electric storm.
+- Windcall Camp endures on open ground among the tents.
+- The Storm Cathedral holds the Storm Herald and a lightning rod puzzle.
+- Six new secrets (secret_30..secret_35) add to the epilogue text.
