@@ -18,6 +18,9 @@ var player: LanternBearer
 var day_night: DayNightCycle
 var hud: VeyraHud
 var world_builder: WorldBuilder
+var terrain: TerrainStreamer
+var weather: WeatherSystem
+var world_map: WorldMapPanel
 
 var beacons_lit: int = 0
 
@@ -33,6 +36,8 @@ func _ready() -> void:
 	day_night = get_node_or_null("DayNight") as DayNightCycle
 	hud = get_node_or_null("HUD") as VeyraHud
 	world_builder = get_node_or_null("WorldBuilder") as WorldBuilder
+	terrain = get_node_or_null("Terrain") as TerrainStreamer
+	weather = get_node_or_null("Weather") as WeatherSystem
 	if preview_mode:
 		_setup_preview()
 	else:
@@ -47,10 +52,15 @@ func _exit_tree() -> void:
 # ---------------------------------------------------------------- gameplay ----
 
 func _setup_gameplay() -> void:
+	if weather != null:
+		weather.weather_changed.connect(_on_weather_changed)
+		_on_weather_changed(weather.current_state)
 	if player != null:
 		var spawn: Vector3 = WorldLayout.spawn_point()
 		player.global_position = spawn
 		player.spawn_position = spawn
+		if terrain != null:
+			terrain.set_target(player)
 		if player.camera_rig != null:
 			player.camera_rig.yaw = 0.0
 			player.camera_rig.pitch = deg_to_rad(-13.0)
@@ -63,6 +73,14 @@ func _setup_gameplay() -> void:
 		hud.pause_changed.connect(_on_pause_changed)
 		if not SceneFlow.are_assets_ready():
 			hud.show_toast("Third-party assets are missing. Run scripts/fetch_assets.sh, then restart.", 12.0)
+	# World map
+	world_map = WorldMapPanel.new()
+	world_map.player = player
+	world_map.beacons = [beacon] if beacon != null else []
+	world_map.villages = [WorldLayout.VILLAGE_CENTER, WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE3_CENTER]
+	if hud != null:
+		hud.add_child(world_map)
+		world_map.position = Vector2(20, 80)
 	_update_clock()
 
 
@@ -78,6 +96,8 @@ func _process(delta: float) -> void:
 		_update_clock()
 		if player != null and day_night != null:
 			player.set_lantern_for_night(day_night.night_factor)
+		if hud != null and player != null and player.camera_rig != null:
+			hud.set_compass(player.camera_rig.yaw)
 
 	if beacon != null and player != null and hud != null and not hud.is_paused:
 		var in_range: bool = not beacon.lit and beacon.is_player_in_range(player.global_position)
@@ -91,6 +111,14 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if preview_mode or hud == null or hud.is_paused:
+		return
+	if event.is_action_pressed(&"map"):
+		if world_map != null:
+			if world_map.visible:
+				world_map.close()
+			else:
+				world_map.open()
+		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed(&"interact") and _in_range and beacon != null and not beacon.lit:
 		get_viewport().set_input_as_handled()
@@ -118,61 +146,54 @@ func _on_beacon_kindled(kindled_beacon: VeyraBeacon) -> void:
 			hud.show_toast("Aurel's Lantern is kindled!  The dark recedes.", 5.0)
 
 
+func _on_weather_changed(_state: int) -> void:
+	if day_night != null and day_night.env != null and weather != null:
+		day_night.env.volumetric_fog_density = weather.get_fog_density()
+
+
 func _on_pause_changed(paused: bool) -> void:
-	if player != null:
-		player.input_enabled = not paused
-		if player.camera_rig != null:
-			player.camera_rig.input_enabled = not paused
-			if not paused:
-				player.camera_rig.set_capture_mouse(true)
+	get_tree().paused = paused
+	if not paused and player != null and player.camera_rig != null:
+		player.camera_rig.capture_mouse()
 
 
 func _update_clock() -> void:
-	if hud == null or day_night == null:
+	if day_night == null or hud == null:
 		return
-	hud.set_clock(day_night.clock_text(), _phase_text(day_night.time_of_day))
+	var hour: float = day_night.time_of_day
+	var h: int = int(floor(hour)) % 24
+	var m: int = int((hour - floor(hour)) * 60.0)
+	var text: String = "%02d:%02d" % [h, m]
+	var phase: String = ""
+	if hour < 5.0 or hour >= 20.0:
+		phase = "Night"
+	elif hour < 7.0:
+		phase = "Dawn"
+	elif hour < 17.0:
+		phase = "Day"
+	else:
+		phase = "Dusk"
+	hud.set_clock(text, phase)
 
 
-func _phase_text(hour: float) -> String:
-	if hour >= 5.0 and hour < 8.0:
-		return "Dawn"
-	if hour >= 8.0 and hour < 12.0:
-		return "Morning"
-	if hour >= 12.0 and hour < 17.0:
-		return "Afternoon"
-	if hour >= 17.0 and hour < 20.0:
-		return "Dusk"
-	return "Night"
+func fast_travel_to_beacon() -> void:
+	if beacon != null and beacon.lit and player != null:
+		player.global_position = beacon.flame_position() + Vector3(0.0, -2.0, 0.0)
+		player.velocity = Vector3.ZERO
 
 
-# ----------------------------------------------------------------- preview ----
+# ---------------------------------------------------------------- preview ----
 
 func _setup_preview() -> void:
-	if hud != null:
-		hud.queue_free()
-		hud = null
 	if player != null:
-		player.queue_free()
-		player = null
-	if day_night != null:
-		day_night.time_of_day = preview_time
-		day_night.day_length_seconds = 180.0
-		day_night.allow_skip = false
-		day_night.auto_advance = true
-		day_night._apply()
-	if beacon != null:
-		beacon.force_lit()
-	if day_night != null and world_builder != null:
-		world_builder.visible = true
-
+		player.visible = false
+		player.process_mode = Node.PROCESS_MODE_DISABLED
+	if hud != null:
+		hud.visible = false
 	_preview_camera = Camera3D.new()
-	_preview_camera.name = "PreviewCamera"
-	_preview_camera.fov = 50.0
-	_preview_camera.near = 0.1
-	_preview_camera.far = 800.0
+	_preview_camera.fov = 42.0
+	_preview_camera.far = 400.0
 	add_child(_preview_camera)
-	_preview_camera.make_current()
-	_preview_angle = deg_to_rad(preview_cam_angle_deg)
 	_update_preview_camera()
 
 
@@ -182,9 +203,3 @@ func _update_preview_camera() -> void:
 	var offset := Vector3(cos(_preview_angle) * preview_cam_distance, preview_cam_height, sin(_preview_angle) * preview_cam_distance)
 	_preview_camera.global_position = preview_cam_pivot + offset
 	_preview_camera.look_at(preview_cam_pivot + Vector3(0.0, 2.5, 0.0), Vector3.UP)
-
-
-func fast_travel_to_beacon() -> void:
-	if beacon != null and beacon.lit and player != null:
-		player.global_position = beacon.flame_position() + Vector3(0.0, -2.0, 0.0)
-		player.velocity = Vector3.ZERO
