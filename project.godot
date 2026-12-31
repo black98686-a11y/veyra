@@ -26,6 +26,11 @@ GameSettings="*res://scripts/autoload/game_settings.gd"
 AudioDirector="*res://scripts/autoload/audio_director.gd"
 SceneFlow="*res://scripts/autoload/scene_flow.gd"
 QuestManager="*res://scripts/autoload/quest_manager.gd"
+InventoryManager="*res://scripts/autoload/inventory_manager.gd"
+EquipmentManager="*res://scripts/autoload/equipment_manager.gd"
+CraftingManager="*res://scripts/autoload/crafting_manager.gd"
+SkillManager="*res://scripts/autoload/skill_manager.gd"
+SaveManager="*res://scripts/autoload/save_manager.gd"
 DialogueManager="*res://scripts/autoload/dialogue_manager.gd"
 
 [display]

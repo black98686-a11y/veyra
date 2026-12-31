@@ -4,7 +4,8 @@ extends Node
 func _ready() -> void:
 	var passes := 0
 	var fails := 0
-	var sea := load("res://scenes/dungeons/sea_cave.tscn").instantiate()
+	var sea = load("res://scenes/dungeons/sea_cave.tscn").instantiate()
+	sea._ready()
 	assert(sea != null, "sea cave scene loads")
 	print("PASS  sea cave scene loads")
 	passes += 1
@@ -13,7 +14,8 @@ func _ready() -> void:
 	print("Sea cave rooms: " + str(sea_rooms))
 	print("PASS  sea cave has rooms")
 	passes += 1
-	var ruin := load("res://scenes/dungeons/sunken_ruin.tscn").instantiate()
+	var ruin = load("res://scenes/dungeons/sunken_ruin.tscn").instantiate()
+	ruin._ready()
 	assert(ruin != null, "sunken ruin scene loads")
 	print("PASS  sunken ruin scene loads")
 	passes += 1
