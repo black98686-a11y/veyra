@@ -40,3 +40,9 @@ Long ago the Sunken Crown ruled the shore. Five beacons held back the fog. When 
 - Workbenches in villages turn materials into gear.
 - Skills are learned from beacons and bosses.
 - Progress is saved in three slots.
+
+## Stage 7 - The Crown Raised
+- The Crown Spire rises when all five beacons burn.
+- The final Crown Warden guards the top with four phases.
+- At dawn the crown lifts and the kingdom wakes.
+- Secrets around each beacon tell the old story.

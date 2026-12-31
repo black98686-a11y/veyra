@@ -62,3 +62,12 @@
 - [x] Skill tree
 - [x] Save/load slots
 - [x] Stage 6 tests
+
+## Stage 7 - Final Ascent and Endgame (Done)
+- [x] Crown Spire
+- [x] Final encounters
+- [x] Crown Warden final (4 phases)
+- [x] Dawn ritual ending
+- [x] Post-game state
+- [x] Secrets (5)
+- [x] Stage 7 tests
