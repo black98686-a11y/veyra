@@ -1,7 +1,7 @@
 import math, wave, struct, os, random
 
 OUT = "assets/audio"
-SR = 22050
+SR = 11025
 def write_wav(path, samples, sr=SR, channels=1):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with wave.open(path, "w") as w:
@@ -141,7 +141,7 @@ tracks = {
  "ending": make_music_h,
 }
 for name, fn in tracks.items():
-    music(name, lambda dur, f=fn: f(dur), 8.0)
+    music(name, lambda dur, f=fn: f(dur), 2.0)
 
 # SFX
 def noise(dur, amp=0.2):
@@ -289,9 +289,9 @@ for name, fn in [
 def amb(name, samples):
     write_wav(os.path.join(OUT, "ambience", name+".wav"), samples)
 
-amb("rain", [0.15*(random.random()*2-1)*(0.6+0.4*math.sin(2*math.pi*0.25*i/SR)) for i in range(int(SR*8))])
-amb("wind", [0.12*(random.random()*2-1)*(0.5+0.5*math.sin(2*math.pi*0.125*i/SR)) for i in range(int(SR*8))])
-amb("sea", [0.18*math.sin(2*math.pi*0.5*i/SR)+0.08*(random.random()*2-1) for i in range(int(SR*8))])
-amb("village", [0.1*math.sin(2*math.pi*220*i/SR)+0.05*(random.random()*2-1) for i in range(int(SR*8))])
-amb("dungeon", [0.2*math.sin(2*math.pi*120*i/SR) for i in range(int(SR*8))])
+amb("rain", [0.15*(random.random()*2-1)*(0.6+0.4*math.sin(2*math.pi*0.25*i/SR)) for i in range(int(SR*2))])
+amb("wind", [0.12*(random.random()*2-1)*(0.5+0.5*math.sin(2*math.pi*0.125*i/SR)) for i in range(int(SR*2))])
+amb("sea", [0.18*math.sin(2*math.pi*0.5*i/SR)+0.08*(random.random()*2-1) for i in range(int(SR*2))])
+amb("village", [0.1*math.sin(2*math.pi*220*i/SR)+0.05*(random.random()*2-1) for i in range(int(SR*2))])
+amb("dungeon", [0.2*math.sin(2*math.pi*120*i/SR) for i in range(int(SR*2))])
 print("done")

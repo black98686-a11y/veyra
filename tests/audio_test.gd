@@ -60,6 +60,8 @@ func _run() -> void:
 		_test_audio(p, true)
 	for p in AMBIENCE:
 		_test_audio(p, true)
+	for p in AMBIENCE:
+		_test_audio(p, true)
 	for p in EFFECTS:
 		_test_audio(p, false)
 	print("=== %d passed, %d failed ===" % [_passes, _failures])
