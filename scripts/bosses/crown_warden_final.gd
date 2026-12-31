@@ -14,6 +14,8 @@ func _ready() -> void:
 func take_damage(amount: float) -> void:
 	super.take_damage(amount)
 	_update_phase()
+	if has_node("/root/AudioDirector") and phase > 1:
+		get_node("/root/AudioDirector").play_at(&"boss_phase_change", global_position)
 
 func _update_phase() -> void:
 	var ratio := get_health_ratio()

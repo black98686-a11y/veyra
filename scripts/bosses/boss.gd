@@ -25,8 +25,13 @@ func take_damage(amount: float) -> void:
 	health -= amount
 	if health <= max_health * 0.5 and phase == 1:
 		phase = 2
+		if has_node("/root/AudioDirector"):
+			get_node("/root/AudioDirector").play_at(&"boss_phase_change", global_position)
 		phase_changed.emit(phase)
 	if health <= 0.0:
+		if has_node("/root/AudioDirector"):
+			get_node("/root/AudioDirector").play_at(&"boss_roar", global_position)
+
 		health = 0.0
 		died.emit()
 		queue_free()

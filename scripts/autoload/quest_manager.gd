@@ -43,6 +43,8 @@ func start_quest(quest_id: String) -> bool:
 	var q = quests[quest_id]
 	active_quests[quest_id] = {"stage": 0, "objectives": q["stages"][0]["objectives"].duplicate(true)}
 	journal.append(q["title"] + ": " + q["stages"][0]["journal"])
+	if has_node("/root/AudioDirector"):
+		get_node("/root/AudioDirector").play_sfx(&"quest_accept")
 	quest_started.emit(quest_id)
 	return true
 
@@ -92,6 +94,8 @@ func _complete_quest(quest_id: String) -> void:
 		if r.has("faction"):
 			set_faction(r["faction"], r.get("faction_value", 1))
 	journal.append(q["title"] + " completed.")
+	if has_node("/root/AudioDirector"):
+		get_node("/root/AudioDirector").play_sfx(&"quest_done")
 	quest_completed.emit(quest_id)
 
 func set_faction(faction: String, value: int) -> void:

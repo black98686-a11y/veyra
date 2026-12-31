@@ -1,4 +1,3 @@
-class_name Enemy
 extends CharacterBody3D
 ## Base enemy with health, AI states and loot drop.
 
@@ -24,7 +23,11 @@ func take_damage(amount: float, _source: Node = null) -> void:
 	if health <= 0.0:
 		_die()
 
+var _alerted: bool = false
+
 func _die() -> void:
+	if has_node("/root/AudioDirector"):
+		get_node("/root/AudioDirector").play_at(&"enemy_death_1", global_position)
 	died.emit(self)
 	_drop_loot()
 	queue_free()
@@ -63,6 +66,10 @@ func _physics_process(delta: float) -> void:
 			if hit_timer <= 0.0:
 				state = "chase"
 		"chase":
+			if not _alerted:
+				_alerted = true
+				if has_node("/root/AudioDirector"):
+					get_node("/root/AudioDirector").play_at(&"enemy_alert", global_position)
 			if dist < attack_range:
 				state = "attack"
 			elif dist > sight_range * 1.5:
