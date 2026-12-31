@@ -25,6 +25,8 @@ GameInput="*res://scripts/autoload/game_input.gd"
 GameSettings="*res://scripts/autoload/game_settings.gd"
 AudioDirector="*res://scripts/autoload/audio_director.gd"
 SceneFlow="*res://scripts/autoload/scene_flow.gd"
+QuestManager="*res://scripts/autoload/quest_manager.gd"
+DialogueManager="*res://scripts/autoload/dialogue_manager.gd"
 
 [display]
 

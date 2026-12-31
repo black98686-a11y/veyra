@@ -30,9 +30,17 @@
 - [x] Fast travel at kindled beacons
 - [x] Docks, bridges, boats
 
-## Stage 3 - Combat (In Progress)
+## Stage 3 - Combat (Done)
 - [x] Melee combat
 - [x] Flameburst
 - [x] 3 enemy types
 - [x] Health, damage, death, respawn
 - [x] Loot drops
+
+## Stage 4 - NPCs, Dialogue, Quests (Done)
+- [x] 12 NPCs
+- [x] Dialogue system
+- [x] 10 quests
+- [x] Story beats
+- [x] Faction choice
+- [x] Quest/dialogue tests

@@ -21,6 +21,15 @@
 - Anim check: PASS.
 - Pushed docs, game_input, hud, world_map, main_world, terrain_streamer, build_scenes, player.tscn, test_level.tscn.
 
+## Stage 2 - World (Day 4-7)
+- Terrain streamer: real chunked streaming with fixed positioning, material, collision.
+- Weather system: added to world scene, wired to day/night fog.
+- World map: wired to HUD, toggled with M key, shows player/beacons/villages.
+- Compass: added to HUD, updated from camera yaw.
+- Player.tscn: all transforms fixed to 12 values.
+- Test level: ext_resource ordering fixed.
+- Docs: DEVLOG.md and ROADMAP.md updated.
+
 ## Stage 2 - Finished (Day 8-12)
 - 5 beacons placed across the island; kindling tracks count and updates spawn point.
 - 3 villages built with houses, fences, wells, market stalls, paths, lantern posts; coastal village has dock, bridge, boat.
@@ -35,3 +44,11 @@
 - Flameburst: cooldown, lantern charge cost, lights enemies.
 - Enemies: ShoreCrawler (charge), RidgeSentinel (guard/block), FogWisp (circle/fire).
 - Health, damage, death, respawn at last kindled beacon, loot drops.
+
+## Stage 4 - NPCs, Dialogue, Quests (Day 14-20)
+- 12 NPCs across 3 villages with names, roles, backstories in docs/STORY.md.
+- Dialogue system with JSON data, branching, conditions, speech box UI with speaker, typed text, choices, skip/back, keyboard+gamepad.
+- Quest system: 10 quests (2 main story unlocking beacons, 8 side), stages, objectives, journal, on-screen tracker, rewards.
+- Story beats: opening (1st beacon), middle (3rd), closing (5th) via HUD + dialogue.
+- Faction choice (Crown vs Shore) recorded in save data.
+- Headless tests: quest_test, dialogue_test.

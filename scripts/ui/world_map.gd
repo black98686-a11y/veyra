@@ -33,7 +33,6 @@ func _gui_input(event: InputEvent) -> void:
 	if not visible:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		# Find nearest beacon to click; fast travel if kindled.
 		var center := map_size * 0.5
 		var best_dist: float = 12.0
 		var best_beacon = null
@@ -51,17 +50,13 @@ func _gui_input(event: InputEvent) -> void:
 			close()
 
 func _draw() -> void:
-	# Background
 	draw_rect(Rect2(Vector2.ZERO, map_size), Color(0.1, 0.1, 0.15, 0.9))
-	# Center on world origin
 	var center := map_size * 0.5
-	# Draw villages
 	for v in villages:
 		var vx: float = v.x if v is Vector2 else (v.x if v.has("x") else 0.0)
 		var vz: float = v.y if v is Vector2 else (v.z if v.has("z") else 0.0)
 		var pos: Vector2 = center + Vector2(vx, vz) / world_scale
 		draw_circle(pos, 6.0, Color(0.8, 0.6, 0.3))
-	# Draw beacons
 	for b in beacons:
 		var bx: float = b.global_position.x if b is Node3D else (b.x if b.has("x") else 0.0)
 		var bz: float = b.global_position.z if b is Node3D else (b.z if b.has("z") else 0.0)
@@ -69,7 +64,6 @@ func _draw() -> void:
 		var pos: Vector2 = center + Vector2(bx, bz) / world_scale
 		var col := Color(1.0, 0.9, 0.4) if lit else Color(0.5, 0.5, 0.5)
 		draw_circle(pos, 5.0, col)
-	# Draw player
 	if player != null:
 		var ppos: Vector2 = center + Vector2(player.global_position.x, player.global_position.z) / world_scale
 		draw_circle(ppos, 4.0, Color(0.2, 0.8, 0.2))
