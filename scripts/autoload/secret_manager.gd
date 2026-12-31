@@ -11,7 +11,7 @@ var fragments: Dictionary = {
 	"secret_6": "Ash falls where the crown once burned.",
 	"secret_7": "The watchtower fell, but its log remains.",
 	"secret_8": "Ember glass remembers the old fire.",
-	"secret_9": "The warden's line guards the highland still.",
+	"secret_9": "The warden's line guards the hohgland still.",
 	"secret_10": "Cinderhold rose from the ash of the crown.",
 	"secret_11": "Six lights make the dawn complete.",
 	"secret_12": "The fen mirrors the crown's lost light.",
@@ -31,7 +31,13 @@ var fragments: Dictionary = {
 	"secret_26": "The serpent guards the sunken crown.",
 	"secret_27": "Saltgate endures on broken arcades.",
 	"secret_28": "Nine lights make the tide complete.",
-	"secret_29": "The canal remembers every lost name."
+	"secret_29": "The canal remembers every lost name.",
+	"secret_30": "The steppe hums with old storm light.",
+	"secret_31": "Standing stones remember the first thunder.",
+	"secret_32": "The herald guards the storm crown.",
+	"secret_33": "Windcall endures on open ground.",
+	"secret_34": "Ten lights make the storm complete.",
+	"secret_35": "The cathedral keeps the lightning's name."
 }
 
 signal secret_collected(secret_id: String)
