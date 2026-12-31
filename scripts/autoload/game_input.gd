@@ -16,6 +16,11 @@ func _ready() -> void:
 	_register(&"interact", [_key(KEY_E), _button(JOY_BUTTON_X)])
 	_register(&"dodge", [_key(KEY_Q), _button(JOY_BUTTON_B)])
 	_register(&"map", [_key(KEY_M)])
+	_register(&"skip_time", [_key(KEY_T)])
+	_register(&"block", [_key(KEY_CTRL)])
+	_register(&"attack_light", [_key(KEY_J)])
+	_register(&"attack_heavy", [_key(KEY_K)])
+	_register(&"flameburst", [_key(KEY_F)])
 	_register(&"pause", [_key(KEY_ESCAPE), _button(JOY_BUTTON_START)])
 
 
@@ -49,3 +54,19 @@ func _axis(axis: int, value: float) -> InputEventJoypadMotion:
 ## True when the most recent input came from a gamepad.
 static func is_using_gamepad() -> bool:
 	return false
+
+
+## Returns a 2D move vector from the input map (x = right, y = forward-as-down).
+static func get_move_vector() -> Vector2:
+	var v := Vector2.ZERO
+	if Input.is_action_pressed(&"move_right"):
+		v.x += 1.0
+	if Input.is_action_pressed(&"move_left"):
+		v.x -= 1.0
+	if Input.is_action_pressed(&"move_back"):
+		v.y += 1.0
+	if Input.is_action_pressed(&"move_forward"):
+		v.y -= 1.0
+	if v.length() > 1.0:
+		v = v.normalized()
+	return v
