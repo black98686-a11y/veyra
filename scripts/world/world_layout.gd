@@ -112,6 +112,20 @@ const ORCHARD_PATH: Array[Vector2] = [
 	Vector2(120.0, -130.0),
 ]
 
+## Terraced salt garden at the east edge of the map: "The Saltwind Terraces".
+const TERRACE_CENTER: Vector2 = Vector2(200.0, -130.0)
+const TERRACE_HEIGHT: float = 9.0
+const TERRACE_RADIUS: float = 40.0
+const BRINEWATCH_CENTER: Vector2 = Vector2(190.0, -120.0)
+
+## Safe path from the Lantern Orchard into the Saltwind Terraces.
+const TERRACE_PATH: Array[Vector2] = [
+	Vector2(120.0, -130.0),
+	Vector2(150.0, -130.0),
+	Vector2(180.0, -130.0),
+	Vector2(200.0, -130.0),
+]
+
 ## Safe path from the spawn area into the Glass Fen.
 const GLASSFEN_PATH: Array[Vector2] = [
 	Vector2(10.0, 50.0),
@@ -232,6 +246,11 @@ static func height_at(x: float, z: float) -> float:
 	var tor: float = 1.0 - smoothstep(ORCHARD_RADIUS, ORCHARD_RADIUS + 16.0, dor)
 	h = lerpf(h, ORCHARD_HEIGHT, tor)
 
+	# Saltwind Terraces stepped salt garden.
+	var dte: float = Vector2(x, z).distance_to(TERRACE_CENTER)
+	var tte: float = 1.0 - smoothstep(TERRACE_RADIUS, TERRACE_RADIUS + 16.0, dte)
+	h = lerpf(h, TERRACE_HEIGHT, tte)
+
 	return h
 
 
@@ -284,11 +303,13 @@ static func forest_density(x: float, z: float) -> float:
 	return _noise_forest.get_noise_2d(x, z)
 
 
-## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken crown spire,11=lantern orchard.
+## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken crown spire,11=lantern orchard,12=saltwind terraces.
 static func biome_at(x: float, z: float) -> int:
 	_ensure_noise()
 	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
 	var r: float = Vector2(x, z).length()
+	if x > 165.0 and z < -80.0:
+		return 12
 	if z < -150.0:
 		return 10
 	if z < -110.0 and x > 80.0:
@@ -329,4 +350,5 @@ static func biome_height_mod(biome: int) -> float:
 		9: return 1.0
 		10: return 2.0
 		11: return 1.5
+		12: return 1.8
 		_: return 0.0
