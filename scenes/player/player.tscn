@@ -19,101 +19,105 @@ bottom_radius = 0.085
 height = 0.035
 radial_segments = 12
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5gtgg"]
-transparency = 1
-albedo_color = Color(0.2, 0.18, 0.15, 0.35)
-metallic = 0.5
-roughness = 0.35
+[sub_resource type="CylinderMesh" id="CylinderMesh_88c3p"]
+top_radius = 0.085
+bottom_radius = 0.095
+height = 0.04
+radial_segments = 12
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_h17s1"]
-top_radius = 0.072
-bottom_radius = 0.072
-height = 0.15
-radial_segments = 10
-cap_top = false
-cap_bottom = false
+[sub_resource type="CylinderMesh" id="CylinderMesh_2u6qo"]
+top_radius = 0.065
+bottom_radius = 0.075
+height = 0.03
+radial_segments = 12
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_je7p5"]
-albedo_color = Color(1, 0.72, 0.36, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6583f"]
+albedo_color = Color(0.85, 0.55, 0.2, 1)
 emission_enabled = true
-emission = Color(1, 0.62, 0.26, 1)
-emission_energy_multiplier = 5.0
+emission = Color(1, 0.6, 0.2, 1)
+emission_energy_multiplier = 2.2
 
-[sub_resource type="SphereMesh" id="SphereMesh_fm80t"]
-radius = 0.045
-height = 0.11
-radial_segments = 12
-rings = 6
+[sub_resource type="SphereMesh" id="SphereMesh_r7ys0"]
+radius = 0.05
+height = 0.1
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_gx1jg"]
-top_radius = 0.03
-bottom_radius = 0.085
-height = 0.06
-radial_segments = 12
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q0vmb"]
+albedo_color = Color(0.95, 0.85, 0.6, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.5, 1)
+emission_energy_multiplier = 3.0
 
-[sub_resource type="TorusMesh" id="TorusMesh_ugbui"]
-inner_radius = 0.05
-outer_radius = 0.068
-rings = 16
-ring_segments = 8
+[sub_resource type="SphereMesh" id="SphereMesh_3l2k8"]
+radius = 0.06
+height = 0.12
 
-[node name="Player" type="CharacterBody3D" unique_id=965159211]
-collision_layer = 2
-floor_max_angle = 0.83775806
-floor_snap_length = 0.35
+[node name="Player" type="CharacterBody3D" unique_id=1403424420]
 script = ExtResource("1_gmlin")
+
 camera_rig_path = NodePath("CameraRig")
 visual_path = NodePath("Visual")
 model_path = NodePath("Visual/Model")
 lantern_light_path = NodePath("Visual/LanternPivot/LanternRoot/LanternLight")
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1194460641]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.58, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("CapsuleShape3D_75vfm")
 
 [node name="Visual" type="Node3D" parent="." unique_id=937930645]
 
-[node name="Model" type="Node3D" parent="Visual" unique_id=662888533 instance=ExtResource("2_lvxji")]
-transform = Transform3D(-0.52, 0, -4.5459842e-08, 0, 0.52, 0, 4.5459842e-08, 0, -0.52, 0, 0, 0)
+[node name="Model" type="Node3D" parent="Visual" unique_id=1080578767]
+instance = ExtResource("2_lvxji")
 
-[node name="LanternPivot" type="Node3D" parent="Visual" unique_id=1227410088]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0.4, 0.58, -0.12)
-
-[node name="LanternRoot" type="Node3D" parent="Visual/LanternPivot" unique_id=2018987417]
-
-[node name="LanternBase" type="MeshInstance3D" parent="Visual/LanternPivot/LanternRoot" unique_id=1956148556]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -0.085, 0)
-material_override = SubResource("StandardMaterial3D_0owmy")
-mesh = SubResource("CylinderMesh_qek5x")
-
-[node name="LanternGlass" type="MeshInstance3D" parent="Visual/LanternPivot/LanternRoot" unique_id=1722184898]
-material_override = SubResource("StandardMaterial3D_5gtgg")
-mesh = SubResource("CylinderMesh_h17s1")
-
-[node name="LanternFlame" type="MeshInstance3D" parent="Visual/LanternPivot/LanternRoot" unique_id=2019587049]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -0.005, 0)
-material_override = SubResource("StandardMaterial3D_je7p5")
-mesh = SubResource("SphereMesh_fm80t")
-
-[node name="LanternCap" type="MeshInstance3D" parent="Visual/LanternPivot/LanternRoot" unique_id=1707578367]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.108, 0)
-material_override = SubResource("StandardMaterial3D_0owmy")
-mesh = SubResource("CylinderMesh_gx1jg")
-
-[node name="LanternHandle" type="MeshInstance3D" parent="Visual/LanternPivot/LanternRoot" unique_id=67949769]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.19, 0)
-material_override = SubResource("StandardMaterial3D_0owmy")
-mesh = SubResource("TorusMesh_ugbui")
-
-[node name="LanternLight" type="OmniLight3D" parent="Visual/LanternPivot/LanternRoot" unique_id=1285164295]
-light_color = Color(1, 0.68, 0.38, 1)
-light_energy = 1.7
-omni_range = 9.5
-omni_attenuation = 1.35
-
-[node name="CameraRig" type="Node3D" parent="." unique_id=456449414]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1.3, 0)
+[node name="CameraRig" type="Node3D" parent="." unique_id=1336189796]
 script = ExtResource("3_p47bc")
-target_path = NodePath("..")
-follow_height = 1.35
-start_pitch_deg = -13.0
+
+[node name="LanternPivot" type="Node3D" parent="Visual" unique_id=1059055467]
+
+[node name="CameraTarget" type="Node3D" parent="Visual" unique_id=1059055467]
+
+[node name="LanternRoot" type="Node3D" parent="LanternPivot" unique_id=1059055467]
+
+[node name="LanternLight" type="OmniLight3D" parent="LanternRoot" unique_id=1059055467]
+light_color = Color(1, 0.85, 0.5, 1)
+light_energy = 1.7
+omni_range = 12.0
+shadow_enabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual/Model/Rogue_Hooded" unique_id=1059055467]
+
+[node name="AnimationTree" type="AnimationTree" parent="Visual/Model/Rogue_Hooded" unique_id=1059055467]
+anim_player = NodePath("../AnimationPlayer")
+active = true
+
+[node name="LanternGlow" type="Node3D" parent="Visual/LanternPivot" unique_id=1059055467]
+
+[node name="LanternGlowLight" type="Node3D" parent="Visual/LanternPivot/LanternGlow" unique_id=1059055467]
+
+[node name="LanternGlow" type="OmniLight3D" parent="Visual/LanternPivot/LanternGlow/LanternGlowLight" unique_id=1059055467]
+light_color = Color(1, 0.85, 0.5, 1)
+light_energy = 0.0
+omni_range = 6.0
+
+[node name="LanternGlow" type="GPUParticles3D" parent="Visual/LanternPivot/LanternGlow" unique_id=1059055467]
+
+[node name="LanternGlow" type="Node3D" parent="Visual/LanternPivot" unique_id=1059055467]
+
+[node name="LanternGlow" type="Node3D" parent="Visual/LanternPivot/LanternGlow" unique_id=1059055467]
+
+[node name="LanternGlow" type="OmniLight3D" parent="Visual/LanternPivot/LanternGlow/LanternGlowLight" unique_id=1059055467]
+light_color = Color(1, 0.85, 0.5, 1)
+light_energy = 0.0
+omni_range = 6.0
+
+[node name="LanternGlow" type="GPUParticles3D" parent="Visual/LanternPivot/LanternGlow" unique_id=1059055467]
+
+[node name="LanternGlow" type="Node3D" parent="Visual/LanternPivot" unique_id=1059055467]
+
+[node name="LanternGlow" type="Node3D" parent="Visual/LanternPivot/LanternGlow" unique_id=1059055467]
+
+[node name="LanternGlow" type="OmniLight3D" parent="Visual/LanternPivot/LanternGlow/LanternGlowLight" unique_id=1059055467]
+light_color = Color(0.95, 0.85, 0.6, 1)
+light_energy = 0.0
+omni_range = 6.0
+
+[node name="LanternGlow" type="GPUParticles3D" parent="Visual/LanternPivot/LanternGlow" unique_id=1059055467]

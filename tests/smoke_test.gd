@@ -5,6 +5,7 @@ var _failures: int = 0
 var _passes: int = 0
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	await _run()
 
 
@@ -17,7 +18,7 @@ func _run() -> void:
 
 	# --- Input map ---
 	_check(InputMap.has_action(&"move_forward"), "input action move_forward exists")
-	_check(InputMap.has_action(&"move_backward"), "input action move_backward exists")
+	_check(InputMap.has_action(&"move_back"), "input action move_back exists")
 	_check(InputMap.has_action(&"move_left"), "input action move_left exists")
 	_check(InputMap.has_action(&"move_right"), "input action move_right exists")
 	_check(InputMap.has_action(&"jump"), "input action jump exists")
@@ -183,9 +184,9 @@ func _run() -> void:
 		# Settings.
 		var settings := GameSettings
 		_check(settings != null, "GameSettings singleton")
-		settings.set_camera_shake(false)
+		settings.camera_shake = false
 		_check(not settings.camera_shake, "settings writes camera_shake")
-		settings.set_camera_shake(true)
+		settings.camera_shake = true
 
 		world.queue_free()
 		await get_tree().process_frame
