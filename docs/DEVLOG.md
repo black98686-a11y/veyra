@@ -197,4 +197,15 @@
 - Added six secrets (secret_52..secret_57) with story fragments feeding the epilogue bonus.
 - Added new material lanternfruit (items.json, loot tables, inventory and quest material lists).
 - Added enemy variants BriarCrawler and OrchardWisp with drop tables and respawn rules, wired into audio hooks via the base Enemy class.
-- Added tests/round9_test.gd (56 passed): region, village, dungeon, boss load and phases run, quest data, secret count, new material, enemy scripts, world map fast travel, save/load round trip with all seven regions unlocked. All existing tests green (script_check 140, smoke 52, save 12, secrets 116, round3 26, round4 27, round5 28, round6 29, round7 20, round8 50).
+- Added tests/round9_test.gd (56 passed): region, village, dungeon, boss load and phases run, quest data, secret count, new material, enemy scripts, world map fast travel, save/load round trip with all seven regions unlocked. All existing tests green (script_check 141, smoke 52, save 12, secrets 116, round3 26, round4 27, round5 28, round6 29, round7 20, round8 50).
+
+## Stage 19 - Content Growth Round 10 (The Saltwind Terraces) (Done)
+- Added region "The Saltwind Terraces": a terraced salt garden at the east edge of the map, with salt pans and a wind tide that rises and falls on a timer, plus a safe path from the Lantern Orchard (TERRACE_PATH). Biome 12, weather weight, terrain patch (TERRACE_CENTER/HEIGHT/RADIUS). Placed in scenes/world/main_world.tscn via tools/build_scenes.gd and runtime ensure in main_world.gd.
+- Added village "Brinewatch" with five NPCs (Warden Brine, Smith Flux shop keeper, Herbalist Sage, Wind-Reader Oona, Elder Crag) with branching dialogue, plus a fast travel point that unlocks on first arrival and shows on the world map.
+- Added four side quests: side_terrace_gust (needs shelter from the gust tide hazard), side_terrace_salt, side_terrace_glass, side_terrace_favour.
+- Added dungeon "The Brine Kiln": four rooms (Entrance, SaltHall, GustGallery, BossRoom), shifting gust tide hazard, saltglass loot table.
+- Added boss "The Saltwind Matron": three phases, stagger window, unique drop saltglass_heart, music cue from the existing boss track, lantern drain.
+- Added six secrets (secret_58..secret_63) with story fragments feeding the epilogue bonus.
+- Added new material saltglass and the unique drop saltglass_heart (items.json, loot tables, inventory and quest material lists).
+- Added enemy variants SaltglassCrawler and SaltwindWisp with drop tables terrace_crawler and terrace_wisp and respawn rules, wired into audio hooks via the base Enemy class.
+- Added tests/round10_test.gd (70 passed): region, village, dungeon, boss load and phases run, quest data, secret count, new material, dialogue keys, enemy scripts, world map fast travel, save/load round trip with all eight regions unlocked. All existing tests green (script_check 148, smoke 52, save 12, secrets 128, round3 26, round4 27, round5 28, round6 29, round7 20, round8 50, round9 56).
