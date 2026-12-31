@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_2o76q"]
+[ext_resource type="PackedScene" path="res://scenes/world/main_world.tscn" id="2_6bivr"]
+[ext_resource type="Script" path="res://scripts/world/main_world.gd" id="3_imvie"]
+
+[node name="MainMenu" type="Control" unique_id=1284089847]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_2o76q")
+
+[node name="WorldPreview" type="Node3D" parent="." unique_id=862853596 instance=ExtResource("2_6bivr")]
+script = ExtResource("3_imvie")
+preview_mode = true
