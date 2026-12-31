@@ -20,10 +20,11 @@ Legend: [x] done, [~] in progress, [ ] not started.
 
 - [x] Refined movement feel: acceleration/deceleration curves, turn-in-place, slope handling, step-up, stamina for sprint.
 - [x] Dodge roll with i-frames and cooldown (KayKit Dodge_Forward).
-- [x] Animation: KayKit rigged character used; no new pack fetched.
+- [x] Animation: KayKit rigged character used; no new pack fetched. AnimationTree stub added (inactive).
 - [x] Camera: shoulder offset, sprint FOV kick, spring-arm collision pull-in, gamepad sensitivity separate.
 - [x] Lantern: pendulum swing, light radius grows at night, warm flicker with reduced-flashing option.
 - [x] Accessibility options: camera shake, motion blur, UI scale, reduced flashing.
+- [x] Test level: scenes/world/test_level.tscn (slope, step, ledge, roll gap).
 - [x] CI: regenerate world scene before import.
 
 ## Stage 2 - Open world terrain, biomes, villages, streaming, weather
