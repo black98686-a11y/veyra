@@ -87,3 +87,96 @@ const THUNDER_PATH: Array[Vector2] = [
 ## Safe path from the spawn area into the Glass Fen.
 const GLASSFEN_PATH: Array[Vector2] = [
 	Vector2(10.0, 50.0),
+	Vector2(5.0, 80.0),
+	Vector2(0.0, 105.0),
+	Vector2(0.0, 120.0),
+]
+const ASHFALL_HEIGHT: float = 14.0
+const ASHFALL_RADIUS: float = 40.0
+
+## Safe path from the third village into the Ashfall Reach.
+const ASHFALL_PATH: Array[Vector2] = [
+	Vector2(60.0, -40.0),
+	Vector2(40.0, -70.0),
+	Vector2(20.0, -95.0),
+	Vector2(0.0, -120.0),
+]
+
+const SPAWN_POS: Vector2 = Vector2(10.0, 50.0)
+const SPAWN_HEIGHT: float = 4.6
+
+## Dirt trail from the spawn rise, through the village, up to the beacon.
+const TRAIL: Array[Vector2] = [
+	Vector2(10.0, 52.0),
+	Vector2(12.0, 42.0),
+	Vector2(21.0, 31.0),
+	Vector2(30.0, 18.0),
+	Vector2(22.0, 8.0),
+	Vector2(10.0, -4.0),
+	Vector2(0.0, -14.0),
+	Vector2(-5.0, -22.0),
+]
+
+static var _noise_hills: FastNoiseLite
+static var _noise_detail: FastNoiseLite
+static var _noise_forest: FastNoiseLite
+
+
+static func _ensure_noise() -> void:
+	if _noise_hills != null:
+		return
+	_noise_hills = FastNoiseLite.new()
+	_noise_hills.seed = 7031
+	_noise_hills.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	_noise_hills.frequency = 0.0085
+	_noise_hills.fractal_octaves = 4
+	_noise_hills.fractal_gain = 0.48
+
+	_noise_detail = FastNoiseLite.new()
+	_noise_detail.seed = 912
+	_noise_detail.noise_type = FastNoiseLite.TYPE_SIMPLEX
+	_noise_detail.frequency = 0.045
+	_noise_detail.fractal_octaves = 2
+
+	_noise_forest = FastNoiseLite.new()
+	_noise_forest.seed = 4421
+	_noise_forest.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	_noise_forest.frequency = 0.016
+	_noise_forest.fractal_octaves = 2
+
+
+## Terrain height in metres at world position (x, z). Pure and deterministic.
+static func height_at(x: float, z: float) -> float:
+	_ensure_noise()
+	var r: float = Vector2(x, z).length()
+	var mask: float = 1.0 - smoothstep(76.0, 104.0, r)
+	var base: float = 3.9 + _noise_hills.get_noise_2d(x, z) * 3.4 + _noise_detail.get_noise_2d(x, z) * 0.65
+	var h: float = lerpf(-5.5, base, mask)
+
+	# Broad shoulder under the beacon, then a flat plateau on top.
+	var db: float = Vector2(x, z).distance_to(BEACON_POS)
+	h += 9.0 * exp(-(db * db) / (2.0 * 19.0 * 19.0)) * mask
+	var tb: float = 1.0 - smoothstep(BEACON_PLATEAU_RADIUS, BEACON_PLATEAU_RADIUS + 16.0, db)
+	h = lerpf(h, BEACON_HEIGHT, tb)
+
+	# Village terrace.
+	var dv: float = Vector2(x, z).distance_to(VILLAGE_CENTER)
+	var tv: float = 1.0 - smoothstep(VILLAGE_RADIUS, VILLAGE_RADIUS + 13.0, dv)
+	h = lerpf(h, VILLAGE_HEIGHT, tv)
+
+	# Spawn rise.
+	var ds: float = Vector2(x, z).distance_to(SPAWN_POS)
+	var ts: float = 1.0 - smoothstep(5.0, 16.0, ds)
+	h = lerpf(h, SPAWN_HEIGHT, ts)
+
+	# Ashfall highland plateau.
+	var da: float = Vector2(x, z).distance_to(ASHFALL_CENTER)
+	var ta: float = 1.0 - smoothstep(ASHFALL_RADIUS, ASHFALL_RADIUS + 16.0, da)
+	h = lerpf(h, ASHFALL_HEIGHT, ta)
+
+	# Glass Fen shallow marsh.
+	var dg: float = Vector2(x, z).distance_to(GLASSFEN_CENTER)
+	var tg: float = 1.0 - smoothstep(GLASSFEN_RADIUS, GLASSFEN_RADIUS + 16.0, dg)
+	h = lerpf(h, GLASSFEN_HEIGHT, tg)
+
+	# Frostfall high shelf.
