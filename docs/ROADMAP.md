@@ -185,3 +185,15 @@
 - [x] 2 orchard enemy variants (BriarCrawler, OrchardWisp) with drop tables and respawn rules
 - [x] New material lanternfruit
 - [x] round9_test (56 passed); all existing tests green
+
+## Stage 19 - Content Growth Round 10 (The Saltwind Terraces) (Done)
+- [x] Saltwind Terraces region (biome 12, weather, terrain, safe path from Lantern Orchard, terraced salt pans, wind tide)
+- [x] Placed in main_world.tscn via build_scenes.gd and runtime ensure in main_world.gd
+- [x] Brinewatch village (5 NPCs, shop, branching dialogue, fast travel point on world map)
+- [x] 4 side quests (side_terrace_gust, side_terrace_salt, side_terrace_glass, side_terrace_favour)
+- [x] Brine Kiln dungeon (4 rooms, shifting gust tide hazard, saltglass loot)
+- [x] Saltwind Matron boss (3 phases, stagger window, unique drop saltglass_heart, music cue, lantern drain)
+- [x] 6 secrets (secret_58..secret_63)
+- [x] 2 terrace enemy variants (SaltglassCrawler, SaltwindWisp) with drop tables and respawn rules
+- [x] New material saltglass and unique drop saltglass_heart
+- [x] round10_test (70 passed); all existing tests green
