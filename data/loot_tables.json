@@ -91,6 +91,16 @@
     "glass_deep_boss": {"rolls": 3, "pool": [
       {"item": "coins", "weight": 3}, {"item": "tideglass", "weight": 3}, {"item": "stormglass", "weight": 3}, {"item": "lantern_fuel", "weight": 2}
     ], "guaranteed": ["last_warden_crest", "relic"]},
-    "glass_deep_chest": {"rolls": 1, "pool": [{"item": "tideglass", "weight": 1}], "guaranteed": ["tideglass", "coins"]}
+    "glass_deep_chest": {"rolls": 1, "pool": [{"item": "tideglass", "weight": 1}], "guaranteed": ["tideglass", "coins"]},
+    "orchard_crawler": {"rolls": 1, "pool": [
+      {"item": "coins", "weight": 4}, {"item": "lanternfruit", "weight": 3}, {"item": "lantern_fuel", "weight": 2}
+    ]},
+    "orchard_wisp": {"rolls": 1, "pool": [
+      {"item": "coins", "weight": 3}, {"item": "lanternfruit", "weight": 4}, {"item": "lantern_fuel", "weight": 3}
+    ]},
+    "orchard_boss": {"rolls": 3, "pool": [
+      {"item": "coins", "weight": 3}, {"item": "lanternfruit", "weight": 4}, {"item": "tideglass", "weight": 2}, {"item": "lantern_fuel", "weight": 2}
+    ], "guaranteed": ["orchard_heart", "relic"]},
+    "orchard_chest": {"rolls": 1, "pool": [{"item": "lanternfruit", "weight": 1}], "guaranteed": ["lanternfruit", "coins"]}
   }
 }
