@@ -18,6 +18,8 @@ var health_bar
 
 func _ready() -> void:
 	add_to_group("bosses")
+	if has_node("/root/AudioDirector"):
+		get_node("/root/AudioDirector").play_track("boss")
 
 func take_damage(amount: float) -> void:
 	if is_staggered:
@@ -31,6 +33,7 @@ func take_damage(amount: float) -> void:
 	if health <= 0.0:
 		if has_node("/root/AudioDirector"):
 			get_node("/root/AudioDirector").play_at(&"boss_roar", global_position)
+			get_node("/root/AudioDirector").stop_music()
 
 		health = 0.0
 		died.emit()
