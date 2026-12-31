@@ -8,6 +8,8 @@
     "relic": {"name": "Sunken Relic", "type": "material", "stack": 99, "icon": "", "description": "Dungeon material from the sunken ruin."},
     "tideglass": {"name": "Tideglass", "type": "material", "stack": 99, "icon": "", "description": "Dungeon material with light properties."},
     "lanternfruit": {"name": "Lantern Fruit", "type": "material", "stack": 99, "icon": "", "description": "Glowing fruit from the drowned orchard rows."},
+    "saltglass": {"name": "Saltglass", "type": "material", "stack": 99, "icon": "", "description": "Wind-polished salt glass from the terraces."},
+    "saltglass_heart": {"name": "Saltglass Heart", "type": "material", "stack": 1, "icon": "", "description": "Unique drop from the Saltwind Matron."},
     "lantern_mk2": {"name": "Iron Lantern", "type": "equipment", "slot": "lantern", "stack": 1, "icon": "", "description": "Brighter light, lower burn rate.", "stats": {"light_radius": 2.0, "damage": 2.0, "burn_rate": -0.1}},
     "tideglass_lantern": {"name": "Tideglass Lantern", "type": "equipment", "slot": "lantern", "stack": 1, "icon": "", "description": "Strong light and a sharper flame.", "stats": {"light_radius": 4.0, "damage": 3.0, "burn_rate": -0.15}},
     "cloak_iron": {"name": "Iron Cloak", "type": "equipment", "slot": "cloak", "stack": 1, "icon": "", "description": "Heavy cloak that reduces damage.", "stats": {"defence": 3.0}},
