@@ -59,6 +59,16 @@
     "tide_vault_boss": {"rolls": 3, "pool": [
       {"item": "coins", "weight": 3}, {"item": "pearl", "weight": 4}, {"item": "driftwood", "weight": 4}, {"item": "tideglass", "weight": 3}, {"item": "lantern_fuel", "weight": 2}
     ], "guaranteed": ["pearl", "driftwood"]},
-    "tide_vault_chest": {"rolls": 1, "pool": [{"item": "pearl", "weight": 1}], "guaranteed": ["pearl", "driftwood"]}
+    "tide_vault_chest": {"rolls": 1, "pool": [{"item": "pearl", "weight": 1}], "guaranteed": ["pearl", "driftwood"]},
+    "thunder_crawler": {"rolls": 1, "pool": [
+      {"item": "coins", "weight": 4}, {"item": "iron", "weight": 3}, {"item": "lantern_fuel", "weight": 2}
+    ]},
+    "gale_wisp": {"rolls": 1, "pool": [
+      {"item": "coins", "weight": 3}, {"item": "herb", "weight": 3}, {"item": "lantern_fuel", "weight": 4}
+    ]},
+    "storm_cathedral_boss": {"rolls": 3, "pool": [
+      {"item": "coins", "weight": 3}, {"item": "stormglass", "weight": 4}, {"item": "tideglass", "weight": 3}, {"item": "lantern_fuel", "weight": 2}
+    ], "guaranteed": ["stormglass", "relic"]},
+    "storm_cathedral_chest": {"rolls": 1, "pool": [{"item": "stormglass", "weight": 1}], "guaranteed": ["stormglass", "coins"]}
   }
 }
