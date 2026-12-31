@@ -11,12 +11,15 @@ var attack_range: float = 2.0
 var move_speed: float = 3.0
 var state: String = "idle"
 var target: Node3D
+var hit_timer: float = 0.0
+var attack_cooldown: float = 0.0
 
 func _ready() -> void:
 	add_to_group("enemies")
 
 func take_damage(amount: float, _source: Node = null) -> void:
 	health -= amount
+	hit_timer = 0.25
 	state = "hit"
 	if health <= 0.0:
 		_die()
@@ -27,23 +30,37 @@ func _die() -> void:
 	queue_free()
 
 func _drop_loot() -> void:
-	var loot := MeshInstance3D.new()
-	var sphere := SphereMesh.new()
-	sphere.radius = 0.2
-	loot.mesh = sphere
-	loot.global_position = global_position + Vector3(0, 0.5, 0)
-	if get_tree().current_scene != null:
-		get_tree().current_scene.add_child(loot)
+	# Drop coins, lantern fuel and crafting materials (visual markers).
+	var colors: Array[Color] = [Color(1.0, 0.85, 0.2), Color(1.0, 0.6, 0.2), Color(0.6, 0.8, 0.4), Color(0.7, 0.5, 0.9)]
+	for i in 4:
+		var loot := MeshInstance3D.new()
+		var sphere := SphereMesh.new()
+		sphere.radius = 0.15 + 0.05 * i
+		loot.mesh = sphere
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = colors[i]
+		mat.emission_enabled = true
+		mat.emission = colors[i]
+		mat.emission_energy_multiplier = 2.0
+		loot.material_override = mat
+		loot.global_position = global_position + Vector3(randf_range(-0.6, 0.6), 0.5 + i * 0.3, randf_range(-0.6, 0.6))
+		if get_tree().current_scene != null:
+			get_tree().current_scene.add_child(loot)
 
 func _physics_process(delta: float) -> void:
 	if target == null:
 		target = get_tree().get_first_node_in_group("player") as Node3D
 	if target == null:
 		return
+	attack_cooldown = maxf(attack_cooldown - delta, 0.0)
 	var dist: float = global_position.distance_to(target.global_position)
 	match state:
 		"idle":
 			if dist < sight_range:
+				state = "chase"
+		"hit":
+			hit_timer -= delta
+			if hit_timer <= 0.0:
 				state = "chase"
 		"chase":
 			if dist < attack_range:
@@ -57,11 +74,10 @@ func _physics_process(delta: float) -> void:
 		"attack":
 			if dist > attack_range * 1.2:
 				state = "chase"
-			else:
+			elif attack_cooldown <= 0.0:
 				if target.has_method("take_damage"):
-					target.take_damage(10.0 * delta, self)
-		"hit":
-			state = "chase"
+					target.take_damage(10.0, self)
+				attack_cooldown = 1.0
 		"retreat":
 			var dir := (global_position - target.global_position).normalized()
 			velocity = dir * move_speed

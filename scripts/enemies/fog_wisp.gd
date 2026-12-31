@@ -22,7 +22,9 @@ func _physics_process(delta: float) -> void:
 			if dist < sight_range:
 				state = "chase"
 		"chase":
-			if dist < attack_range:
+			if dist < 4.0:
+				state = "retreat"
+			elif dist < attack_range:
 				state = "attack"
 			elif dist > sight_range * 1.5:
 				state = "idle"
@@ -39,3 +41,9 @@ func _physics_process(delta: float) -> void:
 					target.take_damage(5.0 * delta, self)
 		"hit":
 			state = "chase"
+		"retreat":
+			var dir := (global_position - target.global_position).normalized()
+			velocity = dir * move_speed
+			move_and_slide()
+			if dist > sight_range * 0.8:
+				state = "chase"
