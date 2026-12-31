@@ -30,6 +30,21 @@ const VILLAGE3_HEIGHT: float = 5.0
 
 ## Burnt highland north of the shore: "The Ashfall Reach".
 const ASHFALL_CENTER: Vector2 = Vector2(0.0, -130.0)
+const CINDERHOLD_CENTER: Vector2 = Vector2(0.0, -120.0)
+
+## Mirror marsh south of the shore: "The Glass Fen".
+const GLASSFEN_CENTER: Vector2 = Vector2(0.0, 130.0)
+const GLASSFEN_HEIGHT: float = 1.0
+const GLASSFEN_RADIUS: float = 45.0
+const REEDWATER_CENTER: Vector2 = Vector2(0.0, 120.0)
+
+## Safe path from the spawn area into the Glass Fen.
+const GLASSFEN_PATH: Array[Vector2] = [
+	Vector2(10.0, 50.0),
+	Vector2(5.0, 80.0),
+	Vector2(0.0, 105.0),
+	Vector2(0.0, 120.0),
+]
 const ASHFALL_HEIGHT: float = 14.0
 const ASHFALL_RADIUS: float = 40.0
 
@@ -113,6 +128,11 @@ static func height_at(x: float, z: float) -> float:
 	var ta: float = 1.0 - smoothstep(ASHFALL_RADIUS, ASHFALL_RADIUS + 16.0, da)
 	h = lerpf(h, ASHFALL_HEIGHT, ta)
 
+	# Glass Fen shallow marsh.
+	var dg: float = Vector2(x, z).distance_to(GLASSFEN_CENTER)
+	var tg: float = 1.0 - smoothstep(GLASSFEN_RADIUS, GLASSFEN_RADIUS + 16.0, dg)
+	h = lerpf(h, GLASSFEN_HEIGHT, tg)
+
 	return h
 
 
@@ -165,13 +185,15 @@ static func forest_density(x: float, z: float) -> float:
 	return _noise_forest.get_noise_2d(x, z)
 
 
-## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach.
+## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen.
 static func biome_at(x: float, z: float) -> int:
 	_ensure_noise()
 	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
 	var r: float = Vector2(x, z).length()
 	if z < -80.0:
 		return 5
+	if z > 80.0:
+		return 6
 	if r < 60.0:
 		return 0
 	if n > 0.3:
@@ -192,4 +214,5 @@ static func biome_height_mod(biome: int) -> float:
 		3: return -0.5
 		4: return -2.0
 		5: return 4.0
+		6: return -0.5
 		_: return 0.0

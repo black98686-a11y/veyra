@@ -7,6 +7,7 @@ signal closed
 var player: Node3D
 var beacons: Array = []
 var villages: Array = []
+var fast_travel_points: Array = []
 var map_size: Vector2 = Vector2(400, 400)
 var world_scale: float = 2.0
 var fast_travel_callback: Callable
@@ -57,6 +58,11 @@ func _draw() -> void:
 		var vz: float = v.y if v is Vector2 else (v.z if v.has("z") else 0.0)
 		var pos: Vector2 = center + Vector2(vx, vz) / world_scale
 		draw_circle(pos, 6.0, Color(0.8, 0.6, 0.3))
+	for ftp in fast_travel_points:
+		var fx: float = ftp.x if ftp is Vector2 else (ftp.x if ftp.has("x") else 0.0)
+		var fz: float = ftp.y if ftp is Vector2 else (ftp.z if ftp.has("z") else 0.0)
+		var pos: Vector2 = center + Vector2(fx, fz) / world_scale
+		draw_circle(pos, 5.0, Color(0.3, 0.9, 0.9))
 	for b in beacons:
 		var bx: float = b.global_position.x if b is Node3D else (b.x if b.has("x") else 0.0)
 		var bz: float = b.global_position.z if b is Node3D else (b.z if b.has("z") else 0.0)

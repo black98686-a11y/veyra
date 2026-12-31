@@ -83,10 +83,12 @@ func _setup_gameplay() -> void:
 	dialogue_box = (load("res://scripts/ui/dialogue_box.gd") as Script).new()
 	if hud != null:
 		hud.add_child(dialogue_box)
+	_ensure_region_nodes()
 	world_map = WorldMapPanel.new()
 	world_map.player = player
 	world_map.beacons = beacons
-	world_map.villages = [WorldLayout.VILLAGE_CENTER, WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE3_CENTER]
+	world_map.villages = [WorldLayout.VILLAGE_CENTER, WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE3_CENTER, WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER]
+	world_map.fast_travel_points = [WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER]
 	world_map.fast_travel_callback = fast_travel_to_beacon
 	if hud != null:
 		hud.add_child(world_map)
@@ -209,6 +211,24 @@ func fast_travel_to_beacon(target_beacon: VeyraBeacon = null) -> void:
 	if target_beacon != null and target_beacon.lit and player != null:
 		player.global_position = target_beacon.flame_position() + Vector3(0.0, -2.0, 0.0)
 		player.velocity = Vector3.ZERO
+
+
+func _ensure_region_nodes() -> void:
+	var specs := [
+		{"name": "AshfallReach", "script": "res://scripts/world/ashfall_reach.gd", "center": WorldLayout.ASHFALL_CENTER},
+		{"name": "Cinderhold", "script": "res://scripts/world/cinderhold.gd", "center": WorldLayout.CINDERHOLD_CENTER},
+		{"name": "GlassFen", "script": "res://scripts/world/glass_fen.gd", "center": WorldLayout.GLASSFEN_CENTER},
+		{"name": "Reedwater", "script": "res://scripts/world/reedwater.gd", "center": WorldLayout.REEDWATER_CENTER},
+	]
+	for spec in specs:
+		if get_node_or_null(spec["name"]) != null:
+			continue
+		var n := Node3D.new()
+		n.name = spec["name"]
+		var c: Vector2 = spec["center"]
+		n.position = Vector3(c.x, WorldLayout.height_at(c.x, c.y), c.y)
+		n.set_script(load(spec["script"]))
+		add_child(n)
 
 
 func _setup_preview() -> void:

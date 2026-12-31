@@ -8,7 +8,7 @@ signal weather_changed(state: State)
 
 var current_state: State = State.CLEAR
 var _timer: float = 0.0
-var cycle_time: float = 120.0
+cycle_time: float = 120.0
 
 func _process(delta: float) -> void:
 	_timer += delta
@@ -33,5 +33,7 @@ func region_weight(region: String) -> float:
 	match region:
 		"Ashfall Reach":
 			return 0.8
+		"Glass Fen":
+			return 0.6
 		_:
 			return 1.0
