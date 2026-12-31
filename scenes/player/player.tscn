@@ -72,12 +72,13 @@ instance = ExtResource("2_lvxji")
 script = ExtResource("3_p47bc")
 
 [node name="LanternPivot" type="Node3D" parent="Visual" unique_id=1059055467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.58, -0.12)
 
 [node name="CameraTarget" type="Node3D" parent="Visual" unique_id=1059055467]
 
-[node name="LanternRoot" type="Node3D" parent="LanternPivot" unique_id=1059055467]
+[node name="LanternRoot" type="Node3D" parent="Visual/LanternPivot" unique_id=1059055467]
 
-[node name="LanternLight" type="OmniLight3D" parent="LanternRoot" unique_id=1059055467]
+[node name="LanternLight" type="OmniLight3D" parent="Visual/LanternPivot/LanternRoot" unique_id=1059055467]
 light_color = Color(1, 0.85, 0.5, 1)
 light_energy = 1.7
 omni_range = 12.0
