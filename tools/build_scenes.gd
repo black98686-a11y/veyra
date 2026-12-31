@@ -360,6 +360,18 @@ func _build_world() -> Array[String]:
 	brinewatch.set_script(load("res://scripts/world/brinewatch.gd"))
 	root.add_child(brinewatch)
 
+	var hollow_observatory := Node3D.new()
+	hollow_observatory.name = "HollowObservatory"
+	hollow_observatory.position = Vector3(WorldLayout.OBSERVATORY_CENTER.x, WorldLayout.height_at(WorldLayout.OBSERVATORY_CENTER.x, WorldLayout.OBSERVATORY_CENTER.y), WorldLayout.OBSERVATORY_CENTER.y)
+	hollow_observatory.set_script(load("res://scripts/world/hollow_observatory.gd"))
+	root.add_child(hollow_observatory)
+
+	var starfall := Node3D.new()
+	starfall.name = "Starfall"
+	starfall.position = Vector3(WorldLayout.STARFALL_CENTER.x, WorldLayout.height_at(WorldLayout.STARFALL_CENTER.x, WorldLayout.STARFALL_CENTER.y), WorldLayout.STARFALL_CENTER.y)
+	starfall.set_script(load("res://scripts/world/starfall.gd"))
+	root.add_child(starfall)
+
 	# --- Player ---
 	if ResourceLoader.exists(PLAYER_PATH):
 		var player := (load(PLAYER_PATH) as PackedScene).instantiate() as Node3D
