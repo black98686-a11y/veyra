@@ -13,6 +13,10 @@ var _mouse: HSlider
 var _gamepad: HSlider
 var _invert: CheckButton
 var _fullscreen: CheckButton
+var _camera_shake: CheckButton
+var _motion_blur: CheckButton
+var _reduced_flashing: CheckButton
+var _ui_scale: HSlider
 var _mouse_value: Label
 var _gamepad_value: Label
 var _back_button: Button
@@ -84,6 +88,26 @@ func _build() -> void:
 		GameSettings.commit()
 	)
 
+	var accessibility_title := VeyraTheme.label("ACCESSIBILITY", 30, VeyraTheme.COLOR_GOLD_BRIGHT, true)
+	_rows.add_child(accessibility_title)
+
+	_camera_shake = _add_toggle_row("Camera shake", func(on: bool) -> void:
+		GameSettings.camera_shake = on
+		GameSettings.commit()
+	)
+	_motion_blur = _add_toggle_row("Motion blur", func(on: bool) -> void:
+		GameSettings.motion_blur = on
+		GameSettings.commit()
+	)
+	_reduced_flashing = _add_toggle_row("Reduced flashing", func(on: bool) -> void:
+		GameSettings.reduced_flashing = on
+		GameSettings.commit()
+	)
+	_ui_scale = _add_slider_row("UI scale", 0.8, 1.5, 0.05, func(v: float) -> void:
+		GameSettings.ui_scale = v
+		GameSettings.commit()
+	)
+
 	var spacer := Control.new()
 	spacer.custom_minimum_size = Vector2(0.0, 8.0)
 	_rows.add_child(spacer)
@@ -97,12 +121,14 @@ func _build() -> void:
 	reset.pressed.connect(func() -> void:
 		GameSettings.reset_to_defaults()
 		_sync_from_settings()
-		AudioDirector.play_ui(&"ui_confirm", -8.0)
+		AudioDirector.play_ui(&"ui_click", -8.0)
 	)
 	buttons.add_child(reset)
 
 	_back_button = VeyraTheme.small_button("Back", 160.0)
-	_back_button.pressed.connect(close)
+	_back_button.pressed.connect(func() -> void:
+		close()
+	)
 	buttons.add_child(_back_button)
 	_first_control = _master
 
@@ -136,6 +162,10 @@ func _sync_from_settings() -> void:
 	_gamepad.value = GameSettings.gamepad_sensitivity
 	_invert.button_pressed = GameSettings.invert_y
 	_fullscreen.button_pressed = GameSettings.fullscreen
+	_camera_shake.button_pressed = GameSettings.camera_shake
+	_motion_blur.button_pressed = GameSettings.motion_blur
+	_reduced_flashing.button_pressed = GameSettings.reduced_flashing
+	_ui_scale.value = GameSettings.ui_scale
 	_update_value_labels()
 
 

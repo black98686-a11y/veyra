@@ -16,6 +16,7 @@ func _enter_tree() -> void:
 	_register(&"jump", [_key(KEY_SPACE), _button(JOY_BUTTON_A)])
 	_register(&"sprint", [_key(KEY_SHIFT), _button(JOY_BUTTON_RIGHT_SHOULDER), _button(JOY_BUTTON_LEFT_STICK)])
 	_register(&"interact", [_key(KEY_E), _key(KEY_F), _button(JOY_BUTTON_X)])
+	_register(&"dodge", [_key(KEY_Q), _button(JOY_BUTTON_B)])
 
 	_register(&"look_left", [_axis(JOY_AXIS_RIGHT_X, -1.0)])
 	_register(&"look_right", [_axis(JOY_AXIS_RIGHT_X, 1.0)])

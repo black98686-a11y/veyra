@@ -15,6 +15,10 @@ var mouse_sensitivity: float = DEFAULT_SENSITIVITY
 var gamepad_sensitivity: float = DEFAULT_GAMEPAD_SENSITIVITY
 var invert_y: bool = false
 var fullscreen: bool = false
+var camera_shake: bool = true
+var motion_blur: bool = true
+var ui_scale: float = 1.0
+var reduced_flashing: bool = false
 
 
 func _ready() -> void:
@@ -34,6 +38,10 @@ func load_settings() -> void:
 	gamepad_sensitivity = clampf(float(config.get_value("controls", "gamepad_sensitivity", gamepad_sensitivity)), 0.5, 7.0)
 	invert_y = bool(config.get_value("controls", "invert_y", invert_y))
 	fullscreen = bool(config.get_value("video", "fullscreen", fullscreen))
+	camera_shake = bool(config.get_value("accessibility", "camera_shake", camera_shake))
+	motion_blur = bool(config.get_value("accessibility", "motion_blur", motion_blur))
+	ui_scale = clampf(float(config.get_value("accessibility", "ui_scale", ui_scale)), 0.8, 1.5)
+	reduced_flashing = bool(config.get_value("accessibility", "reduced_flashing", reduced_flashing))
 
 
 func save_settings() -> void:
@@ -45,6 +53,10 @@ func save_settings() -> void:
 	config.set_value("controls", "gamepad_sensitivity", gamepad_sensitivity)
 	config.set_value("controls", "invert_y", invert_y)
 	config.set_value("video", "fullscreen", fullscreen)
+	config.set_value("accessibility", "camera_shake", camera_shake)
+	config.set_value("accessibility", "motion_blur", motion_blur)
+	config.set_value("accessibility", "ui_scale", ui_scale)
+	config.set_value("accessibility", "reduced_flashing", reduced_flashing)
 	config.save(SETTINGS_PATH)
 
 
@@ -77,6 +89,10 @@ func reset_to_defaults() -> void:
 	mouse_sensitivity = DEFAULT_SENSITIVITY
 	gamepad_sensitivity = DEFAULT_GAMEPAD_SENSITIVITY
 	invert_y = false
+	camera_shake = true
+	motion_blur = true
+	ui_scale = 1.0
+	reduced_flashing = false
 	commit()
 
 

@@ -1,5 +1,5 @@
-class_name ThirdPersonCamera
 extends Node3D
+class_name ThirdPersonCamera
 ## Orbiting third-person camera. Mouse look, gamepad right stick, spring-arm collision.
 
 @export var target_path: NodePath
@@ -10,6 +10,8 @@ extends Node3D
 @export var start_yaw_deg: float = 0.0
 @export var start_pitch_deg: float = -14.0
 @export var field_of_view: float = 68.0
+@export var shoulder_offset: Vector3 = Vector3(0.55, 0.0, 0.0)
+@export var sprint_fov_boost: float = 6.0
 
 var target: Node3D
 var spring_arm: SpringArm3D
@@ -33,6 +35,7 @@ func _ready() -> void:
 	spring_arm.spring_length = 5.6
 	spring_arm.margin = 0.35
 	spring_arm.collision_mask = 1
+	spring_arm.position = shoulder_offset
 	add_child(spring_arm)
 	camera = Camera3D.new()
 	camera.name = "Camera3D"
@@ -101,6 +104,23 @@ func _process(delta: float) -> void:
 			_clamp_pitch()
 	_follow(delta, false)
 	_apply_rotation()
+	# Sprint FOV kick.
+	var sprinting: bool = false
+	if target is LanternBearer:
+		var lb := target as LanternBearer
+		sprinting = lb.velocity.length() > 5.0 and Input.is_action_pressed(&"sprint")
+	var target_fov: float = field_of_view + (sprint_fov_boost if sprinting else 0.0)
+	camera.fov = lerpf(camera.fov, target_fov, 1.0 - exp(-8.0 * delta))
+	# Camera shake (accessibility).
+	if GameSettings.camera_shake:
+		var shake: float = 0.0
+		if target is LanternBearer:
+			shake = (target as LanternBearer).velocity.length() * 0.002
+		camera.h_offset = randf_range(-shake, shake)
+		camera.v_offset = randf_range(-shake, shake)
+	else:
+		camera.h_offset = 0.0
+		camera.v_offset = 0.0
 
 
 func _follow(delta: float, snap: bool) -> void:
