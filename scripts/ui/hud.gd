@@ -47,7 +47,7 @@ func _build() -> void:
 	quest_card.add_child(quest_vbox)
 	var title := VeyraTheme.label("QUEST", 14, VeyraTheme.COLOR_GOLD_BRIGHT)
 	quest_vbox.add_child(title)
-	objective_label = VeyraTheme.label("", 16, VeyraTheme.COLOR_IVORY, true)
+	objective_label = VeyraTheme.label("", 16, VeyraTheme.COLOR_TEXT, true)
 	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objective_label.custom_minimum_size = Vector2(280, 0)
 	quest_vbox.add_child(objective_label)
@@ -63,7 +63,7 @@ func _build() -> void:
 	beacon_card.add_child(beacon_vbox)
 	var beacon_title := VeyraTheme.label("BEACONS", 14, VeyraTheme.COLOR_GOLD_BRIGHT)
 	beacon_vbox.add_child(beacon_title)
-	beacons_label = VeyraTheme.label("0 / 5", 28, VeyraTheme.COLOR_IVORY, true)
+	beacons_label = VeyraTheme.label("0 / 5", 28, VeyraTheme.COLOR_TEXT, true)
 	beacons_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	beacon_vbox.add_child(beacons_label)
 	root.add_child(beacon_card)
@@ -89,7 +89,7 @@ func _build() -> void:
 	compass_label = VeyraTheme.label("N", 24, VeyraTheme.COLOR_GOLD_BRIGHT, true)
 	compass_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	clock_rows.add_child(compass_label)
-	phase_label = VeyraTheme.label("Day", 14, VeyraTheme.COLOR_IVORY)
+	phase_label = VeyraTheme.label("Day", 14, VeyraTheme.COLOR_TEXT)
 	phase_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	clock_vbox.add_child(phase_label)
 	root.add_child(clock_card)
@@ -106,13 +106,13 @@ func _build() -> void:
 	prompt_margin.add_theme_constant_override("margin_top", 8)
 	prompt_margin.add_theme_constant_override("margin_bottom", 8)
 	prompt_panel.add_child(prompt_margin)
-	prompt_label = VeyraTheme.label("", 18, VeyraTheme.COLOR_IVORY, true)
+	prompt_label = VeyraTheme.label("", 18, VeyraTheme.COLOR_TEXT, true)
 	prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	prompt_margin.add_child(prompt_label)
 	root.add_child(prompt_panel)
 
 	# --- Toast (bottom-center, above prompt) ---
-	toast_label = VeyraTheme.label("", 16, VeyraTheme.COLOR_IVORY)
+	toast_label = VeyraTheme.label("", 16, VeyraTheme.COLOR_TEXT)
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast_label.position = Vector2(320, 560)
 	toast_label.custom_minimum_size = Vector2(640, 0)
@@ -121,7 +121,7 @@ func _build() -> void:
 	root.add_child(toast_label)
 
 	# --- Hint (bottom-left) ---
-	hint_label = VeyraTheme.label("WASD move  |  Shift sprint  |  Space jump  |  E interact  |  Q dodge  |  Esc pause  |  M map", 12, VeyraTheme.COLOR_IVORY_DIM)
+	hint_label = VeyraTheme.label("WASD move  |  Shift sprint  |  Space jump  |  E interact  |  Q dodge  |  Esc pause  |  M map", 12, VeyraTheme.COLOR_TEXT_DIM)
 	hint_label.position = Vector2(20, 690)
 	root.add_child(hint_label)
 
@@ -130,7 +130,6 @@ func _build() -> void:
 	pause_menu.visible = false
 	add_child(pause_menu)
 	pause_menu.resume_requested.connect(func() -> void: set_paused(false))
-	pause_menu.settings_requested.connect(func() -> void: pass)
 
 
 func set_paused(paused: bool) -> void:

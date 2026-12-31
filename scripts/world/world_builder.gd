@@ -107,6 +107,8 @@ func _build_village_at(c: Vector2, y: float, size: float = 1.0) -> void:
 	# Fountain in the middle of the village square.
 	_place_prop("Fountain", TOWN_DIR + "fountain-round.glb", Vector3(c.x, y, c.y), 1.9 * size, 20.0)
 	_add_cylinder_collider(Vector3(c.x, y + 0.35, c.y), 1.85 * size, 0.9)
+	# Well near the fountain.
+	_add_well(Vector3(c.x + 3.0 * size, y, c.y + 2.0 * size), size)
 
 	# Windmill on the north-east edge.
 	var wm_pos := Vector3(c.x + 11.2 * size, y, c.y - 9.4 * size)
@@ -241,6 +243,61 @@ func _build_trail_camp() -> void:
 
 func _add_lantern(pos: Vector3, s: float) -> void:
 	var post: Node3D = _place_prop("Lantern", TOWN_DIR + "lantern.glb", pos, s, _rng.randf_range(0.0, 360.0))
+
+
+func _add_well(pos: Vector3, size: float = 1.0) -> void:
+	var well := StaticBody3D.new()
+	well.name = "Well"
+	well.position = pos
+	# Stone rim.
+	var rim := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.9 * size
+	cyl.bottom_radius = 1.0 * size
+	cyl.height = 0.6 * size
+	cyl.radial_segments = 12
+	rim.mesh = cyl
+	var rim_mat := StandardMaterial3D.new()
+	rim_mat.albedo_color = Color(0.55, 0.5, 0.45)
+	rim.material_override = rim_mat
+	rim.position = Vector3(0, 0.3 * size, 0)
+	well.add_child(rim)
+	# Water surface.
+	var water := MeshInstance3D.new()
+	var wdisc := CylinderMesh.new()
+	wdisc.top_radius = 0.75 * size
+	wdisc.bottom_radius = 0.75 * size
+	wdisc.height = 0.05 * size
+	wdisc.radial_segments = 12
+	water.mesh = wdisc
+	var wmat := StandardMaterial3D.new()
+	wmat.albedo_color = Color(0.2, 0.4, 0.6, 0.8)
+	wmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	water.material_override = wmat
+	water.position = Vector3(0, 0.05 * size, 0)
+	well.add_child(water)
+	# Post + bucket.
+	var post := MeshInstance3D.new()
+	var pcyl := CylinderMesh.new()
+	pcyl.top_radius = 0.06 * size
+	pcyl.bottom_radius = 0.06 * size
+	pcyl.height = 1.6 * size
+	pcyl.radial_segments = 8
+	post.mesh = pcyl
+	post.material_override = rim_mat
+	post.position = Vector3(0.9 * size, 0.8 * size, 0)
+	well.add_child(post)
+	add_child(well)
+	# Collider.
+	var body := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var cshape := CylinderShape3D.new()
+	cshape.radius = 1.0 * size
+	cshape.height = 0.6 * size
+	shape.shape = cshape
+	body.position = pos + Vector3(0, 0.3 * size, 0)
+	body.add_child(shape)
+	_village_body.add_child(body)
 
 
 func _place_prop(node_name: String, path: String, pos: Vector3, scale_factor: float, rot_deg: float) -> Node3D:

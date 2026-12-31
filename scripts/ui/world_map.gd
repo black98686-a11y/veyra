@@ -9,6 +9,7 @@ var beacons: Array = []
 var villages: Array = []
 var map_size: Vector2 = Vector2(400, 400)
 var world_scale: float = 2.0
+var fast_travel_callback: Callable
 
 func _init() -> void:
 	custom_minimum_size = map_size
@@ -27,6 +28,27 @@ func close() -> void:
 func _process(_delta: float) -> void:
 	if visible:
 		queue_redraw()
+
+func _gui_input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		# Find nearest beacon to click; fast travel if kindled.
+		var center := map_size * 0.5
+		var best_dist: float = 12.0
+		var best_beacon = null
+		for b in beacons:
+			var bx: float = b.global_position.x if b is Node3D else 0.0
+			var bz: float = b.global_position.z if b is Node3D else 0.0
+			var pos: Vector2 = center + Vector2(bx, bz) / world_scale
+			var d: float = pos.distance_to(event.position)
+			if d < best_dist:
+				best_dist = d
+				best_beacon = b
+		if best_beacon != null and (best_beacon.lit if best_beacon is Node3D and "lit" in best_beacon else false):
+			if fast_travel_callback.is_valid():
+				fast_travel_callback.call(best_beacon)
+			close()
 
 func _draw() -> void:
 	# Background
