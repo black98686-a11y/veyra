@@ -1,1 +1,86 @@
-IyBWZXlyYTogVGhlIFN1bmtlbiBDcm93biAtIFJvYWRtYXAKCkJ1aWxkIHdpbmRvdzogMjAyNi0xMi0zMCAoc3RhZ2UgMCkgdG8gMjAyNy0wMy0wMSAoZmluYWwgc3VibWlzc2lvbikuCk9uZSBzdGFnZSBwZXIgc2Vzc2lvbiBncm91cC4gRWFjaCBzdGFnZSBtdXN0IGVuZCB3aXRoOiBldmVyeXRoaW5nIHB1c2hlZCwgYGRvY3MvREVWTE9HLm1kYCB1cGRhdGVkLCBDSSBncmVlbiwgdGhlIGdhbWUgcnVubmFibGUgZnJvbSBhIGNsZWFuIGNsb25lLgoKTGVnZW5kOiBbeF0gZG9uZSwgW35dIGluIHByb2dyZXNzLCBbIF0gbm90IHN0YXJ0ZWQuCgojIyBTdGFnZSAwIC0gU2V0dXAgYW5kIGZpcnN0IHBsYXlhYmxlIHNsaWNlICgyMDI2LTEyLTMwKQoKLSBbeF0gUHVibGljIHJlcG9zaXRvcnkgYHZleXJhYCB3aXRoIGBwcm9qZWN0LmdvZG90YCwgZm9sZGVyIGxheW91dCAoYHNjZW5lcy9gLCBgc2NyaXB0cy9gLCBgYXNzZXRzL2AsIGBhdWRpby9gLCBgdWkvYCwgYGRvY3MvYCksIGljb24sIGBSRUFETUUubWRgLCBgQ1JFRElUUy5tZGAsIGBMSUNFTlNFYC4KLSBbeF0gTWFpbiBtZW51IHNjZW5lOiB0aXRsZSwgQmVnaW4gSm91cm5leSwgU2V0dGluZ3MgKHZvbHVtZXMsIHNlbnNpdGl2aXR5LCBpbnZlcnQgWSwgZnVsbHNjcmVlbiksIEhvdyB0byBwbGF5LCBRdWl0OyBsaXZlIDNEIGJhY2tkcm9wLgotIFt4XSBGaXJzdCBwbGF5YWJsZSAzRCBzY2VuZTogRW1iZXJsaWdodCBTaG9yZSBpc2xhbmQsIHByb2NlZHVyYWwgdGVycmFpbiB3aXRoIFBCUiBibGVuZGluZywgZm9yZXN0L3ZpbGxhZ2UvdHJhaWwgY2FtcCwgQXVyZWwncyBMYW50ZXJuIGJlYWNvbiAodW5saXQgLT4ga2luZGxlZCB3aXRoIGZsYW1lLCBsaWdodCwgc2t5IGJlYW0pLgotIFt4XSBUaGlyZC1wZXJzb24gbGFudGVybi1iZWFyZXI6IFdBU0QvbGVmdCBzdGljayBtb3ZlbWVudCwgbW91c2UvcmlnaHQgc3RpY2sgbG9vaywganVtcCwgc3ByaW50LCBLYXlLaXQgYW5pbWF0aW9ucywgY2FtZXJhIHNwcmluZyBhcm0uCi0gW3hdIERheS9uaWdodCBza3k6IHN1biwgbW9vbiwgc3RhcnMsIGZvZywgYW1iaWVudCwgY2xvY2sgaW4gSFVELCBob2xkLXRvLWhhc3Rlbi4KLSBbeF0gYHNjcmlwdHMvZmV0Y2hfYXNzZXRzLnNoYCBkb3dubG9hZHMgdGhlIGZpcnN0IDEyIENDMCBwYWNrcyAoS2VubmV5IHg3LCBLYXlLaXQgeDEsIFBvbHkgSGF2ZW4geDQpLCBhbGwgdXNlZCBpbiB0aGUgc2NlbmUuCi0gW3hdIGAuZ2l0aHViL3dvcmtmbG93cy9jaS55bWxgOiBHb2RvdCA0LjggaGVhZGxlc3MgaW1wb3J0ICsgYC0tY2hlY2stb25seWAgb3ZlciBhbGwgc2NyaXB0cyArIHNtb2tlIHRlc3QgKDU2IGNoZWNrcykuCi0gW3hdIFJvYWRtYXAgKHRoaXMgZmlsZSksIGRlc2lnbiBkb2MsIGRldmxvZywgY3JlZGl0cywgcmVhbCByZW5kZXJlZCBzY3JlZW5zaG90cyBpbiBgZG9jcy9zY3JlZW5zaG90cy9gLgoKIyMgU3RhZ2UgMSAtIFBsYXllciBjb250cm9sbGVyIHBvbGlzaCArIGFuaW1hdGlvbgoKLSBbIF0gUmVmaW5lIG1vdmVtZW50IGZlZWw6IGFjY2VsZXJhdGlvbiBjdXJ2ZXMsIHR1cm4taW4tcGxhY2UsIHNsb3BlL3NsaWRlIGhhbmRsaW5nLCBzdGVwLXVwLCBzdGFtaW5hIGZvciBzcHJpbnQuCi0gWyBdIEFuaW1hdGlvbiBwb2xpc2g6IGFuaW1hdGlvbiB0cmVlIHdpdGggYmxlbmQgc3BhY2VzLCBqdW1wL2xhbmQgdHJhbnNpdGlvbnMsIGRvZGdlIHJvbGwsIGludGVyYWN0IGFuZCBwaWNrLXVwIGFuaW1hdGlvbnMsIGNhcGUvcHJvcCBib25lcy4KLSBbIF0gQ2FtZXJhIHBvbGlzaDogc2hvdWxkZXIgb2Zmc2V0LCBGT1Yga2ljayBvbiBzcHJpbnQsIGNhbWVyYSBzaGFrZSBob29rcywgc21vb3RoIGNvbGxpc2lvbiByZWNvdmVyeSwgYWltIG1vZGUgZm9yIGxhdGVyIGNvbWJhdC4KLSBbIF0gTGFudGVybjogc3dpbmcvcGVuZHVsdW0sIGhhbmRoZWxkIHBvc2UsIGxpZ2h0aW5nIHRoZSBkYXJrIGludGVyYWN0YWJsZXMgKHRvcmNoZXMsIGJyYXppZXJzKSwgbGlnaHQgcmFkaXVzIGZlZWRiYWNrLgotIFsgXSBHYW1lcGFkIHR1bmluZyBhbmQgYWNjZXNzaWJpbGl0eSBvcHRpb25zIChob2xkIHZzIHRvZ2dsZSBzcHJpbnQpLgotIFsgXSBFeHRlbmQgc21va2UgdGVzdDogZG9kZ2UsIGNhbWVyYSBjb2xsaXNpb24sIHNsb3BlIHdhbGtpbmcuCgojIyBTdGFnZSAyIC0gT3BlbiB3b3JsZCB0ZXJyYWluLCBiaW9tZXMsIHZpbGxhZ2VzLCBzdHJlYW1pbmcsIHdlYXRoZXIKCi0gWyBdIENodW5rZWQgdGVycmFpbiBzdHJlYW1pbmcgYXJvdW5kIHRoZSBwbGF5ZXIgKHN0cmVhbWVkIHRlcnJhaW4vcXVhZHMsIExPRCwgYXN5bmMgYnVpbGQpLgotIFsgXSBGaXZlIHJlZ2lvbnMgd2l0aCBkaXN0aW5jdCBiaW9tZXMgYW5kIGhlaWdodCBmdW5jdGlvbnM6IEVtYmVybGlnaHQgU2hvcmUsIFRoZSBWZXJkYW50IFN0ZXBzIChmbG9hdGluZyBpc2xhbmRzKSwgSG9sbG93bWVyZSAoZHJvd25lZCB0b3duKSwgR2xhc3NyZWFjaCAoc3Rvcm0gY2xpZmZzKSwgVW5kZXJ0aWRlIEdyb3R0byBlbnRyYW5jZS4KLSBbIF0gQmlvbWUgc2NhdHRlciBzZXRzLCByZWdpb24tc3BlY2lmaWMgd2VhdGhlciAoY2xlYXIsIG1pc3QsIHJhaW4sIHN0b3JtLCBjYXZlIGRyaXBzKSwgd2luZCBvbiBmb2xpYWdlLgotIFsgXSBNb3JlIHZpbGxhZ2VzL3NldHRsZW1lbnRzIGFuZCBydWlucyB1c2luZyB0aGUgbW9kdWxhciBraXQ7IGJyaWRnZXMsIHJvYWRzLCBkb2NrcywgYm9hdHMuCi0gWyBdIFdvcmxkIG1hcCAvIGNvbXBhc3MgVUkgYW5kIGZhc3QtdHJhdmVsIHBvaW50cyBhdCBraW5kbGVkIGJlYWNvbnMuCi0gWyBdIFBlcmZvcm1hbmNlIHBhc3M6IG11bHRpLW1lc2ggYnVkZ2V0LCBvY2NsdXNpb24sIHNoYWRvd3MsIExPRDsgYXNzZXQgc2l6ZSB0YXJnZXQgZ3Jvd3MgdG93YXJkIDMwMCBNQiAtIDEgR0Igb2YgcmVhbCBjb250ZW50LgoKIyMgU3RhZ2UgMyAtIENvbWJhdCwgZW5lbWllcywgQUkKCi0gWyBdIE1lbGVlIGNvbWJvIHN5c3RlbSAobGlnaHQvaGVhdnksIGRvZGdlLCBibG9jayksIGhpdGJveGVzLCBoaXQtc3RvcCwgZGFtYWdlIG51bWJlcnMuCi0gWyBdIExhbnRlcm4gQXJ0cyB2MTogRmxhbWVidXJzdCBwcm9qZWN0aWxlLgotIFsgXSBFbmVteSBmYW1pbGllcyAoRHJvd25lZCwgU2FsdGJvdW5kLCBUaWRlLUNob2lyLCBiZWFzdHMpIHdpdGggbmF2aWdhdGlvbiwgc2Vuc2VzLCBkYXlsaWdodC9uaWdodCBiZWhhdmlvdXIuCi0gWyBdIEVuZW15IHNwYXduIG1hbmFnZW1lbnQgcGVyIHJlZ2lvbiBhbmQgdGltZSBvZiBkYXk7IGxvb3QgZHJvcHMuCi0gWyBdIENvbWJhdCBhdWRpbyBhbmQgVkZYDsgaGVhbHRoL3N0YW1pbmEgSFVCIHJhcnMuCgojIyBTdGFnZSA0IC0gTlBDcywgZGlhbG9ndWUsIHF1ZXN0cwoKLSBbIF0gRGF0YS1kcml2ZW4gZGlhbG9ndWUgc3lzdGVtIHdpdGggYnJhbmNoaW5nLCBjb25kaXRpb25zIGFuZCB2b2ljZS1iYWNrIHRleHQuCi0gWyBdIFF1ZXN0IHN5c3RlbSAobWFpbiArIHNpZGUgKyBmYWN0aW9uKSB3aXRoIGpvdXJuYWwgVUkgYW5kIHRyYWNrZXIuCi0gWyBdIFdpY2stS2VlcGVycyB2aWxsYWdlIE5QQ3Mgd2l0aCBzY2hlZHVsZXMgKGRheS9uaWdodCksIFNhbHRib3VuZCBjYW1wcywgVGlkZS1DaG9pciBzY3JpbmVzLgotIFsgXSBBIHRsZWFzdCA2IHNpZGUgcXVlc3RzIGFuZCAxMCBzZWNyZXRzIGFjcm9zcyB0aGUgcmVnaW9ucy4KCiMjIFN0YWdlIDUgLSBEdW5nZW9ucywgYm9zc2VzLCBsb290CgotIFsgXSBPbmUgZHVuZ2VvbiBwZXIgcmVnaW9uIChjYXZlLCBjcnlwdCwgd3JlY2ssIGZsb2F0aW5nIHJ1aW4sIHNlYS1jYXZlIHVuZGVyd29ybGQpLgotIFsgXSBGaXZlIGJvc3NlczogRHJvd25lZCBXYXJkZW4sIFRob3JuYm91bmQgQ29sb3NzdXMsIExhbXBsaWdodGVyJ3MgU2hhZGUsIFN0b3JtLVRvcm4gTGV2aWF0aGFuLCBDcm93biBvZiBUaWRlcy4KLSBbIF0gTG9vdCB0YWJsZXMsIGNoZXN0cywgcmVsaWNzLCBrZXlzOyBib3NzIGFyZW5hcyBhbmQgcGhhc2UgbXVzaWMgaG9va3MuCi0gWyBdIEVuZGluZyBzZXF1ZW5jZSBhZnRlciB0aGUgZmlmdGggYmVhY29uLgoKIyMgU3RhZ2UgNiAtIEludmVudG9yeSwgY3JhZnRpbmcsIHNraWxscwoKLSBbIF0gSW52ZW50b3J5IGFuZCBlcXVpcG1lbnQgVUksIGl0ZW0gZGF0YWJhc2UsIHBpY2t1cHMgaW4gdGhlIHdvcmxkLgotIFsgXSBjcmFmdGluZyBhdCBjYW1wZmlyZXMvd29ya2JlbmNoZXM6IGxhbnRlcm4gdXBncmFkZXMsIHBvdGlvbnMsIGdlYXIuCi0gWyBdIFNraWxsIHRyZWUgKEZsYW1lIC8gR2xpbW1lciAvIFdhbmRlcmVyKSBhbmQgTGFudGVybiBBcnRzIHVwZ3JhZGVzLgotIFsgXSBFbWJlciBTaGFyZCBjdXJyZW5jeSBhbmQgS2VlcGVyIHZlbmRvcnMuCgojIyBTdGFnZSA3IC0gTXVzaWMsIHNvdW5kIGVmZmVjdHMsIGFtYmlhbnQgYXVkaW8KCi0gWyBdIE9yaWdpbmFsIGFkYXB0aXZlIHNvdW5kdHJhY2sgKGV4cGxvcmF0aW9uLCB0ZW5zaW9uLCBuaWdodCwgYmVhY29uLWtpbmRsaW5nIG1vdGlmLCBmaXZlIGJvc3MgdGhlbWVzLCBlbmRpbmcpLgotIFsgXSBGdWxsIFNGWCBwYXNzOiBjb21iYXQsIFVJLCBtb3ZlbWVudCBzdXJmYWNlcywgYmVhY29uLCBkb29ycywgcGlja3Vwcy4KLSBbIF0gUmVnaW9uYWwgYW1iaWVudCBiZWRzIChzZWEsIHdpbmQsIGZvcmVzdCBiaXJkcywgY2F2ZSwgc3Rvcm0pIHdpdGggZGF5L25pZ2h0IG1peGluZy4KLSBbIF0gQXVkaW8gc2V0dGluZ3MgKGFscmVhZHkgaW4gcGxhY2UpIHZlcmlmaWVkLCBtaXggcGFzcy4KCiMjIFN0YWdlIDggLSBVSSwgbWVudXMsIHNhdmUvbG9hZCwgc2V0dGluZ3MsIGdhbWVwYWQgYW5kIHRvdWNoCgotIFsgXSBQYXVzZSBtZW51IC0+IGZ1bGwgaW4tZ2FtZSBtZW51IHRhYnM7IHVwZGF0ZWQgdGl0bGUgc2NyZWVuIGZvciB0aGUgZnVsbCBnYW1lLgotIFsgXSBTYXZlL2xvYWQgd2l0aCAzIHNsb3RzLCBhdXRvc2F2ZSBhdCBiZWFjb25zLCByZWdpb24vdGltZSByZXN0b3JlLgotIFsgXSBGdWxsIHNldHRpbmdzIChncmFwaGljcyBxdWFsaXR5LCBrZXkgcmViaW5kaW5nLCBhdWRpbywgY2FtZXJhKS4KLSBbIF0gQ29tcGxldGUgZ2FtZXBhZCBuYXZpZ2F0aW9uIGV2ZXJ5d2hlcmU7IHRvdWNoIGNvbnRyb2xzIG92ZXJsYXkgZm9yIG1vYmlsZSAodmlydHVhbCBzdGljaywgbG9vayBhcmVhLCBqdW1wL2ludGVyYWN0IGJ1dHRvbnMpLgotIFsgXSBBY2Nlc3NpYmlsaXR5OiBzdWJ0aXRsZXMgZm9yIGJhcmtzLCBjb2xvdXItYmxpbmQtc2FmZSBtYXJrZXJzLCB0ZXh0IHNpemUuCgojIyBTdGFnZSA5IC0gRXhwb3J0IGJ1aWxkcyAoV2luZG93cyArIExpbnV4KSB0byBSZWxlYXNlcywgc2NyZWVuc2hvdHMsIHRyYWlsZXIsIFJFQURNRSwgZmluYWwgcG9saXNoCgotIFsgXSBFeHBvcnQgcHJlc2V0cyBmb3IgV2luZG93cyAoeDg2XzY0KSBhbmQgTGludXggKHg4Nl82NCksIGljb24sIHZlcnNpb24gaW5mby4KLSBbIF0gR2l0SHViIEFjdGlvbnMgcmVsZWFzZSB3b3JrZmxvdzsgYXR0YWNoIGJ1aWxkcyB0byBhIEdpdEh1YiBSZWxlYXNlICh0YWdzIHYwLjkgLyB2MS4wKS4KLSBbIF0gRmluYWwgc2NyZWVuc2hvdCBzZXQsIHRyYWlsZXIgdmlkZW8gKDYwLTkwIHMpLCBmaW5hbCBSRUFETUUgd2l0aCBHSUZzIGFuZCBkb3dubG9hZCBsaW5rcy4KLSBbIF0gQnVnLWZpeCBhbmQgYmFsYW5jZSBwYXNzLCBwZXJmb3JtYW5jZSBwYXNzLCBmaW5hbCBERVZMT0cgYW5kIHN1Ym1pc3Npb24gbm90ZXMgKGRlYWRsaW5lIDIwMjctMDMtMDEpLgo=
+# Veyra: The Sunken Crown - Roadmap
+
+Build window: 2026-12-30 (stage 0) to 2027-03-01 (final submission).
+One stage per session group. Each stage must end with: everything pushed, docs/DEVLOG.md updated, CI green, the game runnable from a clean clone.
+
+Legend: [x] done, [~] in progress, [ ] not started.
+
+## Stage 0 - Setup and first playable slice (2026-12-30)
+
+- [x] Public repository `veyra` with project.godot, folder layout (`scenes/`, `scripts/`, `assets/`, `audio/`, `ui/`, `docs/`), icon, README.md, CREDITS.md, LICENSE.
+- [x] Main menu scene: title, Begin Journey, Settings (volumes, sensitivity, invert Y, fullscreen), How to play, Quit; live 3D backdrop.
+- [x] First playable 3D scene: Emberlight Shore island, procedural terrain with PBR blending, forest/village/trail camp, Aurel's Lantern beacon (unlit -> kindled with flame, light, sky beam), third-person lantern-bearer, terrain collision.
+- [x] Third-person lantern-bearer: WASD/left stick movement, mouse/right stick look, jump, sprint, KayKit animations, camera spring arm.
+- [x] Day/night sky: sun, moon, stars, fog, ambient, exposure, clock in HUD, hold-to-hasten.
+- [x] `scripts/fetch_assets.sh` downloads the first 12 CC0 packs, used in the scene.
+- [x] `.github/workflows/ci.yml`: Godot 4.8 headless import + `--check-only` over all scripts + smoke test (56 checks).
+- [x] Roadmap (this file), design doc, devlog, credits, real rendered screenshots in `docs/screenshots/`.
+
+## Stage 1 - Player controller polish + animation
+
+- [x] Refined movement feel: acceleration/deceleration curves, turn-in-place, slope handling, step-up, stamina for sprint.
+- [x] Dodge roll with i-frames and cooldown (KayKit Dodge_Forward).
+- [x] Animation: KayKit rigged character used; no new pack fetched.
+- [x] Camera: shoulder offset, sprint FOV kick, spring-arm collision pull-in, gamepad sensitivity separate.
+- [x] Lantern: pendulum swing, light radius grows at night, warm flicker with reduced-flashing option.
+- [x] Accessibility options: camera shake, motion blur, UI scale, reduced flashing.
+- [x] CI: regenerate world scene before import.
+
+## Stage 2 - Open world terrain, biomes, villages, streaming, weather
+
+- [ ] Chunked terrain streaming around the player.
+- [ ] Five regions with distinct biomes and height functions.
+- [ ] Village props, bridges, roads, boats.
+- [ ] Weather system (clear, mist, rain, storm, cave drips) and wind on foliage.
+- [ ] World map / compass UI and fast-travel points at kindled beacons.
+
+## Stage 3 - Combat, enemies, AI
+
+- [ ] Melee combo system (light/heavy, dodge, block), hitboxes, hit-stop, damage numbers.
+- [ ] Lantern Arts v1: Flameburst projectile.
+- [ ] Enemy families (Drowned, Saltbound, Tide-Choir, beasts) with navigation, senses, day/night behaviour.
+- [ ] Enemy spawn management per region and time of day; loot drops.
+- [ ] Combat audio and VFX; health/stamina HUD bars.
+
+## Stage 4 - NPCs, dialogue, quests
+
+- [ ] Data-driven dialogue system with branching, conditions and voice-back text.
+- [ ] Quest system (main + side + faction) with journal UI and tracker.
+- [ ] Wick-Keepers village NPCs with schedules (day/night), Saltbound camps, Tide-Choir shrines.
+- [ ] At least 6 side quests and 10 secrets across the regions.
+
+## Stage 5 - Dungeons, bosses, loot
+
+- [ ] One dungeon per region (cave, crypt, wreck, floating ruin, sea-cave underworld).
+- [ ] Five bosses: Drowned Warden, Thornbound Colossus, Lampwraith's Shade, Storm-Torn Leviathan, Crown of Tides.
+- [ ] Loot tables, chests, relics, keys; boss arenas and phase music hooks.
+- [ ] Ending sequence after the fifth beacon.
+
+## Stage 6 - Inventory, crafting, skills
+
+- [ ] Inventory and equipment UI, item database, pickups in the world.
+- [ ] Crafting at campfires/workbenches: lantern upgrades, potions, gear.
+- [ ] Skill tree (Flame / Glimmer / Wanderer) and Lantern Arts upgrades.
+- [ ] Ember Shard currency and Keeper vendors.
+
+## Stage 7 - Music, sound effects, ambient audio
+
+- [ ] Original adaptive soundtrack (exploration, tension, night, beacon-kindling motif, five boss themes, ending).
+- [ ] Full SFX pass: combat, UI, movement surfaces, beacon, doors, pickups.
+- [ ] Regional ambient beds (sea, wind, forest birds, cave, storm) with day/night mixing.
+- [ ] Audio settings (already in place) verified, mix pass.
+
+## Stage 8 - UI, menus, save/load, settings, gamepad and touch
+
+- [ ] Pause menu -> full in-game menu tabs; updated title screen for the full game.
+- [ ] Save/load with 3 slots, autosave at beacons, region/time restore.
+- [ ] Full settings (graphics quality, key rebinding, audio, camera).
+- [ ] Complete gamepad navigation everywhere; touch controls overlay for mobile (virtual stick, look area, jump/interact buttons).
+- [ ] Accessibility: subtitles for barks, colour-blind-safe markers, text size.
+
+## Stage 9 - Export builds (Windows + Linux) to Releases, screenshots, trailer, README, final polish
+
+- [ ] Export presets for Windows (x86_64) and Linux (x86_64), icon, version info.
+- [ ] GitHub Actions release workflow; attach builds to a GitHub Release (tags v0.9 / v1.0).
+- [ ] Final screenshot set, trailer video (60-90 s), final README with GIFs and download links.
+- [ ] Bug-fix and balance pass, performance pass, final DEVLOG and submission notes (deadline 2027-03-01).

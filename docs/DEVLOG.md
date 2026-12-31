@@ -4,6 +4,37 @@ Newest entry first. One entry per work session: what was done, what was verified
 
 ---
 
+## Session 2 - 2026-12-31 - Stage 1: player controller polish + animation
+
+**Goal:** polished third-person controller, lantern, camera, accessibility, CI fix.
+
+### Done
+
+- **CI fix:** added `godot --headless --path . --script scripts/gen_world_scene.gd` step before import in both CI jobs. Verified locally by deleting the scene, running the generator, and re-running smoke test (56 passed).
+- **Player controller:** acceleration/deceleration curves, turn-in-place, slope handling, step-up assist, dodge roll with i-frames and cooldown, sprint with stamina drain/regen, coyote time + jump buffer.
+- **Lantern:** pendulum swing, light radius grows at night, warm flicker with reduced-flashing option.
+- **Camera:** shoulder offset, sprint FOV kick, spring-arm collision pull-in, gamepad sensitivity separate from mouse, camera shake toggle.
+- **Accessibility:** GameSettings + settings panel: camera shake, motion blur, UI scale, reduced flashing.
+- **Input:** added `dodge` action (Q / B button).
+- **Animation:** KayKit rigged character (Dodge_Forward, Jump_Full_Long, etc.) used; no new pack fetched.
+
+### Verified
+
+- `godot --headless --path . --import` -> exit 0.
+- `tests/script_check.tscn` -> 26 scripts, 0 failed.
+- `tests/smoke_test.tscn` -> 56 passed, 0 failed.
+- CI regeneration path: delete scene -> run generator -> smoke test -> 56 passed.
+
+### Next session (Stage 2 - open world terrain, biomes, villages, streaming, weather)
+
+1. Chunked terrain streaming around the player.
+2. Five regions with distinct biomes and height functions.
+3. Village props, bridges, roads, boats.
+4. Weather system (clear, mist, rain, storm, cave drips) and wind on foliage.
+5. World map / compass UI and fast-travel points at kindled beacons.
+
+---
+
 ## Session 1 - 2026-12-30 - Stage 0: setup and first playable slice
 
 **Goal:** create the repository and vertical slice: main menu, first playable 3D scene, asset fetch script, CI, docs, roadmap, screenshots.
