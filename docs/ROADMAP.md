@@ -71,3 +71,11 @@
 - [x] Post-game state
 - [x] Secrets (5)
 - [x] Stage 7 tests
+
+## Stage 8 - Sound and Performance (Done)
+- [x] Generated music, SFX and ambience
+- [x] Mixer buses and settings
+- [x] Ambience layers
+- [x] Audio hooks
+- [x] Debug readout and budgets
+- [x] Audio and performance tests

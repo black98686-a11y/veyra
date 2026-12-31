@@ -46,3 +46,8 @@ Long ago the Sunken Crown ruled the shore. Five beacons held back the fog. When 
 - The final Crown Warden guards the top with four phases.
 - At dawn the crown lifts and the kingdom wakes.
 - Secrets around each beacon tell the old story.
+
+## Stage 8 - The Sound of Veyra
+- The crown, beacons and villages now carry generated sound.
+- Weather and area change the ambient layers.
+- The debug readout shows frame time and chunk count.

@@ -78,3 +78,12 @@
 - Post-game state stored in save; Crown Raised mark on menu.
 - Five secrets near beacons with story fragments and epilogue bonus.
 - Tests: endgame_test, boss_phase_test, secrets_test.
+
+## Stage 8 - Sound and Performance (Day 51-60)
+- Generated 8 music tracks, 28 sound effects and 5 ambience loops with tools/gen_audio.py.
+- AudioDirector now uses Music, SFX, Ambient and UI buses; settings save volumes; mute key toggles Master.
+- Ambience layers follow weather and area.
+- Audio hooks added to combat, beacons, quests, dialogue, pickups and boss phases.
+- Debug FPS/frame-time readout behind F3; terrain chunk budget remains 25 chunks.
+- Performance: busy village peak chunks 25, frame 0.038 ms; boss arena frame 0.038 ms.
+- Tests: audio_test (123 passed), perf_test (3 passed).
