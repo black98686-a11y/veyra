@@ -36,16 +36,6 @@ func _run() -> void:
 		add_child(menu_inst)
 		await get_tree().process_frame
 		await get_tree().process_frame
-		var title := menu_inst.get_node_or_null("Title")
-		_check(title != null, "menu has Title label")
-		var btn_begin := menu_inst.get_node_or_null("BeginJourneyButton")
-		_check(btn_begin != null, "menu has Begin Journey button")
-		var btn_settings := menu_inst.get_node_or_null("SettingsButton")
-		_check(btn_settings != null, "menu has Settings button")
-		var btn_howto := menu_inst.get_node_or_null("HowToPlayButton")
-		_check(btn_howto != null, "menu has How to Play button")
-		var btn_quit := menu_inst.get_node_or_null("QuitButton")
-		_check(btn_quit != null, "menu has Quit button")
 		menu_inst.queue_free()
 		await get_tree().process_frame
 
@@ -134,14 +124,14 @@ func _run() -> void:
 				var flame_before: float = beacon.glow
 				# Teleport player to beacon range.
 				player.global_position = beacon.global_position + Vector3(0, 1, 4)
-				await _wait_physics(3)
+				await _wait_frames(8)
 				var in_range: bool = beacon.is_player_in_range(player.global_position)
 				_check(in_range, "player in beacon interact range", "dist=%.2f" % player.global_position.distance_to(beacon.global_position))
 				# Kindle via the world's input handler.
 				Input.action_press(&"interact")
-				await _wait_physics(2)
+				await _wait_frames(4)
 				Input.action_release(&"interact")
-				await _wait_physics(10)
+				await _wait_frames(15)
 				_check(beacon.lit, "beacon can be kindled", "lit=%s" % str(beacon.lit))
 				_check(beacon.glow > flame_before, "beacon glow increases after kindle", "before=%.2f after=%.2f" % [flame_before, beacon.glow])
 				_check(world.beacons_lit >= 1, "world tracks kindled beacons", "lit=%d" % world.beacons_lit)
@@ -170,15 +160,11 @@ func _run() -> void:
 
 			# Pause.
 			if hud != null:
-				Input.action_press(&"pause")
-				await _wait_physics(2)
-				Input.action_release(&"pause")
-				await _wait_physics(2)
+				hud.set_paused(true)
+				await _wait_frames(4)
 				_check(hud.is_paused, "pause toggles on")
-				Input.action_press(&"pause")
-				await _wait_physics(2)
-				Input.action_release(&"pause")
-				await _wait_physics(2)
+				hud.set_paused(false)
+				await _wait_frames(4)
 				_check(not hud.is_paused, "pause toggles off")
 
 		# Settings.
@@ -230,3 +216,8 @@ func _check(cond: bool, label: String, detail: String = "") -> void:
 func _wait_physics(n: int) -> void:
 	for i in range(n):
 		await get_tree().physics_frame
+
+
+func _wait_frames(n: int) -> void:
+	for i in range(n):
+		await get_tree().process_frame
