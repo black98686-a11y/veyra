@@ -237,3 +237,58 @@ static func slope_at(x: float, z: float) -> float:
 
 ## Ground position for the player at the spawn rise.
 static func spawn_point() -> Vector3:
+	return Vector3(SPAWN_POS.x, height_at(SPAWN_POS.x, SPAWN_POS.y) + 0.05, SPAWN_POS.y)
+
+
+## Top of the beacon plateau.
+static func beacon_base() -> Vector3:
+	return Vector3(BEACON_POS.x, BEACON_HEIGHT, BEACON_POS.y)
+
+
+## 0..1 forest density noise (used by the scatter and the ambient audio later).
+static func forest_density(x: float, z: float) -> float:
+	_ensure_noise()
+	return _noise_forest.get_noise_2d(x, z)
+
+
+## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken spire.
+static func biome_at(x: float, z: float) -> int:
+	_ensure_noise()
+	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
+	var r: float = Vector2(x, z).length()
+	if z < -80.0 and x < -80.0:
+		return 9
+	if z < -80.0:
+		return 5
+	if z > 80.0:
+		return 6
+	if x > 80.0:
+		return 7
+	if x < -80.0:
+		return 8
+	if r < 60.0:
+		return 0
+	if n > 0.3:
+		return 1
+	if n < -0.3:
+		return 2
+	if r > 90.0:
+		return 4
+	return 3
+
+
+## Height modifier per biome.
+static func biome_height_mod(biome: int) -> float:
+	match biome:
+		0: return 0.0
+		1: return 1.2
+		2: return 3.5
+		3: return -0.5
+		4: return -2.0
+		5: return 4.0
+		6: return -0.5
+		7: return 2.0
+		8: return -1.0
+		9: return 1.0
+		10: return 5.0
+		_: return 0.0
