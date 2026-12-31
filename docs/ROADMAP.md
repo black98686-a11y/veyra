@@ -115,3 +115,13 @@
 - [x] 6 secrets (secret_12..secret_17)
 - [x] 2 marsh enemy variants
 - [x] fen_test (21 passed); all existing tests green
+
+## Stage 12 - Content Growth Round 3 (Done)
+- [x] Frostfall Shelf region (biome 7, weather, terrain, safe path from Glass Fen)
+- [x] Hearthstone village (5 NPCs, shop, fast travel)
+- [x] 4 side quests (one solvable two ways, recorded in save data)
+- [x] Icebound Vault dungeon (4 rooms, cracking ice, falling icicles, cold loot)
+- [x] Hoarfrost Chorister boss (3 phases, stagger, unique drop, music cue)
+- [x] 6 secrets (secret_18..secret_23)
+- [x] 2 ice enemy variants (FrostCrawler, IceWisp)
+- [x] round3_test (26 passed); all existing tests green

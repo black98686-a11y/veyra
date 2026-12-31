@@ -65,8 +65,21 @@ Long ago the Sunken Crown ruled the shore. Five beacons held back the fog. When 
 20. **Mist Fisher** - Fisher. Warns of the Fen Widow.
 21. **Elder Reed** - Elder. Keeps the memory of the drowned crown.
 
+### Village 6 (Hearthstone, Frostfall Shelf)
+22. **Warden Frost** - Village Warden. Guards the cracking ice and safe path.
+23. **Smith Ice** - Shop Keeper. Forges cold steel from ice shards.
+24. **Herbalist Snow** - Herbalist. Knows snowbloom and bogfrost.
+25. **Fisher Aurora** - Fisher. Warns of the Hoarfrost Chorister.
+26. **Elder Glacier** - Elder. Keeps the memory of the frozen crown.
+
 ## Stage 11 - Glass Fen
 - The Glass Fen is a marsh of mirror water south of the shore.
 - Reedwater village sits on floating ground among the reeds.
 - The Mirror Hollow dungeon holds the Fen Widow and a rising-water hazard.
 - Six new secrets (secret_12..secret_17) add to the epilogue text.
+
+## Stage 12 - Frostfall Shelf
+- The Frostfall Shelf is a high frozen coastline east of the shore.
+- Hearthstone village endures on the frozen ground.
+- The Icebound Vault dungeon holds the Hoarfrost Chorister and cracking-ice floors.
+- Six new secrets (secret_18..secret_23) add to the epilogue text.

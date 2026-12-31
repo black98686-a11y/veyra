@@ -19,7 +19,13 @@ var fragments: Dictionary = {
 	"secret_14": "Lantern-lilies bloom where sorrow sank.",
 	"secret_15": "The widow guards the drowned crown.",
 	"secret_16": "Reedwater endures on floating ground.",
-	"secret_17": "Seven lights make the night complete."
+	"secret_17": "Seven lights make the night complete.",
+	"secret_18": "The shelf remembers the frozen crown.",
+	"secret_19": "Ice cracks where the old path ran.",
+	"secret_20": "The chorister sings the crown's lament.",
+	"secret_21": "Hearthstone endures on frozen ground.",
+	"secret_22": "Eight lights make the storm complete.",
+	"secret_23": "The ice keeps what the sea forgot."
 }
 
 signal secret_collected(secret_id: String)

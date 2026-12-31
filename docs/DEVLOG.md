@@ -130,3 +130,13 @@
 - Added six secrets (secret_12..secret_17) with story fragments for epilogue.
 - Added enemy variants FenStalker and MistLurker with drop tables and respawn rules.
 - Added headless test fen_test (21 passed): loads region, village, dungeon, boss; checks quest data and secret count; checks both new fast travel points on world map. All existing tests green.
+
+## Stage 12 - Content Growth Round 3 (Frostfall Shelf) (Done)
+- Added region "The Frostfall Shelf": high frozen coastline east of the map, blue ice cliffs, frozen waterfall, snow drifts, half-sunk ice-breaker wreck, thin cracking ice. Biome 7, weather weight, terrain patch (FROSTFALL_CENTER/HEIGHT/RADIUS), safe path from the Glass Fen.
+- Added village "Hearthstone" with five NPCs (Warden Frost, Smith Ice shop keeper, Herbalist Snow, Fisher Aurora, Elder Glacier) with longer branching dialogue, plus a fast travel point that unlocks on first arrival.
+- Added four side quests: side_frost_ice, side_frost_herb, side_frost_fish, side_frost_choice (solvable two ways: free the trapped fisher or take the ice shard, recorded in save data via quest_branches).
+- Added dungeon "The Icebound Vault": four rooms (Entrance, IceChamber, CrackingFloor, BossRoom), cracking-ice floors, falling-icicle hazard, cold loot table.
+- Added boss "The Hoarfrost Chorister": three phases, stagger window, unique drop frost_crown, music cue from existing boss track.
+- Added six secrets (secret_18..secret_23) with story fragments feeding epilogue bonus.
+- Added enemy variants FrostCrawler and IceWisp with drop tables and respawn rules.
+- Closed gaps: new enemy and boss scenes inherit audio hooks via base classes; save and fast travel checked in all three new regions. Added round3_test (26 passed): region, village, dungeon, boss, quest data, secret count, fast travel on world map, save/load round trip with all three regions unlocked. All existing tests green (script_check 103, smoke 52, ui 38, secrets 48, ashfall 16, fen 21, quest 5, dungeon_load 4, boss 6).
