@@ -37,7 +37,13 @@ var fragments: Dictionary = {
 	"secret_32": "The herald guards the storm crown.",
 	"secret_33": "Windcall endures on open ground.",
 	"secret_34": "Ten lights make the storm complete.",
-	"secret_35": "The cathedral keeps the lightning's name."
+	"secret_35": "The cathedral keeps the lightning's name.",
+	"secret_36": "The spire rises from the drowned deep.",
+	"secret_37": "Four beacons light the crown's path.",
+	"secret_38": "The warden guards the sunken throne.",
+	"secret_39": "Tide pools hold the spire's memory.",
+	"secret_40": "The crown waits for the bearer's light.",
+	"secret_41": "Eleven lights make the dawn complete."
 }
 
 signal secret_collected(secret_id: String)
