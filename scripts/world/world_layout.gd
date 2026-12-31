@@ -84,10 +84,11 @@ const THUNDER_PATH: Array[Vector2] = [
 	Vector2(-120.0, -120.0),
 ]
 
-## Sunken Crown Spire: a drowned spire rising from the sea.
-const SPIRE_CENTER: Vector2 = Vector2(0.0, 0.0)
-const SPIRE_HEIGHT: float = 20.0
+## Drowned spire rising from the sea: "The Sunken Crown Spire".
+const SPIRE_CENTER: Vector2 = Vector2(0.0, -170.0)
+const SPIRE_HEIGHT: float = 18.0
 const SPIRE_RADIUS: float = 30.0
+const CROWN_CENTER: Vector2 = Vector2(0.0, -160.0)
 
 ## Safe path from the spawn area into the Glass Fen.
 const GLASSFEN_PATH: Array[Vector2] = [
@@ -199,6 +200,11 @@ static func height_at(x: float, z: float) -> float:
 	var tt: float = 1.0 - smoothstep(THUNDER_RADIUS, THUNDER_RADIUS + 16.0, dt)
 	h = lerpf(h, THUNDER_HEIGHT, tt)
 
+	# Sunken Crown Spire plateau.
+	var dsp: float = Vector2(x, z).distance_to(SPIRE_CENTER)
+	var tsp: float = 1.0 - smoothstep(SPIRE_RADIUS, SPIRE_RADIUS + 16.0, dsp)
+	h = lerpf(h, SPIRE_HEIGHT, tsp)
+
 	return h
 
 
@@ -251,11 +257,13 @@ static func forest_density(x: float, z: float) -> float:
 	return _noise_forest.get_noise_2d(x, z)
 
 
-## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken spire.
+## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken crown spire.
 static func biome_at(x: float, z: float) -> int:
 	_ensure_noise()
 	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
 	var r: float = Vector2(x, z).length()
+	if z < -150.0:
+		return 10
 	if z < -80.0 and x < -80.0:
 		return 9
 	if z < -80.0:
@@ -290,5 +298,5 @@ static func biome_height_mod(biome: int) -> float:
 		7: return 2.0
 		8: return -1.0
 		9: return 1.0
-		10: return 5.0
+		10: return 2.0
 		_: return 0.0
