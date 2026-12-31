@@ -14,7 +14,8 @@ var completed_quests: Array[String] = []
 var journal: Array[String] = []
 var faction_standing: Dictionary = {"crown": 0, "shore": 0}
 var player_coins: int = 0
-var crafting_materials: Dictionary = {"iron": 0, "herb": 0}
+var crafting_materials: Dictionary = {"iron": 0, "herb": 0, "pearl": 0, "relic": 0, "tideglass": 0}
+var lantern_fuel: float = 0.0
 
 func _ready() -> void:
 	_load_quests()
@@ -138,10 +139,22 @@ func load_data(data: Dictionary) -> void:
 	if data.has("materials"):
 		crafting_materials = data["materials"]
 
+func give_loot(items: Array) -> void:
+	for it in items:
+		match it:
+			"coins":
+				player_coins += 10
+			"lantern_fuel":
+				lantern_fuel += 5.0
+			_:
+				if crafting_materials.has(it):
+					crafting_materials[it] += 1
+
 func reset() -> void:
 	active_quests.clear()
 	completed_quests.clear()
 	journal.clear()
 	faction_standing = {"crown": 0, "shore": 0}
 	player_coins = 0
-	crafting_materials = {"iron": 0, "herb": 0}
+	crafting_materials = {"iron": 0, "herb": 0, "pearl": 0, "relic": 0, "tideglass": 0}
+	lantern_fuel = 0.0

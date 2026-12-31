@@ -82,7 +82,6 @@ func _ready() -> void:
 	model = get_node_or_null(model_path) as Node3D
 	lantern_light = get_node_or_null(lantern_light_path) as OmniLight3D
 	add_to_group("player")
-	# Setup AnimationTree
 	anim = model.get_node_or_null("AnimationPlayer") as AnimationPlayer
 	if anim != null:
 		anim_tree = AnimationTree.new()
@@ -206,33 +205,28 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, target_velocity.x, accel * delta)
 			velocity.z = move_toward(velocity.z, target_velocity.z, accel * delta)
 
-		# Stamina
 		if sprinting and direction.length() > 0.1:
 			stamina = maxf(stamina - STAMINA_DRAIN * delta, 0.0)
 		else:
 			stamina = minf(stamina + STAMINA_REGEN * delta, MAX_STAMINA)
 
-		# Step-up
 		if is_on_floor() and direction.length() > 0.1:
 			var step_check := _try_step_up(direction, delta)
 			if step_check:
 				pass
 
-	_update_visual(delta, direction, sprinting if not is_dodging else false, is_on_floor())
+		_update_visual(delta, direction, sprinting if not is_dodging else false, is_on_floor())
 
-	# Coyote time
 	if is_on_floor():
 		_coyote = 0.12
 	else:
 		_coyote = maxf(_coyote - delta, 0.0)
 
-	# Jump buffer
 	if Input.is_action_just_pressed(&"jump"):
 		_jump_buffer = 0.12
 	else:
 		_jump_buffer = maxf(_jump_buffer - delta, 0.0)
 
-	# Jump
 	if _jump_buffer > 0.0 and (_coyote > 0.0 or is_on_floor()):
 		velocity.y = JUMP_VELOCITY
 		_jump_buffer = 0.0
@@ -242,12 +236,10 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	# Lantern swing
 	_lantern_swing += delta * (8.0 if direction.length() > 0.1 else 3.0)
 	if lantern_pivot != null:
 		lantern_pivot.rotation.z = sin(_lantern_swing) * 0.06
 
-	# Fall reset
 	if global_position.y < FALL_RESET_Y:
 		global_position = spawn_position
 		velocity = Vector3.ZERO
@@ -321,7 +313,6 @@ func _anim_name(base_name: String) -> String:
 
 
 func _try_step_up(direction: Vector3, _delta: float) -> bool:
-	# Simple step-up: check if there's a small ledge ahead.
 	var space := get_world_3d().direct_space_state
 	if space == null:
 		return false
@@ -345,7 +336,6 @@ func set_lantern_for_night(night_factor: float) -> void:
 
 
 func _deal_damage(amount: float) -> void:
-	# Simple: damage enemies in front within 2 m.
 	var space := get_world_3d().direct_space_state
 	if space == null:
 		return
@@ -357,26 +347,22 @@ func _deal_damage(amount: float) -> void:
 		var collider = result.collider
 		if collider != null and collider.has_method("take_damage"):
 			collider.take_damage(amount, self)
-	# Hit stop
 	_hit_stop_timer = 0.06
 	Engine.time_scale = 0.1
 
 
 func _spawn_flameburst() -> void:
-	# Spawn a simple projectile (sphere) that travels forward.
 	var proj := MeshInstance3D.new()
 	var sphere := SphereMesh.new()
 	sphere.radius = 0.3
 	proj.mesh = sphere
 	proj.global_position = global_position + Vector3(0, 1.2, 0) - (visual.global_transform.basis.z if visual != null else Vector3.FORWARD) * 1.0
 	get_tree().current_scene.add_child(proj)
-	# Add a small light
 	var light := OmniLight3D.new()
 	light.light_color = Color(1.0, 0.6, 0.2)
 	light.light_energy = 3.0
 	light.omni_range = 8.0
 	proj.add_child(light)
-	# Move it forward over time via a tween
 	var tween := create_tween()
 	var forward := -(visual.global_transform.basis.z if visual != null else Vector3.FORWARD)
 	tween.tween_property(proj, "global_position", proj.global_position + forward * 15.0, 0.6)
@@ -394,7 +380,6 @@ func take_damage(amount: float, _source: Node = null) -> void:
 
 
 func _die() -> void:
-	# Respawn at last kindled beacon or spawn point
 	health = MAX_HEALTH
 	lantern_charge = 100.0
 	global_position = spawn_position
