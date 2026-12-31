@@ -1,46 +1,9 @@
-# Veyra Roadmap
-
-## Stage 0 - Setup
-- [x] Project structure
-- [x] Terrain streamer
-- [x] Day/night cycle
-- [x] Beacon system
-- [x] Player controller
-- [x] Camera rig
-- [x] HUD
-- [x] Smoke tests
-
-## Stage 1 - Polish
-- [x] Player transforms fixed
-- [x] Test level ordering fixed
-- [x] Terrain streamer rewrite
-- [x] Weather system wired
-- [x] World map wired
-- [x] Compass added
-- [x] All headless checks green
-
-## Stage 2 - World (Done)
-- [x] Terrain streaming (real chunked)
-- [x] Weather cycle visible
-- [x] Day/night sky runs
-- [x] 5 beacons
-- [x] 3 villages with wells
-- [x] World map real
-- [x] Compass real
-- [x] Fast travel at kindled beacons
-- [x] Docks, bridges, boats
-
-## Stage 3 - Combat (Done)
-- [x] Melee combat
-- [x] Flameburst
-- [x] 3 enemy types
-- [x] Health, damage, death, respawn
-- [x] Loot drops
-
-## Stage 4 - NPCs, Dialogue, Quests (Done)
-- [x] 12 NPCs
-- [x] Dialogue system
-- [x] 10 quests
-- [x] Story beats
-- [x] Faction choice
-- [x] Quest/dialogue tests
+## Stage 5 - Drowned Kingdom Depths (Done)
+- [x] Sea cave dungeon
+- [x] Sunken ruin dungeon
+- [x] Bosses (Tide Caller, Crown Warden, 5 guardians)
+- [x] Drop tables + rarity
+- [x] Dungeon chests
+- [x] New materials (pearl, relic, tideglass)
+- [x] Beacon ritual
+- [x] Dungeon/boss/loot tests
