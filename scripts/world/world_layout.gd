@@ -127,3 +127,113 @@ static var _noise_detail: FastNoiseLite
 static var _noise_forest: FastNoiseLite
 
 
+static func _ensure_noise() -> void:
+	if _noise_hills != null:
+		return
+	_noise_hills = FastNoiseLite.new()
+	_noise_hills.seed = 7031
+	_noise_hills.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	_noise_hills.frequency = 0.0085
+	_noise_hills.fractal_octaves = 4
+	_noise_hills.fractal_gain = 0.48
+
+	_noise_detail = FastNoiseLite.new()
+	_noise_detail.seed = 912
+	_noise_detail.noise_type = FastNoiseLite.TYPE_SIMPLEX
+	_noise_detail.frequency = 0.045
+	_noise_detail.fractal_octaves = 2
+
+	_noise_forest = FastNoiseLite.new()
+	_noise_forest.seed = 4421
+	_noise_forest.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	_noise_forest.frequency = 0.016
+	_noise_forest.fractal_octaves = 2
+
+
+## Terrain height in metres at world position (x, z). Pure and deterministic.
+static func height_at(x: float, z: float) -> float:
+	_ensure_noise()
+	var r: float = Vector2(x, z).length()
+	var mask: float = 1.0 - smoothstep(76.0, 104.0, r)
+	var base: float = 3.9 + _noise_hills.get_noise_2d(x, z) * 3.4 + _noise_detail.get_noise_2d(x, z) * 0.65
+	var h: float = lerpf(-5.5, base, mask)
+
+	# Broad shoulder under the beacon, then a flat plateau on top.
+	var db: float = Vector2(x, z).distance_to(BEACON_POS)
+	h += 9.0 * exp(-(db * db) / (2.0 * 19.0 * 19.0)) * mask
+	var tb: float = 1.0 - smoothstep(BEACON_PLATEAU_RADIUS, BEACON_PLATEAU_RADIUS + 16.0, db)
+	h = lerpf(h, BEACON_HEIGHT, tb)
+
+	# Village terrace.
+	var dv: float = Vector2(x, z).distance_to(VILLAGE_CENTER)
+	var tv: float = 1.0 - smoothstep(VILLAGE_RADIUS, VILLAGE_RADIUS + 13.0, dv)
+	h = lerpf(h, VILLAGE_HEIGHT, tv)
+
+	# Spawn rise.
+	var ds: float = Vector2(x, z).distance_to(SPAWN_POS)
+	var ts: float = 1.0 - smoothstep(5.0, 16.0, ds)
+	h = lerpf(h, SPAWN_HEIGHT, ts)
+
+	# Ashfall highland plateau.
+	var da: float = Vector2(x, z).distance_to(ASHFALL_CENTER)
+	var ta: float = 1.0 - smoothstep(ASHFALL_RADIUS, ASHFALL_RADIUS + 16.0, da)
+	h = lerpf(h, ASHFALL_HEIGHT, ta)
+
+	# Glass Fen shallow marsh.
+	var dg: float = Vector2(x, z).distance_to(GLASSFEN_CENTER)
+	var tg: float = 1.0 - smoothstep(GLASSFEN_RADIUS, GLASSFEN_RADIUS + 16.0, dg)
+	h = lerpf(h, GLASSFEN_HEIGHT, tg)
+
+	# Frostfall high shelf.
+	var df: float = Vector2(x, z).distance_to(FROSTFALL_CENTER)
+	var tf: float = 1.0 - smoothstep(FROSTFALL_RADIUS, FROSTFALL_RADIUS + 16.0, df)
+	h = lerpf(h, FROSTFALL_HEIGHT, tf)
+
+	# Drowned Market half-sunk district.
+	var dd: float = Vector2(x, z).distance_to(DROWNED_CENTER)
+	var td: float = 1.0 - smoothstep(DROWNED_RADIUS, DROWNED_RADIUS + 16.0, dd)
+	h = lerpf(h, DROWNED_HEIGHT, td)
+
+	# Thunder Steppe high plateau.
+	var dt: float = Vector2(x, z).distance_to(THUNDER_CENTER)
+	var tt: float = 1.0 - smoothstep(THUNDER_RADIUS, THUNDER_RADIUS + 16.0, dt)
+	h = lerpf(h, THUNDER_HEIGHT, tt)
+
+	return h
+
+
+static func height_v(p: Vector2) -> float:
+	return height_at(p.x, p.y)
+
+
+## Signed distance from (x, z) to the trail polyline.
+static func trail_distance(x: float, z: float) -> float:
+	var p := Vector2(x, z)
+	var best: float = 1.0e9
+	for i in range(TRAIL.size() - 1):
+		var a: Vector2 = TRAIL[i]
+		var b: Vector2 = TRAIL[i + 1]
+		var ab: Vector2 = b - a
+		var t: float = clampf((p - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
+		best = minf(best, p.distance_to(a + ab * t))
+	return best
+
+
+## 0..1: how much the ground at (x, z) is packed dirt (trail + village plaza).
+static func dirt_weight(x: float, z: float) -> float:
+	var trail: float = 1.0 - smoothstep(1.5, 3.0, trail_distance(x, z))
+	var plaza: float = 1.0 - smoothstep(7.0, 12.0, Vector2(x, z).distance_to(VILLAGE_CENTER))
+	return clampf(maxf(trail, plaza), 0.0, 1.0)
+
+
+## Numeric slope (0 = flat, 1 = vertical) at (x, z).
+static func slope_at(x: float, z: float) -> float:
+	var e: float = 0.75
+	var dx: float = height_at(x + e, z) - height_at(x - e, z)
+	var dz: float = height_at(x, z + e) - height_at(x, z - e)
+	var n := Vector3(-dx, 2.0 * e, -dz).normalized()
+	return 1.0 - n.y
+
+
+## Ground position for the player at the spawn rise.
+static func spawn_point() -> Vector3:
