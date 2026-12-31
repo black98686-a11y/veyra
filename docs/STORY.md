@@ -57,3 +57,16 @@ Long ago the Sunken Crown ruled the shore. Five beacons held back the fog. When 
 14. **Smith Cinder** - Shop Keeper. Sells ember-forged gear and fuel in exchange for ash glass.
 15. **Herbalist Ember** - Herbalist. Studies fire-resistant herbs that grow on the burnt highland.
 16. **Elder Hearth** - Elder. Keeps the memory of the watchtower before it fell.
+
+### Village 5 (Reedwater, Glass Fen)
+17. **Warden Reed** - Village Warden. Guards the mist bridges and reed line.
+18. **Lily Keeper** - Shop Keeper. Sells fuel and lily extract.
+19. **Fen Herbalist** - Herbalist. Knows fenwort and bogshade.
+20. **Mist Fisher** - Fisher. Warns of the Fen Widow.
+21. **Elder Reed** - Elder. Keeps the memory of the drowned crown.
+
+## Stage 11 - Glass Fen
+- The Glass Fen is a marsh of mirror water south of the shore.
+- Reedwater village sits on floating ground among the reeds.
+- The Mirror Hollow dungeon holds the Fen Widow and a rising-water hazard.
+- Six new secrets (secret_12..secret_17) add to the epilogue text.

@@ -119,3 +119,14 @@
 - Added six secrets (secret_6..secret_11) with story fragments feeding epilogue bonus.
 - Added enemy types AshCrawler and EmberWisp with drop tables and respawn rules.
 - Added headless test ashfall_test (16 passed); all existing tests green (script_check 89, smoke 52, ui 38, secrets 24).
+
+## Stage 11 - Content Growth Round 2 (Glass Fen) (Done)
+- Closed Ashfall gap: Ashfall Reach + Cinderhold placed in scenes/world/main_world.tscn via tools/build_scenes.gd (regenerated), runtime ensure in main_world.gd; Cinderhold fast travel point on world map UI; walk-in from nearest old region via safe path.
+- Added region "The Glass Fen": marsh of shallow mirror water, reed beds, floating lantern-lilies, thin mist bridges, south of map. Biome 6, weather weight, terrain patch (GLASSFEN_CENTER/GLASSFEN_HEIGHT/GLASSFEN_RADIUS), safe path. WorldLayout constants added.
+- Added village "Reedwater" with five NPCs (Warden Reed, Lily Keeper shop, Fen Herbalist, Mist Fisher, Elder Reed) with longer dialogue trees; fast travel point unlocks on first arrival.
+- Added five quests: main_fen (main-adjacent) + side_lily, side_fen_herb, side_fen_fish, side_fen_faction (faction-dependent).
+- Added dungeon "The Mirror Hollow": four rooms (Entrance, MirrorChamber, RisingWater, BossRoom), rising-water hazard, lily loot table.
+- Added boss "The Fen Widow": three phases, stagger window, unique drop fen_crown, music cue from existing boss track.
+- Added six secrets (secret_12..secret_17) with story fragments for epilogue.
+- Added enemy variants FenStalker and MistLurker with drop tables and respawn rules.
+- Added headless test fen_test (21 passed): loads region, village, dungeon, boss; checks quest data and secret count; checks both new fast travel points on world map. All existing tests green.

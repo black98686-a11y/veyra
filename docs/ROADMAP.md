@@ -104,3 +104,14 @@
 - [ ] New quests, bosses and secrets
 - [ ] Expanded dialogue and NPC content
 - [ ] Content rounds until March
+
+## Stage 11 - Content Growth Round 2 (Done)
+- [x] Close Ashfall gap (main_world placement, fast travel UI, walk-in path)
+- [x] Glass Fen region (biome, weather, terrain, safe path)
+- [x] Reedwater village (5 NPCs, shop, fast travel)
+- [x] 5 quests (main_fen + 4 side, one faction-dependent)
+- [x] Mirror Hollow dungeon (4 rooms, rising water, lily loot)
+- [x] Fen Widow boss (3 phases, stagger, unique drop, music cue)
+- [x] 6 secrets (secret_12..secret_17)
+- [x] 2 marsh enemy variants
+- [x] fen_test (21 passed); all existing tests green
