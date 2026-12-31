@@ -124,6 +124,10 @@ func _apply() -> void:
 		env.background_energy_multiplier = lerpf(0.75, 1.0, day)
 		env.tonemap_exposure = lerpf(1.08, 1.0, day)
 
+	if stars_material == null:
+		var stars_node := get_node_or_null(stars_path) as GeometryInstance3D
+		if stars_node != null:
+			stars_material = stars_node.material_override as ShaderMaterial
 	if stars_material != null:
 		stars_material.set_shader_parameter("star_opacity", pow(night_factor, 1.6))
 
