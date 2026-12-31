@@ -279,3 +279,10 @@ static func biome_height_mod(biome: int) -> float:
 		1: return 1.2
 		2: return 3.5
 		3: return -0.5
+		4: return -2.0
+		5: return 4.0
+		6: return -0.5
+		7: return 2.0
+		8: return -1.0
+		9: return 1.0
+		_: return 0.0
