@@ -1,5 +1,5 @@
 extends Node
-## Five hidden collectibles, one per beacon.
+## Hidden collectibles with story fragments, one per beacon and region.
 
 var collected: Array[String] = []
 var fragments: Dictionary = {
@@ -11,7 +11,7 @@ var fragments: Dictionary = {
 	"secret_6": "Ash falls where the crown once burned.",
 	"secret_7": "The watchtower fell, but its log remains.",
 	"secret_8": "Ember glass remembers the old fire.",
-	"secret_9": "The warden's line guards the hohgland still.",
+	"secret_9": "The warden's line guards the highland still.",
 	"secret_10": "Cinderhold rose from the ash of the crown.",
 	"secret_11": "Six lights make the dawn complete.",
 	"secret_12": "The fen mirrors the crown's lost light.",
@@ -53,7 +53,13 @@ var fragments: Dictionary = {
 	"secret_48": "The deep glass remembers every drowned name.",
 	"secret_49": "The last warden guards the final crown.",
 	"secret_50": "Glass breaks, but the light endures.",
-	"secret_51": "The epilogue is written in light."
+	"secret_51": "The epilogue is written in light.",
+	"secret_52": "The orchard drowned, but its lantern fruit still glows.",
+	"secret_53": "The Keeper walks the flooded rows and counts the trees.",
+	"secret_54": "Every lantern fruit holds a small dawn.",
+	"secret_55": "The roots remember the crown's first light.",
+	"secret_56": "Fruitmere endures where the water rises.",
+	"secret_57": "Fourteen lights make the orchard complete."
 }
 
 signal secret_collected(secret_id: String)
