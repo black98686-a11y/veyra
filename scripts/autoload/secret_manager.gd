@@ -43,7 +43,13 @@ var fragments: Dictionary = {
 	"secret_38": "The warden guards the drowned crown.",
 	"secret_39": "Spire camp endures on broken stone.",
 	"secret_40": "Twelve lights make the spire complete.",
-	"secret_41": "The crown surfaces when all lights burn."
+	"secret_41": "The crown surfaces when all lights burn.",
+	"secret_42": "Lantern Rest endures where the spire meets the sea.",
+	"secret_43": "The deep remembers every drowned name.",
+	"secret_44": "Beacon light reaches the deepest water.",
+	"secret_45": "The warden's line guards the spire still.",
+	"secret_46": "Thirteen lights make the crown complete.",
+	"secret_47": "The spire keeps what the sea forgot."
 }
 
 signal secret_collected(secret_id: String)
