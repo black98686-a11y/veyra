@@ -379,42 +379,10 @@ func _build_world() -> Array[String]:
 
 
 func _build_stars() -> MeshInstance3D:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 99
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var count: int = 400
-	var tints: Array[Color] = []
-	for i in count:
-		var dir := Vector3(rng.randf_range(-1.0, 1.0), rng.randf_range(0.2, 1.0), rng.randf_range(-1.0, 1.0)).normalized()
-		var center := dir * 300.0
-		var right := Vector3.UP.cross(dir)
-		if right.length() < 0.01:
-			right = Vector3.RIGHT
-		var up := right.cross(dir).normalized()
-		var size: float = rng.randf_range(0.9, 1.8) * (1.9 if rng.randf() < 0.07 else 1.0)
-		var bright: float = rng.randf_range(0.55, 1.0)
-		var tint := Color(0.8 + 0.2 * rng.randf(), 0.86 + 0.1 * rng.randf(), 1.0, bright)
-		tints.append(tint)
-		for k in 4:
-			st.set_color(tint)
-			st.set_uv(Vector2.ZERO)
-			var corners := [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]
-			st.add_vertex(center + right * corners[k].x * size + up * corners[k].y * size)
-	for i in count:
-		for idx in [0, 2, 1, 0, 3, 2]:
-			st.add_index(i * 4 + idx)
-	var mesh: ArrayMesh = st.commit()
-
-	var stars_mat := ShaderMaterial.new()
-	stars_mat.shader = load("res://assets/shaders/starfield.gdshader")
-	stars_mat.set_shader_parameter("star_opacity", 0.0)
-
+	# The star dome mesh is built at runtime by starfield.gd so the scene file stays small.
 	var stars := MeshInstance3D.new()
 	stars.name = "Stars"
-	stars.mesh = mesh
-	stars.material_override = stars_mat
-	stars.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	stars.set_script(load("res://scripts/world/starfield.gd"))
 	return stars
 
 
