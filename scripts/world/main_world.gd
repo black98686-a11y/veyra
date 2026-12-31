@@ -87,8 +87,8 @@ func _setup_gameplay() -> void:
 	world_map = WorldMapPanel.new()
 	world_map.player = player
 	world_map.beacons = beacons
-	world_map.villages = [WorldLayout.VILLAGE_CENTER, WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE3_CENTER, WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER]
-	world_map.fast_travel_points = [WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER]
+	world_map.villages = [WorldLayout.VILLAGE_CENTER, WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE3_CENTER, WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER]
+	world_map.fast_travel_points = [WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER]
 	world_map.fast_travel_callback = fast_travel_to_beacon
 	if hud != null:
 		hud.add_child(world_map)
@@ -221,6 +221,8 @@ func _ensure_region_nodes() -> void:
 		{"name": "Reedwater", "script": "res://scripts/world/reedwater.gd", "center": WorldLayout.REEDWATER_CENTER},
 		{"name": "FrostfallShelf", "script": "res://scripts/world/frostfall_shelf.gd", "center": WorldLayout.FROSTFALL_CENTER},
 		{"name": "Hearthstone", "script": "res://scripts/world/hearthstone.gd", "center": WorldLayout.HEARTHSTONE_CENTER},
+		{"name": "DrownedMarket", "script": "res://scripts/world/drowned_market.gd", "center": WorldLayout.DROWNED_CENTER},
+		{"name": "Saltgate", "script": "res://scripts/world/saltgate.gd", "center": WorldLayout.SALTGATE_CENTER},
 	]
 	for spec in specs:
 		if get_node_or_null(spec["name"]) != null:

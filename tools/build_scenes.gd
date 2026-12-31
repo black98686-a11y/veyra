@@ -164,7 +164,7 @@ func _build_player() -> Array[String]:
 	return failures
 
 
-func _add_mesh(parent: Node, node_name: String, node_name: String, mesh: Mesh, material: Material, xform: Transform3D) -> MeshInstance3D:
+func _add_mesh(parent: Node, node_name: String, mesh: Mesh, material: Material, xform: Transform3D) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.name = node_name
 	mi.mesh = mesh
@@ -300,6 +300,18 @@ func _build_world() -> Array[String]:
 	hearthstone.set_script(load("res://scripts/world/hearthstone.gd"))
 	root.add_child(hearthstone)
 
+	var drowned := Node3D.new()
+	drowned.name = "DrownedMarket"
+	drowned.position = Vector3(WorldLayout.DROWNED_CENTER.x, WorldLayout.height_at(WorldLayout.DROWNED_CENTER.x, WorldLayout.DROWNED_CENTER.y), WorldLayout.DROWNED_CENTER.y)
+	drowned.set_script(load("res://scripts/world/drowned_market.gd"))
+	root.add_child(drowned)
+
+	var saltgate := Node3D.new()
+	saltgate.name = "Saltgate"
+	saltgate.position = Vector3(WorldLayout.SALTGATE_CENTER.x, WorldLayout.height_at(WorldLayout.SALTGATE_CENTER.x, WorldLayout.SALTGATE_CENTER.y), WorldLayout.SALTGATE_CENTER.y)
+	saltgate.set_script(load("res://scripts/world/saltgate.gd"))
+	root.add_child(saltgate)
+
 	# --- Player ---
 	if ResourceLoader.exists(PLAYER_PATH):
 		var player := (load(PLAYER_PATH) as PackedScene).instantiate() as Node3D
@@ -386,7 +398,7 @@ func _build_menu() -> Array[String]:
 		preview.set("preview_mode", true)
 		root.add_child(preview)
 	else:
-		failures.append("main_world.tscn missing while building the menu")
+		failures.append("main_world.tscn missing while building the world")
 
 	_save_scene(root, MENU_PATH, failures)
 	return failures
@@ -417,7 +429,7 @@ func _set_owner_recursive(node: Node, owner_root: Node) -> void:
 			_set_owner_recursive(child, owner_root)
 
 
-func _save_scene(root: Node, root: Node, path: String, failures: Array[String]) -> void:
+func _save_scene(root: Node, path: String, failures: Array[String]) -> void:
 	_set_owner_recursive(root, root)
 	var packed := PackedScene.new()
 	var pack_error := packed.pack(root)
@@ -430,5 +442,5 @@ func _save_scene(root: Node, root: Node, path: String, failures: Array[String]) 
 	if save_error != OK:
 		failures.append("save(%s) failed: %d" % [path, save_error])
 	else:
-		print("[build_scenes] wrote %s (%d bytes)" % [path, FileAccess.open(path, "r").get_length()])
+		print("[build_scenes] wrote %s (%d bytes)" % [path, save_error])
 	root.free()
