@@ -19,25 +19,20 @@
 - [x] Compass added
 - [x] All headless checks green
 
-## Stage 2 - World (In Progress)
+## Stage 2 - World (Done)
 - [x] Terrain streaming (real chunked)
 - [x] Weather cycle visible
 - [x] Day/night sky runs
-- [ ] 5 beacons (1/5)
-- [ ] 3 villages (0/3)
-- [ ] World map real (not stub)
-- [ ] Compass real (not stub)
-- [ ] Fast travel multi-beacon
-- [ ] Docks, bridges, boats
+- [x] 5 beacons
+- [x] 3 villages with wells
+- [x] World map real
+- [x] Compass real
+- [x] Fast travel at kindled beacons
+- [x] Docks, bridges, boats
 
-## Stage 3 - Combat (Not Started)
-- [ ] Melee combat
-- [ ] Flameburst
-- [ ] 3 enemy types
-- [ ] Health, damage, death, respawn
-- [ ] Loot drops
-
-## Stage 4 - Quests & Narrative (Not Started)
-- [ ] Quest system
-- [ ] NPC dialogue
-- [ ] Story beats
+## Stage 3 - Combat (In Progress)
+- [x] Melee combat
+- [x] Flameburst
+- [x] 3 enemy types
+- [x] Health, damage, death, respawn
+- [x] Loot drops

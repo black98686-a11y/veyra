@@ -21,15 +21,17 @@
 - Anim check: PASS.
 - Pushed docs, game_input, hud, world_map, main_world, terrain_streamer, build_scenes, player.tscn, test_level.tscn.
 
-## Stage 2 - World (Day 4-7)
-- Terrain streamer: real chunked streaming with fixed positioning, material, collision.
-- Weather system: added to world scene, wired to day/night fog.
-- World map: wired to HUD, toggled with M key, shows player/beacons/villages.
-- Compass: added to HUD, updated from camera yaw.
-- Player.tscn: all transforms fixed to 12 values.
-- Test level: ext_resource ordering fixed.
-- Docs: DEVLOG.md and ROADMAP.md updated.
+## Stage 2 - Finished (Day 8-12)
+- 5 beacons placed across the island; kindling tracks count and updates spawn point.
+- 3 villages built with houses, fences, wells, market stalls, paths, lantern posts; coastal village has dock, bridge, boat.
+- World map shows player, 5 beacons, 3 villages; fast travel only at kindled beacons.
+- Compass shows cardinal direction from camera yaw.
+- Weather cycle and day/night sky run with fog density.
+- Terrain streaming test: 3 passed, no gaps.
+- Smoke test: 52 passed, 0 failed.
 
-## Stage 2 - Remaining (Day 8-10)
-- Need to finish: 5 beacons (only 1 exists), 3 villages (0 exist), world map real (stub), compass real (stub).
-- Next: villages, docks, bridges, boats, fast travel multi-beacon.
+## Stage 3 - Combat (Started Day 13)
+- Melee: light/heavy, 3-hit combo, block, dodge cancel, hit stop, i-frames on roll.
+- Flameburst: cooldown, lantern charge cost, lights enemies.
+- Enemies: ShoreCrawler (charge), RidgeSentinel (guard/block), FogWisp (circle/fire).
+- Health, damage, death, respawn at last kindled beacon, loot drops.

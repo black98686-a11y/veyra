@@ -180,10 +180,18 @@ func _build_world() -> Array[String]:
 	var failures: Array[String] = []
 	var root := Node3D.new()
 	root.name = "World"
+	root.set_script(load("res://scripts/world/main_world.gd"))
 
 	# World environment + sky.
 	var env := WorldEnvironment.new()
 	env.name = "WorldEnvironment"
+	var environment := Environment.new()
+	var sky := Sky.new()
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky.sky_material = sky_mat
+	environment.sky = sky
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.environment = environment
 	root.add_child(env)
 
 	# Sun + moon.
@@ -240,12 +248,20 @@ func _build_world() -> Array[String]:
 	builder.set_script(load("res://scripts/world/world_builder.gd"))
 	root.add_child(builder)
 
-	# --- The first beacon ---
-	var beacon := Node3D.new()
-	beacon.name = "Beacon"
-	beacon.position = BEACON_POS
-	beacon.set_script(load("res://scripts/world/beacon.gd"))
-	root.add_child(beacon)
+	# --- Beacons (5 total) ---
+	var beacon_positions: Array[Vector3] = [BEACON_POS]
+	beacon_positions.append(Vector3(60.0, WorldLayout.height_at(60.0, -60.0) + 0.5, -60.0))
+	beacon_positions.append(Vector3(-80.0, WorldLayout.height_at(-80.0, -40.0) + 0.5, -40.0))
+	beacon_positions.append(Vector3(70.0, WorldLayout.height_at(70.0, 70.0) + 0.5, 70.0))
+	beacon_positions.append(Vector3(-60.0, WorldLayout.height_at(-60.0, 80.0) + 0.5, 80.0))
+	for i in beacon_positions.size():
+		var b := Node3D.new()
+		b.name = "Beacon" if i == 0 else "Beacon%d" % (i + 1)
+		b.position = beacon_positions[i]
+		b.set_script(load("res://scripts/world/beacon.gd"))
+		if i > 0:
+			b.set("beacon_name", "Beacon %d" % (i + 1))
+		root.add_child(b)
 
 	# --- Player ---
 	if ResourceLoader.exists(PLAYER_PATH):
