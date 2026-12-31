@@ -180,3 +180,102 @@ static func height_at(x: float, z: float) -> float:
 	h = lerpf(h, GLASSFEN_HEIGHT, tg)
 
 	# Frostfall high shelf.
+	var df: float = Vector2(x, z).distance_to(FROSTFALL_CENTER)
+	var tf: float = 1.0 - smoothstep(FROSTFALL_RADIUS, FROSTFALL_RADIUS + 16.0, df)
+	h = lerpf(h, FROSTFALL_HEIGHT, tf)
+
+	# Drowned Market half-sunk district.
+	var dd: float = Vector2(x, z).distance_to(DROWNED_CENTER)
+	var td: float = 1.0 - smoothstep(DROWNED_RADIUS, DROWNED_RADIUS + 16.0, dd)
+	h = lerpf(h, DROWNED_HEIGHT, td)
+
+	# Thunder Steppe high plateau.
+	var dt: float = Vector2(x, z).distance_to(THUNDER_CENTER)
+	var tt: float = 1.0 - smoothstep(THUNDER_RADIUS, THUNDER_RADIUS + 16.0, dt)
+	h = lerpf(h, THUNDER_HEIGHT, tt)
+
+	return h
+
+
+static func height_v(p: Vector2) -> float:
+	return height_at(p.x, p.y)
+
+
+## Signed distance from (x, z) to the trail polyline.
+static func trail_distance(x: float, z: float) -> float:
+	var p := Vector2(x, z)
+	var best: float = 1.0e9
+	for i in range(TRAIL.size() - 1):
+		var a: Vector2 = TRAIL[i]
+		var b: Vector2 = TRAIL[i + 1]
+		var ab: Vector2 = b - a
+		var t: float = clampf((p - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
+		best = minf(best, p.distance_to(a + ab * t))
+	return best
+
+
+## 0..1: how much the ground at (x, z) is packed dirt (trail + village plaza).
+static func dirt_weight(x: float, z: float) -> float:
+	var trail: float = 1.0 - smoothstep(1.5, 3.0, trail_distance(x, z))
+	var plaza: float = 1.0 - smoothstep(7.0, 12.0, Vector2(x, z).distance_to(VILLAGE_CENTER))
+	return clampf(maxf(trail, plaza), 0.0, 1.0)
+
+
+## Numeric slope (0 = flat, 1 = vertical) at (x, z).
+static func slope_at(x: float, z: float) -> float:
+	var e: float = 0.75
+	var dx: float = height_at(x + e, z) - height_at(x - e, z)
+	var dz: float = height_at(x, z + e) - height_at(x, z - e)
+	var n := Vector3(-dx, 2.0 * e, -dz).normalized()
+	return 1.0 - n.y
+
+
+## Ground position for the player at the spawn rise.
+static func spawn_point() -> Vector3:
+	return Vector3(SPAWN_POS.x, height_at(SPAWN_POS.x, SPAWN_POS.y) + 0.05, SPAWN_POS.y)
+
+
+## Top of the beacon plateau.
+static func beacon_base() -> Vector3:
+	return Vector3(BEACON_POS.x, BEACON_HEIGHT, BEACON_POS.y)
+
+
+## 0..1 forest density noise (used by the scatter and the ambient audio later).
+static func forest_density(x: float, z: float) -> float:
+	_ensure_noise()
+	return _noise_forest.get_noise_2d(x, z)
+
+
+## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe.
+static func biome_at(x: float, z: float) -> int:
+	_ensure_noise()
+	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
+	var r: float = Vector2(x, z).length()
+	if z < -80.0 and x < -80.0:
+		return 9
+	if z < -80.0:
+		return 5
+	if z > 80.0:
+		return 6
+	if x > 80.0:
+		return 7
+	if x < -80.0:
+		return 8
+	if r < 60.0:
+		return 0
+	if n > 0.3:
+		return 1
+	if n < -0.3:
+		return 2
+	if r > 90.0:
+		return 4
+	return 3
+
+
+## Height modifier per biome.
+static func biome_height_mod(biome: int) -> float:
+	match biome:
+		0: return 0.0
+		1: return 1.2
+		2: return 3.5
+		3: return -0.5
