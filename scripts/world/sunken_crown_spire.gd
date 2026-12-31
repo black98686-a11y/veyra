@@ -5,7 +5,7 @@ const REGION_NAME: String = "Sunken Crown Spire"
 
 var region_name: String = REGION_NAME
 var is_unlocked: bool = false
-var safe_path: Array[Vector2] = []
+var safe_path: Array[Vector2] = WorldLayout.SPIRE_PATH.duplicate()
 var storm_timer: float = 0.0
 
 signal region_entered
