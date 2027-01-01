@@ -144,6 +144,7 @@ const OBSERVATORY_PATH: Array[Vector2] = [
 const STARFALL_RISE_CENTER: Vector2 = Vector2(-100.0, 90.0)
 const STARFALL_RISE_HEIGHT: float = 9.0
 const STARFALL_RISE_RADIUS: float = 40.0
+const MIRRORHOLD_CENTER: Vector2 = Vector2(-90.0, 100.0)
 
 ## Safe path from the Saltwind Terraces into Starfall Rise.
 const STARFALL_RISE_PATH: Array[Vector2] = [
