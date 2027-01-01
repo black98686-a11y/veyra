@@ -5,7 +5,9 @@ signal dialogue_started(npc_id: String)
 signal dialogue_line(speaker: String, text: String, choices: Array)
 signal dialogue_ended
 
+const DIALOGUE_DIR := "res://data/dialogue"
 const DIALOGUE_PATH := "res://data/dialogue.json"
+const DIALOGUE_FILE_ORDER := ["core.json", "fen.json", "frost.json", "drowned.json", "steppe.json", "spire.json", "orchard.json", "terraces.json", "observatory.json", "starfall.json"]
 
 var dialogue_data: Dictionary = {}
 var current_npc: String = ""
@@ -15,6 +17,29 @@ func _ready() -> void:
 	_load()
 
 func _load() -> void:
+	var files: Array[String] = []
+	var dir := DirAccess.open(DIALOGUE_DIR)
+	if dir != null:
+		dir.list_dir_begin()
+		var n := dir.get_next()
+		while n != "":
+			if (not dir.current_is_dir()) and n.ends_with(".json"):
+				files.append(n)
+			n = dir.get_next()
+		dir.list_dir_end()
+	if not files.is_empty():
+		var ordered: Array[String] = []
+		for wanted in DIALOGUE_FILE_ORDER:
+			if files.has(wanted):
+				ordered.append(wanted)
+				files.erase(wanted)
+		files.sort()
+		for f in files:
+			ordered.append(f)
+		for f in ordered:
+			_load_dialogue_file(DIALOGUE_DIR + "/" + f)
+		return
+	# Fallback to the single big file.
 	if not FileAccess.file_exists(DIALOGUE_PATH):
 		return
 	var file := FileAccess.open(DIALOGUE_PATH, FileAccess.READ)
@@ -27,6 +52,22 @@ func _load() -> void:
 	var data = json.data
 	if data is Dictionary:
 		dialogue_data = data
+
+
+func _load_dialogue_file(path: String) -> void:
+	if not FileAccess.file_exists(path):
+		return
+	var file := FileAccess.open(path, FileAccess.READ)
+	var text := file.get_as_text()
+	file.close()
+	var json := JSON.new()
+	if json.parse(text) != OK:
+		push_error("DialogueManager: parse error " + path)
+		return
+	var data = json.data
+	if data is Dictionary:
+		for k in data:
+			dialogue_data[k] = data[k]
 
 func start_dialogue(npc_id: String, start_node: String = "start") -> void:
 	if not dialogue_data.has(npc_id):
