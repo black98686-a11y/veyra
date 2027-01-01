@@ -74,6 +74,11 @@ func _run() -> void:
 		f.close()
 	_check(src.find("dungeon_door.tscn") != -1, "build_scenes_regions uses dungeon_door scene")
 	_check(src.find("root.add_child(_door)") != -1, "build_scenes_regions adds door nodes")
+	var door_count := 0
+	for line in src.split("\n"):
+		if "Door\"" in line or "Door'," in line:
+			door_count += 1
+	# count spec entries by dungeon scene references
 	var spec_count := 0
 	for line in src.split("\n"):
 		if "res://scenes/dungeons/" in line and ".tscn" in line:
