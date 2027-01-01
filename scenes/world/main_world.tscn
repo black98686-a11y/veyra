@@ -71,7 +71,7 @@ visible = false
 light_color = Color(0.55, 0.68, 0.98, 1)
 light_energy = 0.3
 
-[node name="DayNight" type="Node3D" parent="." unique_id=222103136]
+[node name="DayNight" type="Node3D" parent="." unique_id=222103137]
 script = ExtResource("2_16fg6")
 sun_path = NodePath("../Sun")
 moon_path = NodePath("../Moon")
@@ -179,7 +179,8 @@ script = ExtResource("21_0cp8s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 1.5, -180)
 script = ExtResource("22_6rpju")
 
-[node name="Lowfen" type="Node3D" parent="." unique_id=1791737009]
+[node name="Lowfen" type="Node3D" parent="." unique_id=648138754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 1.5, -180)
 script = ExtResource("23_ekweq")
 
 [node name="HollowChoir" type="Node3D" parent="." unique_id=887026008]
