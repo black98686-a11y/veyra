@@ -8,7 +8,7 @@ func _ready() -> void:
 	boss_scene = "res://scenes/bosses/storm_herald.tscn"
 	super._ready()
 	dungeon_name = "Storm Cathedral"
-	rooms = ["Entrance", "RodChamber", "WindGallery", "BossRoom"]
+	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
 

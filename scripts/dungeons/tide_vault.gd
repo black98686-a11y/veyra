@@ -8,7 +8,7 @@ func _ready() -> void:
 	boss_scene = "res://scenes/bosses/harbour_serpent.tscn"
 	super._ready()
 	dungeon_name = "Tide Vault"
-	rooms = ["Entrance", "CanalChamber", "RisingWater", "BossRoom"]
+	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
 

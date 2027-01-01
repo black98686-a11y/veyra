@@ -12,7 +12,7 @@ func _ready() -> void:
 	enemy_scenes = ["res://scenes/enemies/mirror_wisp.tscn", "res://scenes/enemies/lens_crawler.tscn"]
 	super._ready()
 	dungeon_name = "The Star Mirror Vault"
-	rooms = ["Entrance", "MirrorHall", "BeamGallery", "BossRoom"]
+	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
 
