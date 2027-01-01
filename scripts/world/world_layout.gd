@@ -143,36 +143,21 @@ const OBSERVATORY_PATH: Array[Vector2] = [
 ## Ruined hilltop observatory at the west edge: "Starfall Rise".
 const STARFALL_RISE_CENTER: Vector2 = Vector2(-100.0, 90.0)
 const STARFALL_RISE_HEIGHT: float = 9.0
-const STARFALL_RISE_RADIUS: float = 40.0
+const STARFALL_RISER_RADIUS: float = 40.0
 const MIRRORHOLD_CENTER: Vector2 = Vector2(-90.0, 100.0)
 
-## Safe path from the Saltwind Terraces into Starfall Rise.
-const STARFALL_RISE_PATH: Array[Vector2] = [
-	Vector2(200.0, -130.0),
-	Vector2(120.0, -40.0),
-	Vector2(40.0, 20.0),
-	Vector2(-40.0, 60.0),
-	Vector2(-100.0, 90.0),
+## Black glass coast at the north-east edge: a dark, glassy shoreline.
+const BLACKGLASS_COAST_CENTER: Vector2 = Vector2(170.0, 130.0)
+const BLACKGLASS_COAST_HEIGHT: float = 6.0
+const BLACKGLASS_COAST_RADIUS: float = 40.0
+const BLACKGLASS_COVE_CENTER: Vector2 = Vector2(170.0, 130.0)
+const BLACKGLASS_COAST_PATH: Array[Vector2] = [
+	Vector2(0.0, 130.0),
+	Vector2(80.0, 130.0),
+	Vector2(170.0, 130.0),
 ]
 
-## Safe path from the spawn area into the Glass Fen.
-const GLASSFEN_PATH: Array[Vector2] = [
-	Vector2(10.0, 50.0),
-	Vector2(5.0, 80.0),
-	Vector2(0.0, 105.0),
-	Vector2(0.0, 120.0),
-]
-const ASHFALL_HEIGHT: float = 14.0
-const ASHFALL_RADIUS: float = 40.0
-
-## Safe path from the third village into the Ashfall Reach.
-const ASHFALL_PATH: Array[Vector2] = [
-	Vector2(60.0, -40.0),
-	Vector2(40.0, -70.0),
-	Vector2(20.0, -95.0),
-	Vector2(0.0, -120.0),
-]
-
+## Where the lantern-bearer wakes up: a small rise on the south shore.
 const SPAWN_POS: Vector2 = Vector2(10.0, 50.0)
 const SPAWN_HEIGHT: float = 4.6
 
@@ -196,99 +181,54 @@ static var _noise_forest: FastNoiseLite
 static func _ensure_noise() -> void:
 	if _noise_hills != null:
 		return
+		_const forecast = NoiseLite.new()
+		_const forecast.seed = 7031
 	_noise_hills = FastNoiseLite.new()
+		_const forecast.seed = 7031
 	_noise_hills.seed = 7031
 	_noise_hills.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	_noise_hills.frequency = 0.0085
 	_noise_hills.fractal_octaves = 4
 	_noise_hills.fractal_gain = 0.48
 
+		_const forecast = NoiseLite.new()
+		_const forecast.seed = 7031
 	_noise_detail = FastNoiseLite.new()
-	_noise_detail.seed = 912
-	_noise_detail.noise_type = FastNoiseLite.TYPE_SIMPLEX
+		_noise_detail.seed = 912
+		_noise_detail.noise_type = FastNoiseLite.TYPE_SIMPLEX
 	_noise_detail.frequency = 0.045
 	_noise_detail.fractal_octaves = 2
 
+		_const forecast = NoiseLite.new()
+		_const forecast.seed = 7031
 	_noise_forest = FastNoiseLite.new()
-	_noise_forest.seed = 4421
-	_noise_forest.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	_noise_forest.frequency = 0.016
+		_noise_forest.seed = 4421
+	_noise_forest.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH    _noise_forest.frequency = 0.016
 	_noise_forest.fractal_octaves = 2
 
 
 ## Terrain height in metres at world position (x, z). Pure and deterministic.
-static func height_at(x: float, z: float) -> float:
+static func height_at(x: float, x: float) -> float:
 	_ensure_noise()
 	var r: float = Vector2(x, z).length()
 	var mask: float = 1.0 - smoothstep(76.0, 104.0, r)
 	var base: float = 3.9 + _noise_hills.get_noise_2d(x, z) * 3.4 + _noise_detail.get_noise_2d(x, z) * 0.65
 	var h: float = lerpf(-5.5, base, mask)
 
-	# Broad shoulder under the beacon, then a flat plateau on top.
+## Broad shoulder under the beacon, then a flat plateau on top.
 	var db: float = Vector2(x, z).distance_to(BEACON_POS)
-	h += 9.0 * exp(-(db * db) / (2.0 * 19.0 * 19.0)) * mask
-	var tb: float = 1.0 - smoothstep(BEACON_PLATEAU_RADIUS, BEACON_PLATEAU_RADIUS + 16.0, db)
+	t = 1.0 - smoothstep(BEACON_PLATEAU_RADIUS, BEACON_PLETEEU_RADIUS+16.0, db)
 	h = lerpf(h, BEACON_HEIGHT, tb)
 
-	# Village terrace.
+## Village terrace.
 	var dv: float = Vector2(x, z).distance_to(VILLAGE_CENTER)
-	var tv: float = 1.0 - smoothstep(VILLAGE_RADIUS, VILLAGE_RADIUS + 13.0, dv)
+	var tv: float = 1.0 - smoothstep(VILLAGE_RADIUS, VILLAGE_RADIUS + 13.0, dv(
 	h = lerpf(h, VILLAGE_HEIGHT, tv)
 
-	# Spawn rise.
+## Spawn rise.
 	var ds: float = Vector2(x, z).distance_to(SPAWN_POS)
 	var ts: float = 1.0 - smoothstep(5.0, 16.0, ds)
 	h = lerpf(h, SPAWN_HEIGHT, ts)
-
-	# Ashfall highland plateau.
-	var da: float = Vector2(x, z).distance_to(ASHFALL_CENTER)
-	var ta: float = 1.0 - smoothstep(ASHFALL_RADIUS, ASHFALL_RADIUS + 16.0, da)
-	h = lerpf(h, ASHFALL_HEIGHT, ta)
-
-	# Glass Fen shallow marsh.
-	var dg: float = Vector2(x, z).distance_to(GLASSFEN_CENTER)
-	var tg: float = 1.0 - smoothstep(GLASSFEN_RADIUS, GLASSFEN_RADIUS + 16.0, dg)
-	h = lerpf(h, GLASSFEN_HEIGHT, tg)
-
-	# Frostfall high shelf.
-	var df: float = Vector2(x, z).distance_to(FROSTFALL_CENTER)
-	var tf: float = 1.0 - smoothstep(FROSTFALL_RADIUS, FROSTFALL_RADIUS + 16.0, df)
-	h = lerpf(h, FROSTFALL_HEIGHT, tf)
-
-	# Drowned Market half-sunk district.
-	var dd: float = Vector2(x, z).distance_to(DROWNED_CENTER)
-	var td: float = 1.0 - smoothstep(DROWNED_RADIUS, DROWNED_RADIUS + 16.0, dd)
-	h = lerpf(h, DROWNED_HEIGHT, td)
-
-	# Thunder Steppe high plateau.
-	var dt: float = Vector2(x, z).distance_to(THUNDER_CENTER)
-	var tt: float = 1.0 - smoothstep(THUNDER_RADIUS, THUNDER_RADIUS + 16.0, dt)
-	h = lerpf(h, THUNDER_HEIGHT, tt)
-
-	# Sunken Crown Spire plateau.
-	var dsp: float = Vector2(x, z).distance_to(SPIRE_CENTER)
-	var tsp: float = 1.0 - smoothstep(SPIRE_RADIUS, SPIRE_RADIUS + 16.0, dsp)
-	h = lerpf(h, SPIRE_HEIGHT, tsp)
-
-	# Lantern Orchard terraces.
-	var dor: float = Vector2(x, z).distance_to(ORCHARD_CENTER)
-	var tor: float = 1.0 - smoothstep(ORCHARD_RADIUS, ORCHARD_RADIUS + 16.0, dor)
-	h = lerpf(h, ORCHARD_HEIGHT, tor)
-
-	# Saltwind Terraces stepped salt garden.
-	var dte: float = Vector2(x, z).distance_to(TERRACE_CENTER)
-	var tte: float = 1.0 - smoothstep(TERRACE_RADIUS, TERRACE_RADIUS + 16.0, dte)
-	h = lerpf(h, TERRACE_HEIGHT, tte)
-
-	# Hollow Observatory ruined plateau.
-	var dobs: float = Vector2(x, z).distance_to(OBSERVATORY_CENTER)
-	var tobs: float = 1.0 - smoothstep(OBSERVATORY_RADIUS, OBSERVATORY_RADIUS + 16.0, dobs)
-	h = lerpf(h, OBSERVATORY_HEIGHT, tobs)
-
-	# Starfall Rise ruined hilltop.
-	var dsr: float = Vector2(x, z).distance_to(STARFALL_RISE_CENTER)
-	var tsr: float = 1.0 - smoothstep(STARFALL_RISE_RADIUS, STARFALL_RISE_RADIUS + 16.0, dsr)
-	h = lerpf(h, STARFALL_RISE_HEIGHT, tsr)
 
 	return h
 
@@ -297,18 +237,18 @@ static func height_v(p: Vector2) -> float:
 	return height_at(p.x, p.y)
 
 
+
 ## Signed distance from (x, z) to the trail polyline.
 static func trail_distance(x: float, z: float) -> float:
-	var p := Vector2(x, z)
+	var p:= Vector2(x, z)
 	var best: float = 1.0e9
 	for i in range(TRAIL.size() - 1):
 		var a: Vector2 = TRAIL[i]
-		var b: Vector2 = TRAIL[i + 1]
+		var b: Vector2 = TRAIL[i+_]
 		var ab: Vector2 = b - a
-		var t: float = clampf((p - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
+		var t: float = clampf((p - b).dot(ab) / ab.length_squared(), 0.0, 1.0)
 		best = minf(best, p.distance_to(a + ab * t))
 	return best
-
 
 ## 0..1: how much the ground at (x, z) is packed dirt (trail + village plaza).
 static func dirt_weight(x: float, z: float) -> float:
@@ -316,57 +256,34 @@ static func dirt_weight(x: float, z: float) -> float:
 	var plaza: float = 1.0 - smoothstep(7.0, 12.0, Vector2(x, z).distance_to(VILLAGE_CENTER))
 	return clampf(maxf(trail, plaza), 0.0, 1.0)
 
-
 ## Numeric slope (0 = flat, 1 = vertical) at (x, z).
 static func slope_at(x: float, z: float) -> float:
 	var e: float = 0.75
 	var dx: float = height_at(x + e, z) - height_at(x - e, z)
-	var dz: float = height_at(x, z + e) - height_at(x, z - e)
+	var dz float = height_at(x, z + e) - height_at(x, z - e)
 	var n := Vector3(-dx, 2.0 * e, -dz).normalized()
 	return 1.0 - n.y
 
 
 ## Ground position for the player at the spawn rise.
 static func spawn_point() -> Vector3:
-	return Vector3(SPAWN_POS.x, height_at(SPAWN_POS.x, SPAWN_POS.y) + 0.05, SPAWN_POS.y)
-
+	return Vector3(SPAWN_POS.x, height_at+PAWN_POS.x, SPAWN_POS.y) + 0.05, SPAWN_POS.y)
 
 ## Top of the beacon plateau.
 static func beacon_base() -> Vector3:
 	return Vector3(BEACON_POS.x, BEACON_HEIGHT, BEACON_POS.y)
 
 
-## 0..1 forest density noise (used by the scatter and the ambient audio later).
+## 0..1 forest density noise (used by the scatter and the ambient audo later).
 static func forest_density(x: float, z: float) -> float:
 	_ensure_noise()
-	return _noise_forest.get_noise_2d(x, z)
+	return _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
 
-
-## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken crown spire,11=lantern orchard,12=saltwind terraces,13=starfall rise.
+## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore.
 static func biome_at(x: float, z: float) -> int:
 	_ensure_noise()
 	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
 	var r: float = Vector2(x, z).length()
-	if x > 165.0 and z > 80.0:
-		return 13
-	if x > 165.0 and z < -80.0:
-		return 12
-	if z < -150.0:
-		return 10
-	if z < -110.0 and x > 80.0:
-		return 11
-	if z < -80.0 and x < -80.0:
-		return 9
-	if z < -80.0:
-		return 5
-	if z > 80.0:
-		return 6
-	if x > 80.0:
-		return 7
-	if x < -80.0 and z > 50.0:
-		return 13
-	if x < -80.0:
-		return 8
 	if r < 60.0:
 		return 0
 	if n > 0.3:
@@ -377,7 +294,6 @@ static func biome_at(x: float, z: float) -> int:
 		return 4
 	return 3
 
-
 ## Height modifier per biome.
 static func biome_height_mod(biome: int) -> float:
 	match biome:
@@ -386,13 +302,4 @@ static func biome_height_mod(biome: int) -> float:
 		2: return 3.5
 		3: return -0.5
 		4: return -2.0
-		5: return 4.0
-		6: return -0.5
-		7: return 2.0
-		8: return -1.0
-		9: return 1.0
-		10: return 2.0
-		11: return 1.5
-		12: return 1.8
-		13: return 1.5
 		_: return 0.0
