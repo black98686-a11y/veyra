@@ -32,7 +32,7 @@ func _spawn_hud() -> void:
 	hud.name = "HUD"
 	add_child(hud)
 	if hud != null and hud.has_method("set_objective"):
-		hud.set_objective(dungeon_name)
+		hud.set_objective(dungeon_name + "\n" + dungeon_objective)
 
 func _spawn_boss() -> void:
 	if _spawned_boss:
@@ -48,6 +48,7 @@ func _spawn_boss() -> void:
 	if b == null:
 		return
 	b.name = "Boss"
+	# place in boss room area (last room)
 	var room_index := rooms.size() - 1
 	var z := float(room_index) * 8.0
 	b.position = Vector3(0, 0, z)
@@ -57,7 +58,7 @@ func _spawn_boss() -> void:
 func _spawn_enemies() -> void:
 	if enemy_scenes.is_empty():
 		return
-	var room_index := 1 if rooms.size() > 1 else 0
+	var room_index := rooms.size() - 2 if rooms.size() >= 2 else 0
 	var z := float(room_index) * 8.0
 	var count := 0
 	for es in enemy_scenes:
