@@ -88,7 +88,7 @@ func _setup_gameplay() -> void:
 	world_map.player = player
 	world_map.beacons = beacons
 	world_map.villages = [WorldLayout.VILLAGE_CENTER, WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE3_CENTER, WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER, WorldLayout.WINDCALL_CENTER, WorldLayout.SPIRE_CENTER, WorldLayout.FRUITMERE_CENTER, WorldLayout.BRINEWATCH_CENTER, WorldLayout.STARFALL_CENTER]
-	world_map.fast_travel_points = [WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER, WorldLayout.WINDCALL_CENTER, WorldLayout.SPIRE_CENTER, WorldLayout.FRUITMERE_CENTER, WorldLayout.BRINEWATCH_CENTER, WorldLayout.STARFALL_CENTER]
+	world_map.fast_travel_points = [WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER, WorldLayout.WINDCALL_CENTER, WorldLayout.SPIRE_CENTER, WorldLayout.FRUITMERE_CENTER, WorldLayout.BRINEWATCH_CENTER, WorldLayout.STARFALL_CENTER, WorldLayout.STARFALL_RISE_CENTER]
 	world_map.fast_travel_callback = fast_travel_to_beacon
 	if hud != null:
 		hud.add_child(world_map)
@@ -183,7 +183,7 @@ func _on_weather_changed(_state: int) -> void:
 func _on_pause_changed(paused: bool) -> void:
 	get_tree().paused = paused
 	if not paused and player != null and player.camera_rig != null:
-		player.camera_rig.capture_mouse()
+		player.camera_rig.set_capture_mouse(true)
 
 
 func _update_clock() -> void:
@@ -233,6 +233,7 @@ func _ensure_region_nodes() -> void:
 		{"name": "Brinewatch", "script": "res://scripts/world/brinewatch.gd", "center": WorldLayout.BRINEWATCH_CENTER},
 		{"name": "HollowObservatory", "script": "res://scripts/world/hollow_observatory.gd", "center": WorldLayout.OBSERVATORY_CENTER},
 		{"name": "Starfall", "script": "res://scripts/world/starfall.gd", "center": WorldLayout.STARFALL_CENTER},
+		{"name": "StarfallRise", "script": "res://scripts/world/starfall_rise.gd", "center": WorldLayout.STARFALL_RISE_CENTER},
 	]
 	for spec in specs:
 		if get_node_or_null(spec["name"]) != null:
