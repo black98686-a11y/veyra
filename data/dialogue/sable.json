@@ -1,1 +1,57 @@
-FULL_SABLE_DIALOGUE_PLACEHOLDER
+{
+  "moss_reeve": {
+    "nodes": {
+      "start": {
+        "speaker": "Moss Reeve",
+        "text": "Lowfen sits on soft ground. Step where the reeds grow; the stone sinks without warning.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  },
+  "netter_sable": {
+    "nodes": {
+      "start": {
+        "speaker": "Netter Sable",
+        "text": "The eels here are black and slow. They bite only when the mist is thick.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  },
+  "bell_keeper_odo": {
+    "nodes": {
+      "start": {
+        "speaker": "Bell Keeper Odo",
+        "text": "The bell leans but still rings. Its sound carries across the moor when the wind drops.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  },
+  "herb_girl_nine": {
+    "nodes": {
+      "start": {
+        "speaker": "Herb Girl Nine",
+        "text": "Moor herbs grow in the wet patches. They are bitter, but they cure a cough in one night.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  },
+  "ferrier_tam": {
+    "nodes": {
+      "start": {
+        "speaker": "Ferrier Tam",
+        "text": "The causeway stones are old and soft. I shoe horses for the road, but the road keeps sinking.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  }
+}
