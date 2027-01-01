@@ -109,7 +109,7 @@ script = ExtResource("6_2ohvw")
 beacon_name = "Beacon 3"
 
 [node name="Beacon4" type="Node3D" parent="." unique_id=1522102977]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 5.185182, -40)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, -4.1609564, 70)
 script = ExtResource("6_2ohvw")
 beacon_name = "Beacon 4"
 
@@ -178,7 +178,7 @@ script = ExtResource("20_0cp8s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 9, -130)
 script = ExtResource("21_6rpju")
 
-[node name="Bninewatch" type="Node3D" parent="." unique_id=1772477623]
+[node name="Brinewatch" type="Node3D" parent="." unique_id=1772477623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 9, -120)
 script = ExtResource("22_ekweq")
 
@@ -269,7 +269,7 @@ door_name = "The Orchard Vault"
 [node name="BrineKilnDoor" type="Area3D" parent="." unique_id=821815753 instance=ExtResource("27_348ey")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 9, -130)
 script = ExtResource("28_8btox")
-dungeon_scene = "res://scenes/dungeons/brine_kinn.tscn"
+dungeon_scene = "res://scenes/dungeons/brine_kiln.tscn"
 door_name = "The Brine Kiln"
 
 [node name="SeaCaveDoor" type="Area3D" parent="." unique_id=1249231380 instance=ExtResource("27_348ey")]
@@ -284,7 +284,7 @@ script = ExtResource("28_8btox")
 dungeon_scene = "res://scenes/dungeons/star_mirror_vault.tscn"
 door_name = "The Star Mirror Vault"
 
-[node name="Player" type="CharacterBody3A" parent="." unique_id=1955117216 instance=ExtResource("29_dsvco")]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1955117216 instance=ExtResource("29_dsvco")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5.2, 50)
 collision_layer = 2
 floor_max_angle = 0.83775806
@@ -299,7 +299,7 @@ lantern_light_path = NodePath("Visual/LanternPivot/LanternRoot/LanternLight")
 script = ExtResource("31_lycbi")
 
 [node name="Weather" type="Node" parent="." unique_id=2050405345]
-script = ExtResource("32_hvyez")
+script = ExtResource("32_hvyer")
 
 [node name="Stars" type="MeshInstance3D" parent="." unique_id=1464667733]
 script = ExtResource("33_5dlww")
