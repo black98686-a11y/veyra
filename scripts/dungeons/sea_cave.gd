@@ -1,7 +1,8 @@
-extends "res://scripts/dungeons/dungeon.gd"
-## Sea cave under the coastal village: water, tide timing, air pockets.
+extends "res://scripts/dungeons/dungeon_root.gd"
+## Sea cave beneath the coastal village: tide chamber, air pocket, boss room.
 
 func _ready() -> void:
+	boss_scene = "res://scenes/bosses/cinder_warden.tscn"
 	super._ready()
 	dungeon_name = "Sea Cave"
 	rooms = ["Entrance", "TideChamber", "AirPocket", "BossRoom"]

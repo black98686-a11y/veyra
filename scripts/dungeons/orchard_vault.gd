@@ -1,4 +1,4 @@
-extends "res://scripts/dungeons/dungeon.gd"
+extends "res://scripts/dungeons/dungeon_root.gd"
 ## The Orchard Vault: four rooms, a falling lantern-fruit hazard, lanternfruit loot.
 
 var falling_fruit_hazard: bool = true
@@ -8,6 +8,7 @@ var safe_cover_used: bool = false
 var cover_reached: bool = false
 
 func _ready() -> void:
+	boss_scene = "res://scenes/bosses/orchard_keeper.tscn"
 	super._ready()
 	dungeon_name = "The Orchard Vault"
 	rooms = ["Entrance", "PressRoom", "FruitHall", "BossRoom"]

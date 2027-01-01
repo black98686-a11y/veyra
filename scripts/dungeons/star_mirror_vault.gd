@@ -1,4 +1,4 @@
-extends "res://scripts/dungeons/dungeon.gd"
+extends "res://scripts/dungeons/dungeon_root.gd"
 ## The Star Mirror Vault: four rooms, a moving star beam hazard, starglass loot.
 
 var star_beam_hazard: bool = true
@@ -8,6 +8,8 @@ var beams_survived: int = 0
 var sheltered: bool = false
 
 func _ready() -> void:
+	boss_scene = "res://scenes/bosses/starfall_keeper.tscn"
+	enemy_scenes = ["res://scenes/enemies/mirror_wisp.tscn", "res://scenes/enemies/lens_crawler.tscn"]
 	super._ready()
 	dungeon_name = "The Star Mirror Vault"
 	rooms = ["Entrance", "MirrorHall", "BeamGallery", "BossRoom"]

@@ -1,4 +1,4 @@
-extends "res://scripts/dungeons/dungeon.gd"
+extends "res://scripts/dungeons/dungeon_root.gd"
 ## The Orrery Deep: four rooms, a turning mirror beam hazard, a lens puzzle, starfall loot.
 
 var mirror_beam_hazard: bool = true
@@ -15,6 +15,8 @@ var boss_door_open: bool = false
 var open_way: bool = false
 
 func _ready() -> void:
+	boss_scene = "res://scenes/bosses/starfall_warden.tscn"
+	enemy_scenes = ["res://scenes/enemies/mirror_wisp.tscn", "res://scenes/enemies/lens_crawler.tscn"]
 	super._ready()
 	dungeon_name = "The Orrery Deep"
 	rooms = ["Entrance", "MirrorHall", "BeamGallery", "BossRoom"]
