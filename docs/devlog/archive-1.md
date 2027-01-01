@@ -1,0 +1,111 @@
+# Veyra Devlog Archive 1
+
+## Stage 0 - Setup (Day 1)
+- Initialized Godot 4 project structure.
+- Created project.godot with autoloads: GameInput, GameSettings, AudioDirector, SceneFlow.
+- Built terrain streamer, world layout, day/night cycle, beacon, player, camera rig.
+- Created smoke test, script check, anim check, streaming test.
+- Added VeyraTheme, VeyraHud, VeyraPauseMenu, main menu.
+
+## Stage 1 - Polish (Day 2-3)
+- Fixed player.tscn transforms (13-value Transform3D -> 12-value).
+- Fixed test_level.tscn ext_resource ordering.
+- Rewrote terrain streamer with StaticBody3D chunks, trimesh collision, terrain shader material.
+- Fixed chunk positioning (index transposition bug).
+- Wired weather system to day/night fog via weather_changed signal.
+- Wired world map panel to HUD, toggled with M key.
+- Added compass label to HUD showing cardinal direction from camera yaw.
+- Smoke test: 53 passed, 0 failed.
+- Script check: 36 scripts, 0 failed.
+- Streaming test: 3 passed, 0 failed.
+- Anim check: PASS.
+- Pushed docs, game_input, hud, world_map, main_world, terrain_streamer, build_scenes, player.tscn, test_level.tscn.
+
+## Stage 2 - World (Day 4-7)
+- Terrain streamer: real chunked streaming with fixed positioning, material, collision.
+- Weather system: added to world scene, wired to day/night fog.
+- World map: wired to HUD, toggled with M key, shows player/beacons/villages.
+- Compass: added to HUD, updated from camera yaw.
+- Player.tscn: all transforms fixed to 12 values.
+- Test level: ext_resource ordering fixed.
+- Docs: DEVLOG.md and ROADMAP.md updated.
+
+## Stage 2 - Finished (Day 8-12)
+- 5 beacons placed across the island; kindling tracks count and updates spawn point.
+- 3 villages built with houses, fences, wells, market stalls, paths, lantern posts; coastal village has dock, bridge, boat.
+- World map shows player, 5 beacons, 3 villages; fast travel only at kindled beacons.
+- Compass shows cardinal direction from camera yaw.
+- Weather cycle and day/night sky run with fog density.
+- Terrain streaming test: 3 passed, no gaps.
+- Smoke test: 52 passed, 0 failed.
+
+## Stage 3 - Combat (Started Day 13)
+- Melee: light/heavy, 3-hit combo, block, dodge cancel, hit stop, i-frames on roll.
+- Flameburst: cooldown, lantern charge cost, lights enemies.
+- Enemies: ShoreCrawler (charge), RidgeSentinel (guard/block), FogWisp (circle/fire).
+- Health, damage, death, respawn at last kindled beacon, loot drops.
+
+## Stage 4 - NPCs, Dialogue, Quests (Day 14-20)
+- 12 NPCs across 3 villages with names, roles, backstories in docs/STORY.md.
+- Dialogue system with JSON data, branching, conditions, speech box UI with speaker, typed text, choices, skip/back, keyboard+gamepad.
+- Quest system: 10 quests (2 main story unlocking beacons, 8 side), stages, objectives, journal, on-screen tracker, rewards.
+- Story beats: opening (1st beacon), middle (3rd), closing (5th) via HUD + dialogue.
+- Faction choice (Crown vs Shore) recorded in save data.
+- Headless tests: quest_test, dialogue_test.
+
+## Stage 5 - Drowned Kingdom Depths (Day 21-28)
+- Sea cave dungeon: water, tide timing, air pockets, boss room.
+- Sunken ruin dungeon: collapsing floors, dark puzzle room, boss room.
+- Bosses: Tide Caller (sea cave), Crown Warden (sunken ruin), plus Beacon Guardian at each beacon.
+- Each boss has 2-3 attack patterns with stagger window and health bar.
+- Loot: drop tables per enemy/boss, item rarity weights, chests with unique rewards.
+- New materials: pearl, relic, tideglass (dungeon-only).
+- Beacon ritual: hold lantern, defend wave while light builds, then kindle.
+- Headless tests: dungeon_load_test, boss_test, loot_test.
+
+## Stage 6 - Inventory, Equipment, Crafting, Skills, Save/Load (Day 29-40)
+- Inventory: 24-slot grid, stacking, sorting, descriptions. Coins, fuel, materials.
+- Equipment: lantern, cloak, charm slots with stat changes and compare text.
+- Crafting: recipe book (8 recipes), timed workbench, missing material report.
+- Skills: 6-skill tree (2 branches), skill points, unlock and use.
+- Save/load: 3 slots, autosave, safe load of corrupt/old files.
+- Tests: inventory_test, crafting_test, skills_test, save_test.
+
+## Stage 7 - Final Ascent and Endgame (Day 41-50)
+- Crown Spire final area with three rings, wind, crumbling edges.
+- Final Crown Warden with four phases, arena hazards, lantern drain.
+- Dawn ritual ending, epilogue screen, fall/respawn on loss.
+- Post-game state stored in save; Crown Raised mark on menu.
+- Five secrets near beacons with story fragments and epilogue bonus.
+- Tests: endgame_test, boss_phase_test, secrets_test.
+
+## Stage 8 - Sound and Performance (Day 51-60)
+- Generated 8 music tracks, 28 sound effects and 5 ambience loops with tools/gen_audio.py.
+- AudioDirector now uses Music, SFX, Ambient and UI buses; settings save volumes; mute key toggles Master.
+- Ambience layers follow weather and area.
+- Audio hooks added to combat, beacons, quests, dialogue, pickups and boss phases.
+- Debug FPS/frame-time readout behind F3; terrain chunk budget remains 25 chunks.
+- Performance: busy village peak chunks 25, frame 0.038 ms; boss arena frame 0.038 ms.
+- Tests: audio_test (123 passed), perf_test (3 passed).
+
+## Stage 9 - UI, Menus and Settings (Done)
+- Title screen with dark sea backdrop, floating islands, lit lantern, title, New Game/Continue/Settings/Credits/Quit, title music.
+- Main menu and pause menu with keyboard/gamepad navigation, focus highlight, working back action.
+- Save slot screen: 3 slots showing play time, last beacon kindled, coins. New Game picks slot, Continue loads newest slot.
+- Settings screen with Audio/Video/Controls tabs. Audio volumes + live test sound. Video fullscreen/vsync/resolution/brightness. Controls keyboard remap + gamepad display. All settings save to config and restore.
+- HUD polish: lantern fuel bar, beacon progress, quest tracker, coin count, damage flash, one visual style, readable at 1280x720.
+- Loading screen for area changes and credits screen listing CREDITS.md credits.
+- Headless ui_test added (35 passed). Existing tests green (script_check 81, smoke 52).
+
+## Stage 10 - Release Package, Screenshots, Trailer and README (Done)
+- Export presets added for Windows Desktop and Linux/X11 (export_presets.cfg); docs/BUILD.md documents build steps (templates not present on this machine, so no binary built here).
+- Screenshot script tools/screenshots.gd plus tools/screenshots.tscn generate PNGs into docs/screenshots/.
+- Trailer script tools/build_trailer.sh builds a 50s MP4 from screenshots and title/boss themes; MP4 kept out of repo (builds/trailer.mp4), attached to GitHub Release v0.10.
+- README.md added with game description, story, controls, install/run, tests, credits and license; 3 screenshots inline.
+- ui_test extended to check README-named screenshots exist.
+
+## Stage 11 - Content Growth (Planned)
+- Add more regions beyond the starting island.
+- Add new quests, bosses and secrets.
+- Expand dialogue and NPC content.
+- Run content rounds until March.
