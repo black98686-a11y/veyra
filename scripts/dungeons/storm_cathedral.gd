@@ -1,10 +1,11 @@
-extends "res://scripts/dungeons/dungeon.gd"
+extends "res://scripts/dungeons/dungeon_root.gd"
 ## The Storm Cathedral: lightning rod puzzle, wind-push hazard, storm-glass loot.
 
 var lightning_rod_active: bool = true
 var wind_push_active: bool = true
 
 func _ready() -> void:
+	boss_scene = "res://scenes/bosses/storm_herald.tscn"
 	super._ready()
 	dungeon_name = "Storm Cathedral"
 	rooms = ["Entrance", "RodChamber", "WindGallery", "BossRoom"]
