@@ -53,5 +53,16 @@
         ]
       }
     }
+  },
+  "sunken_bellringer": {
+    "nodes": {
+      "start": {
+        "speaker": "Sunken Bellringer",
+        "text": "The bell tolls for those who sink. Ring it and the moor remembers.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
   }
 }
