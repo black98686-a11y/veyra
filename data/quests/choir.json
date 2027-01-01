@@ -1,0 +1,104 @@
+{
+  "quests": [
+    {
+      "id": "side_choir_arches",
+      "title": "Arches of the Choir",
+      "stages": [
+        {
+          "journal": "Count the wind-carved arches along the limestone ridge.",
+          "objectives": [
+            { "id": "count_arches", "text": "Count the arches", "done": false }
+          ]
+        },
+        {
+          "journal": "Bring choir glass shards to Stonecutter Ruth.",
+          "objectives": [
+            { "id": "bring_glass", "text": "Bring choir glass", "done": false }
+          ]
+        },
+        {
+          "journal": "Rest in Choirhold after the survey.",
+          "objectives": [
+            { "id": "rest_choirhold", "text": "Rest in Choirhold", "done": false }
+          ]
+        }
+      ],
+      "reward": { "coins": 40, "material": "choir_glass", "amount": 2 }
+    },
+    {
+      "id": "side_wind_reeds",
+      "title": "Wind Reeds",
+      "stages": [
+        {
+          "journal": "Gather wind reeds from the dry grass.",
+          "objectives": [
+            { "id": "gather_reeds", "text": "Gather wind reeds", "done": false }
+          ]
+        },
+        {
+          "journal": "Deliver the reeds to Bellows Boy Pip.",
+          "objectives": [
+            { "id": "deliver_reeds", "text": "Deliver reeds", "done": false }
+          ]
+        },
+        {
+          "journal": "Hear the reeds hum in the arch ring.",
+          "objectives": [
+            { "id": "hear_hum", "text": "Hear the reeds hum", "done": false }
+          ]
+        }
+      ],
+      "reward": { "coins": 35 }
+    },
+    {
+      "id": "side_herder_anse",
+      "title": "Flock of the Hills",
+      "stages": [
+        {
+          "journal": "Find the lost goats among the arches.",
+          "objectives": [
+            { "id": "find_goats", "text": "Find the goats", "done": false }
+          ]
+        },
+        {
+          "journal": "Return them to Herder Anse.",
+          "objectives": [
+            { "id": "return_goats", "text": "Return goats", "done": false }
+          ]
+        },
+        {
+          "journal": "Share a meal at Choirhold.",
+          "objectives": [
+            { "id": "share_meal", "text": "Share a meal", "done": false }
+          ]
+        }
+      ],
+      "reward": { "coins": 45, "material": "wind_reed", "amount": 1 }
+    },
+    {
+      "id": "side_keeper_lune",
+      "title": "Keeper of Arches",
+      "stages": [
+        {
+          "journal": "Speak with Keeper of Arches Lune.",
+          "objectives": [
+            { "id": "speak_lune", "text": "Speak with Lune", "done": false }
+          ]
+        },
+        {
+          "journal": "Clean the wind well.",
+          "objectives": [
+            { "id": "clean_well", "text": "Clean the wind well", "done": false }
+          ]
+        },
+        {
+          "journal": "Ring the arch at dawn.",
+          "objectives": [
+            { "id": "ring_arch", "text": "Ring the arch", "done": false }
+          ]
+        }
+      ],
+      "reward": { "coins": 50 }
+    }
+  ]
+}

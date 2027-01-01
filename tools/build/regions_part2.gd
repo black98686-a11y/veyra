@@ -44,3 +44,15 @@ static func build(root: Node3D) -> void:
 		lowfen.position = Vector3(WorldLayout.SABLE_CENTER.x, WorldLayout.height_at(WorldLayout.SABLE_CENTER.x, WorldLayout.SABLE_CENTER.y), WorldLayout.SABLE_CENTER.y)
 		lowfen.set_script(load("res://scripts/world/lowfen.gd"))
 		root.add_child(lowfen)
+
+		var hollow_choir := Node3D.new()
+		hollow_choir.name = "HollowChoir"
+		hollow_choir.position = Vector3(WorldLayout.HOLLOW_CHOIR_CENTER.x, WorldLayout.height_at(WorldLayout.HOLLOW_CHOIR_CENTER.x, WorldLayout.HOLLOW_CHOIR_CENTER.y), WorldLayout.HOLLOW_CHOIR_CENTER.y)
+		hollow_choir.set_script(load("res://scripts/world/hollow_choir.gd"))
+		root.add_child(hollow_choir)
+
+		var choirhold := Node3D.new()
+		choirhold.name = "Choirhold"
+		choirhold.position = Vector3(WorldLayout.HOLLOW_CHOIR_CENTER.x, WorldLayout.height_at(WorldLayout.HOLLOW_CHOIR_CENTER.x, WorldLayout.HOLLOW_CHOIR_CENTER.y), WorldLayout.HOLLOW_CHOIR_CENTER.y)
+		choirhold.set_script(load("res://scripts/world/choirhold.gd"))
+		root.add_child(choirhold)

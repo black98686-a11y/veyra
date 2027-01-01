@@ -53,5 +53,7 @@ func region_weight(region: String) -> float:
 			return 0.6
 		"The Sable Moor":
 			return 0.7
+		"The Hollow Choir":
+			return 0.8
 		_:
 			return 1.0

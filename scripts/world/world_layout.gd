@@ -168,6 +168,12 @@ const SABLE_HEIGHT: float = 1.5
 const SABLE_RADIUS: float = 40.0
 const LOWFEN_CENTER: Vector2 = Vector2(60.0, -180.0)
 
+## Pale limestone hills full of wind-carved arches: "The Hollow Choir".
+const HOLLOW_CHOIR_CENTER: Vector2 = Vector2(200.0, 40.0)
+const HOLLOW_CHOIR_HEIGHT: float = 7.0
+const HOLLOW_CHOIR_RADIUS: float = 40.0
+const CHOIRHOLD_CENTER: Vector2 = Vector2(200.0, 40.0)
+
 ## Safe path from the Saltwind Terraces into Starfall Rise.
 const STARFALL_RISE_PATH: Array[Vector2] = [
 	Vector2(200.0, -130.0),
@@ -327,6 +333,11 @@ static func height_at(x: float, z: float) -> float:
 	var tsm: float = 1.0 - smoothstep(SABLE_RADIUS, SABLE_RADIUS + 16.0, dsm)
 	h = lerpf(h, SABLE_HEIGHT, tsm)
 
+	# Hollow Choir pale limestone hills.
+	var dhc: float = Vector2(x, z).distance_to(HOLLOW_CHOIR_CENTER)
+	var thc: float = 1.0 - smoothstep(HOLLOW_CHOIR_RADIUS, HOLLOW_CHOIR_RADIUS + 16.0, dhc)
+	h = lerpf(h, HOLLOW_CHOIR_HEIGHT, thc)
+
 	return h
 
 
@@ -379,7 +390,7 @@ static func forest_density(x: float, z: float) -> float:
 	return _noise_forest.get_noise_2d(x, z)
 
 
-## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken crown spire,11=lantern orchard,12=saltwind terraces,13=starfall rise,14=black glass coast,15=amber reach,16=sable moor.
+## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken crown spire,11=lantern orchard,12=saltwind terraces,13=starfall rise,14=black glass coast,15=amber reach,16=sable moor,17=hollow choir.
 static func biome_at(x: float, z: float) -> int:
 	_ensure_noise()
 	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
@@ -404,6 +415,8 @@ static func biome_at(x: float, z: float) -> int:
 		return 15
 	if z > 80.0:
 		return 6
+	if Vector2(x, z).distance_to(HOLLOW_CHOIR_CENTER) < 50.0:
+		return 17
 	if x > 80.0:
 		return 7
 	if x < -80.0 and z > 50.0:
@@ -441,4 +454,5 @@ static func biome_height_mod(biome: int) -> float:
 		14: return 1.0
 		15: return 1.0
 		16: return -0.5
+		17: return 1.2
 		_: return 0.0

@@ -217,6 +217,20 @@
       "stack": 99,
       "icon": "",
       "description": "A shard from the drowned stones of the Sable Moor."
+    },
+    "choir_glass": {
+      "name": "Choir Glass",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A pale shard of glass from the wind-carved arches of the Hollow Choir."
+    },
+    "wind_reed": {
+      "name": "Wind Reed",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A reed that hums when the wind passes through it."
     }
   }
 }
