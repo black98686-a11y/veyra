@@ -6,11 +6,12 @@ var icicle_fall_active: bool = true
 
 func _ready() -> void:
 	boss_scene = "res://scenes/bosses/hoarfrost_chorister.tscn"
-	super._ready()
 	dungeon_name = "Icebound Vault"
 	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
+	dungeon_objective = "Crack the ice and dodge icicles."
+	super._ready()
 
 func crack_ice() -> void:
 	ice_cracked = true

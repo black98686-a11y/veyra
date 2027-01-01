@@ -9,11 +9,12 @@ var sheltered: bool = false
 
 func _ready() -> void:
 	boss_scene = "res://scenes/bosses/saltwind_matron.tscn"
-	super._ready()
 	dungeon_name = "The Brine Kiln"
 	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
+	dungeon_objective = "Survive the gust tide and reach the boss."
+	super._ready()
 
 func trigger_gust_tide() -> void:
 	gust_tide_hazard = true

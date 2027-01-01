@@ -9,11 +9,12 @@ var cover_reached: bool = false
 
 func _ready() -> void:
 	boss_scene = "res://scenes/bosses/orchard_keeper.tscn"
-	super._ready()
 	dungeon_name = "The Orchard Vault"
 	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
+	dungeon_objective = "Shelter from falling fruit."
+	super._ready()
 
 func trigger_fruit_fall() -> void:
 	falling_fruit_hazard = true

@@ -9,11 +9,12 @@ var shards_fallen: int = 0
 
 func _ready() -> void:
 	boss_scene = "res://scenes/bosses/last_warden.tscn"
-	super._ready()
 	dungeon_name = "The Glass Deep"
 	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
+	dungeon_objective = "Solve the mirror puzzle; avoid falling shards."
+	super._ready()
 
 func solve_mirror_puzzle() -> void:
 	mirror_puzzle_solved = true
