@@ -372,6 +372,12 @@ func _build_world() -> Array[String]:
 	starfall.set_script(load("res://scripts/world/starfall.gd"))
 	root.add_child(starfall)
 
+	var starfall_rise := Node3D.new()
+	starfall_rise.name = "StarfallRise"
+	starfall_rise.position = Vector3(WorldLayout.STARFALL_RISE_CENTER.x, WorldLayout.height_at(WorldLayout.STARFALL_RISE_CENTER.x, WorldLayout.STARFALL_RISE_CENTER.y), WorldLayout.STARFALL_RISE_CENTER.y)
+	starfall_rise.set_script(load("res://scripts/world/starfall_rise.gd"))
+	root.add_child(starfall_rise)
+
 	# --- Player ---
 	if ResourceLoader.exists(PLAYER_PATH):
 		var player := (load(PLAYER_PATH) as PackedScene).instantiate() as Node3D
