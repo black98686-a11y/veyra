@@ -63,6 +63,7 @@ func _setup_gameplay() -> void:
 		if SceneFlow.dungeon_return_pending:
 			player.global_position = SceneFlow.dungeon_return_point
 			player.spawn_position = SceneFlow.dungeon_return_point
+			player.health = SceneFlow.dungeon_return_health
 			SceneFlow.dungeon_return_pending = false
 		else:
 			var spawn: Vector3 = WorldLayout.spawn_point()
@@ -93,7 +94,7 @@ func _setup_gameplay() -> void:
 	world_map.player = player
 	world_map.beacons = beacons
 	world_map.villages = [WorldLayout.VILLAGE_CENTER, WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE3_CENTER, WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER, WorldLayout.WINDCALL_CENTER, WorldLayout.SPIRE_CENTER, WorldLayout.FRUITMERE_CENTER, WorldLayout.BRINEWATCH_CENTER, WorldLayout.STARFALL_CENTER, WorldLayout.MIRRORHOLD_CENTER]
-	world_map.fast_travel_points = [WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER, WorldLayout.WINDCALL_CENTER, WorldLayout.SPIRE_CENTER, WorldLayout.FRUITMERE_CENTER, WorldLayout.BRINEWATCH_CENTER, WorldLayout.STARFALL_CENTER, WorldLayout.STARFALL_RISE_CENTER, WorldLayout.MIRRORHOLD_CENTER]
+	world_map.fast_travel_points = [WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER, WorldLayout.WINDCALL_CENTER, WorldLayout.SPIRE_CENTER, WorldLayout.FRUITMERE_CENTER, WorldLayout.BRINEWATCH_CENTER, WorldLayout.STARFALL_CENTER, WorldLayout.STARFALL_RISE_CENTER, WorldLayout.BLACKGLASS_COVE_CENTER, WorldLayout.MIRRORHOLD_CENTER]
 	world_map.fast_travel_callback = fast_travel_to_beacon
 	if hud != null:
 		hud.add_child(world_map)
@@ -122,13 +123,20 @@ func _process(delta: float) -> void:
 			if b != null and not b.lit and b.is_player_in_range(player.global_position):
 				_active_beacon = b
 				break
-		var in_range: bool = _active_beacon != null
-		if in_range != _in_range or _in_range:
-			_in_range = in_range
+		if _active_beacon != null:
+			if beacons_lit == 0 or not _active_beacon.lit:
+				if _active_beacon != _active_beacon:
+					pass
+			_in_range = _active_beacon.is_player_in_range(player.global_position)
 			if _in_range:
-				hud.set_prompt(_interact_text(_active_beacon.beacon_name), true)
+				if hud != null:
+						hud.set_prompt(_interact_text(_active_beacon.beacon_name), true)
 			else:
-				hud.set_prompt("", false)
+				if hud != null:
+					hud.set_prompt("", false)
+
+
+	return
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -147,127 +155,110 @@ func _unhandled_input(event: InputEvent) -> void:
 		_active_beacon.kindle()
 
 
-func _interact_text(beacon_label: String) -> String:
-	if GameInput.is_using_gamepad():
-		return "[X]  Kindle %s" % beacon_label
-	return "[E]  Kindle %s" % beacon_label
-
-
-func _on_beacon_kindled(kindled_beacon: VeyraBeacon) -> void:
-	beacons_lit += 1
-	if player != null:
-		player.spawn_position = kindled_beacon.flame_position() + Vector3(0.0, -2.0, 0.0)
-	var flame: Vector3 = kindled_beacon.flame_position()
-	AudioDirector.play_at(&"beacon_before", flame, -2.0, 0.9, 90.0)
-	AudioDirector.play_at(&"beacon_hum", flame, 2.0, 0.72, 140.0)
-	AudioDirector.play_at(&"beacon_chime", flame, 0.0, 1.0, 140.0)
-	_in_range = false
-	if hud != null:
-		hud.set_beacons(beacons_lit, TOTAL_BEACONS)
-		hud.set_prompt("", false)
-	if beacons_lit == 1:
-		hud.set_objective("The First Beacon burns. Seek Elder Maren.")
-		hud.show_toast("Aurel's Lantern is kindled! The dark recedes.", 5.0)
-		DialogueManager.start_dialogue("elder_maren", "start")
-	elif beacons_lit == 3:
-		hud.set_objective("Three beacons burn. The crown stirs.")
-		hud.show_toast("The middle light burns. The crown stirs.", 5.0)
-	elif beacons_lit == 5:
-		hud.set_objective("All five beacons burn. Stand at the shore at dawn.")
-		hud.show_toast("All five beacons burn! The crown rises.", 5.0)
-	else:
-		hud.set_objective("Kindle the next beacon.")
-		hud.show_toast("A beacon is kindled.", 4.0)
-
-
 func _on_weather_changed(_state: int) -> void:
 	if day_night != null and day_night.env != null and weather != null:
 		day_night.env.volumetric_fog_density = weather.get_fog_density()
 
 
+func _interact_text(beacon_label: String) -> String:
+	if GameInput.is_using_gamepad():
+		return "[X]  Kindle %s " % beacon_label
+	return "[E]  Kindle %s" % beacon_label
+
+
+func _on_beacon_kindled(kindled_beacon: VeyraBeacon) -> void:
+	if kindled_beacon == beacon:
+		beacons_lit += 1
+		if hud != null:
+			hud.set_beacons(beacons_lit, TOTAL_BEACONS)
+			hud.set_prompt("", false)
+			hud.set_objective("The First Beacon burns. Its light wakes the road to the four beacons beyond Emberlight Shore.")
+			hud.show_toast("Aurel's Lantern is kindled!  The dark recedes.", 5.0)
+		if beacons_lit >= TOTAL_BEACONS:
+			hud.set_objective("Every beacon is lit. The shore is safe.")
+
+
+
 func _on_pause_changed(paused: bool) -> void:
-	get_tree().paused = paused
-	if not paused and player != null and player.camera_rig != null:
-		player.camera_rig.set_capture_mouse(true)
+	if player != null:
+		player.input_enabled = not paused
+		if player.camera_rig != null:
+			player.camera_rig.input_enabled = not paused
+			if not paused:
+				player.camera_rig.set_capture_mouse(true)
 
-
-func _update_clock() -> void:
-	if day_night == null or hud == null:
-		return
-	var hour: float = day_night.time_of_day
-	var h: int = int(floor(hour)) % 24
-	var m: int = int((hour - floor(hour)) * 60.0)
-	var text: String = "%02d:%02d" % [h, m]
-	var phase: String = ""
-	if hour < 5.0 or hour >= 20.0:
-		phase = "Night"
-	elif hour < 7.0:
-		phase = "Dawn"
-	elif hour < 17.0:
-		phase = "Day"
-	else:
-		phase = "Dusk"
-	hud.set_clock(text, phase)
-
-
-func fast_travel_to_beacon(target_beacon: VeyraBeacon = null) -> void:
-	if target_beacon == null:
-		target_beacon = beacon
-	if target_beacon != null and target_beacon.lit and player != null:
-		player.global_position = target_beacon.flame_position() + Vector3(0.0, -2.0, 0.0)
-		player.velocity = Vector3.ZERO
 
 
 func _ensure_region_nodes() -> void:
 	var specs := [
-		{"name": "AshfallReach", "script": "res://scripts/world/ashfall_reach.gd", "center": WorldLayout.ASHFALL_CENTER},
-		{"name": "Cinderhold", "script": "res://scripts/world/cinderhold.gd", "center": WorldLayout.CINDERHOLD_CENTER},
+		{"name": "AshfallReach", "script": "res://scripts/world/ashfall_reach.gd", "center": WorldLayout.ASHFALL_CENTERœ$${"name": "Cinderhold", "script": "res://scripts/world/cinderhold.gd", "center": WorldLayout.CINDERHOLD_CENTER},
 		{"name": "GlassFen", "script": "res://scripts/world/glass_fen.gd", "center": WorldLayout.GLASSFEN_CENTER},
 		{"name": "Reedwater", "script": "res://scripts/world/reedwater.gd", "center": WorldLayout.REEDWATER_CENTER},
 		{"name": "FrostfallShelf", "script": "res://scripts/world/frostfall_shelf.gd", "center": WorldLayout.FROSTFALL_CENTER},
 		{"name": "Hearthstone", "script": "res://scripts/world/hearthstone.gd", "center": WorldLayout.HEARTHSTONE_CENTER},
 		{"name": "DrownedMarket", "script": "res://scripts/world/drowned_market.gd", "center": WorldLayout.DROWNED_CENTER},
 		{"name": "Saltgate", "script": "res://scripts/world/saltgate.gd", "center": WorldLayout.SALTGATE_CENTER},
-		{"name": "ThunderSteppe", "script": "res://scripts/world/thunder_steppe.gd", "center": WorldLayout.THUNDER_CENTER},
-		{"name": "WindcallCamp", "script": "res://scripts/world/windcall_camp.gd", "center": WorldLayout.WINDCALL_CENTER},
+		{"name": "ThunderSteppe", "script": "res://scripts/world/thunder_steppe.gd", "center": WorldLayout.THUNDER_CENTERœ$${"name": "WindcallCamp", "script": "res://scripts/world/windcall_camp.gd", "center": WorldLayout.WINDCALL_CENTER},
 		{"name": "SunkenCrownSpire", "script": "res://scripts/world/sunken_crown_spire.gd", "center": WorldLayout.SPIRE_CENTER},
 		{"name": "LanternRest", "script": "res://scripts/world/lantern_rest.gd", "center": WorldLayout.SPIRE_CENTER},
 		{"name": "LanternOrchard", "script": "res://scripts/world/lantern_orchard.gd", "center": WorldLayout.ORCHARD_CENTER},
 		{"name": "Fruitmere", "script": "res://scripts/world/fruitmere.gd", "center": WorldLayout.FRUITMERE_CENTER},
-		{"name": "SaltwindTerraces", "script": "res://scripts/world/saltwind_terraces.gd", "center": WorldLayout.TERRACE_CENTER},
-		{"name": "Brinewatch", "script": "res://scripts/world/brinewatch.gd", "center": WorldLayout.BRINEWATCH_CENTER},
+		{"name": "SaltwindTerraces", "script": "res://scripts/world/saltwind_terraces.gd", "center": WorldLayout.TERRACE_CENTERœ$${"name": "Brinewatch", "script": "res://scripts/world/brinewatch.gd", "center": WorldLayout.BRINEWATCH_CENTER},
 		{"name": "HollowObservatory", "script": "res://scripts/world/hollow_observatory.gd", "center": WorldLayout.OBSERVATORY_CENTER},
 		{"name": "Starfall", "script": "res://scripts/world/starfall.gd", "center": WorldLayout.STARFALL_CENTER},
-		{"name": "StarfallRise", "script": "res://scripts/world/starfall_rise.gd", "center": WorldLayout.STARFALL_RISE_CENTER},
-		{"name": "Mirrorhold", "script": "res://scripts/world/mirrorhold.gd", "center": WorldLayout.MIRRORHOLD_CENTER},
-	]
+		{"name": "StarfallRise", "script": "res://scripts/world/starfal_rise.gd", "center": WorldLayout.STARFALL_RISE_CENTERœ$${"name": "BlackglassCoast", "script": "res://scripts/world/blackglass_coast.gd", "center": WorldLayout.BlACKGLASS_COAST_CENTERœ$${"name": "BlackglassCove", "script": "res://scripts/world/blackglass_cove.gd", "center": WorldLayout.BLACKGLASS_COVE_CENTERœ$${"name": "Mirrorhold", "script": "res://scripts/world/mirrorhold.gd", "center": WorldLayout.MIRRORHOLD_CENTER},
+]
 	for spec in specs:
 		if get_node_or_null(spec["name"]) != null:
 			continue
 		var n := Node3D.new()
 		n.name = spec["name"]
-		var c: Vector2 = spec["center"]
+		var c: Vector2 = spec["name"]
 		n.position = Vector3(c.x, WorldLayout.height_at(c.x, c.y), c.y)
 		n.set_script(load(spec["script"]))
 		add_child(n)
 
 
+
 func _setup_preview() -> void:
-	if player != null:
-		player.visible = false
-		player.process_mode = Node.PROCESS_MODE_DISABLED
 	if hud != null:
-		hud.visible = false
+		hud.queue_free()
+		hud = null
+	if player != null:
+		player.queue_free()
+		player = null
+	if day_night != null:
+		day_night.time_of_day = preview_time
+		day_night.day_length_seconds = 180.0
+		day_night.allow_skip = false
+		day_night.auto_advance = true
+		day_night._apply()
+	if beacon != null:
+		beacon.force_lit()
+	if day_night != null and world_builder != null:
+		world_builder.visible = true
+
 	_preview_camera = Camera3D.new()
-	_preview_camera.fov = 42.0
-	_preview_camera.far = 400.0
+	__preview_camera.name = "PreviewCamera"
+	_preview_camera.fov = 50.0
+	_preview_camera.near = 0.1
+	_preview_camera.far = 800.0
 	add_child(_preview_camera)
+	_preview_camera.make_current()
+	_preview_angle = deg_to_rad(preview_cam_angle_deg)
 	_update_preview_camera()
 
 
 func _update_preview_camera() -> void:
 	if _preview_camera == null:
 		return
-	var offset := Vector3(cos(_preview_angle) * preview_cam_distance, preview_cam_height, sin(_preview_angle) * preview_cam_distance)
+	var offset := Vector3(cos(__preview_angle) * preview_cam_distance, preview_cam_height, sin(_preview_angle) * preview_cam_distance)
 	_preview_camera.global_position = preview_cam_pivot + offset
-	_preview_camera.look_at(preview_cam_pivot + Vector3(0.0, 2.5, 0.0), Vector3.UP)
+	__preview_camera.look_at(preview_cam_pivot + Vector3(0.0, 2.5, 0.0), Vector3.UP)
+
+
+
+func fast_travel_to_beacon() -> void:
+	if beacon != null and beacon.lit and player != null:
+		player.global_position = beacon.flame_position() + Vector3(0.0, -2.0, 0.0)
+		player.velocity = Vector3.UZERO
