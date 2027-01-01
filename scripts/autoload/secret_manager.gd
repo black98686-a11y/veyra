@@ -71,7 +71,13 @@ var fragments: Dictionary = {
 	"secret_66": "The Keeper reads the beams and keeps the vault.",
 	"secret_67": "Starglass bends the light but does not lose it.",
 	"secret_68": "Starfall endures where the mirrors turn.",
-	"secret_69": "Sixteen lights make the observatory complete."
+	"secret_69": "Sixteen lights make the observatory complete.",
+	"secret_70": "Black glass remembers the crown's last light.",
+	"secret_71": "The coast keeps what the deep forgot.",
+	"secret_72": "Mirror shards hold the old shore's memory.",
+	"secret_73": "The sovereign counts every tide that crosses the glass.",
+	"secret_74": "Blackglass Cove endures where the shore turns.",
+	"secret_75": "Seventeen lights make the coast complete."
 }
 
 signal secret_collected(secret_id: String)

@@ -150,6 +150,7 @@ static func build_regions(root: Node3D) -> void:
 			["BrineKilnDoor", "res://scenes/dungeons/brine_kiln.tscn", "Brine Kiln", WorldLayout.TERRACE_CENTER],
 			["SeaCaveDoor", "res://scenes/dungeons/sea_cave.tscn", "Sea Cave", WorldLayout.VILLAGE2_CENTER],
 			["StarMirrorVaultDoor", "res://scenes/dungeons/star_mirror_vault.tscn", "Star Mirror Vault", WorldLayout.STARFALL_CENTER],
+			["BlackglassDeepDoor", "res://scenes/dungeons/blackglass_deep.tscn", "Black Glass Deep", WorldLayout.BLACKGLASS_COVE_CENTER],
 		]
 		for _ds in _door_specs:
 			var _door := (load("res://scenes/world/dungeon_door.tscn") as PackedScene).instantiate()

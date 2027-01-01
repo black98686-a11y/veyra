@@ -248,6 +248,12 @@ script = ExtResource("28_8btox")
 dungeon_scene = "res://scenes/dungeons/sunken_ruin.tscn"
 door_name = "The Sunken Ruin"
 
+[node name="BlackglassDeepDoor" type="Area3D" parent="." unique_id=170886177 instance=ExtResource("27_348ey")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 6, 130)
+script = ExtResource("28_8btox")
+dungeon_scene = "res://scenes/dungeons/blackglass_deep.tscn"
+door_name = "The Black Glass Deep"
+
 [node name="CrownSpireDoor" type="Area3D" parent="." unique_id=906347535 instance=ExtResource("27_348ey")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, -170)
 script = ExtResource("28_8btox")
