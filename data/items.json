@@ -19,6 +19,8 @@
     "charm_pearl": {"name": "Pearl Charm", "type": "equipment", "slot": "charm", "stack": 1, "icon": "", "description": "Raises damage and saves fuel.", "stats": {"damage": 2.0, "burn_rate": -0.05}},
     "relic_charm": {"name": "Relic Charm", "type": "equipment", "slot": "charm", "stack": 1, "icon": "", "description": "Raises defence.", "stats": {"defence": 2.0}},
     "healing_salve": {"name": "Healing Salve", "type": "consumable", "stack": 10, "icon": "", "description": "Restores health."},
-    "light_elixir": {"name": "Light Elixir", "type": "consumable", "stack": 10, "icon": "", "description": "Restores lantern charge."}
+    "light_elixir": {"name": "Light Elixir", "type": "consumable", "stack": 10, "icon": "", "description": "Restores lantern charge."},
+    "starfall_glass": {"name": "Starfall Glass", "type": "material", "stack": 99, "icon": "", "description": "Star-polished glass from Starfall Rise."},
+    "mirror_shard": {"name": "Mirror Shard", "type": "material", "stack": 99, "icon": "", "description": "A shard of a broken star mirror."}
   }
 }
