@@ -1,4 +1,4 @@
-extends "res://scripts/dungeons/dungeon.gd"
+extends "res://scripts/dungeons/dungeon_root.gd"
 ## The Glass Deep: light-and-mirror puzzle, falling-shard hazard, spire-glass loot.
 
 var mirror_puzzle_solved: bool = false
@@ -8,6 +8,7 @@ var falling_shard_hazard: bool = true
 var shards_fallen: int = 0
 
 func _ready() -> void:
+	boss_scene = "res://scenes/bosses/last_warden.tscn"
 	super._ready()
 	dungeon_name = "The Glass Deep"
 	rooms = ["Entrance", "MirrorChamber", "ShardHall", "BossRoom"]

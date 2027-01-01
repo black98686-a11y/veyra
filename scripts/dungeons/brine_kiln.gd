@@ -1,4 +1,4 @@
-extends "res://scripts/dungeons/dungeon.gd"
+extends "res://scripts/dungeons/dungeon_root.gd"
 ## The Brine Kiln: four rooms, a shifting gust tide hazard, saltglass loot.
 
 var gust_tide_hazard: bool = true
@@ -8,6 +8,7 @@ var gusts_survived: int = 0
 var sheltered: bool = false
 
 func _ready() -> void:
+	boss_scene = "res://scenes/bosses/saltwind_matron.tscn"
 	super._ready()
 	dungeon_name = "The Brine Kiln"
 	rooms = ["Entrance", "SaltHall", "GustGallery", "BossRoom"]

@@ -1,4 +1,4 @@
-extends "res://scripts/dungeons/dungeon.gd"
+extends "res://scripts/dungeons/dungeon_root.gd"
 ## The Mirror Hollow: rising water hazard, lily loot.
 
 var water_level: float = 0.0
@@ -6,6 +6,7 @@ var water_rising: bool = true
 var lily_loot: bool = true
 
 func _ready() -> void:
+	boss_scene = "res://scenes/bosses/fen_widow.tscn"
 	super._ready()
 	dungeon_name = "Mirror Hollow"
 	rooms = ["Entrance", "MirrorChamber", "RisingWater", "BossRoom"]

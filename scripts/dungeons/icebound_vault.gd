@@ -1,10 +1,11 @@
-extends "res://scripts/dungeons/dungeon.gd"
+extends "res://scripts/dungeons/dungeon_root.gd"
 ## The Icebound Vault: cracking-ice floors, falling-icicle hazard, cold loot.
 
 var ice_cracked: bool = false
 var icicle_fall_active: bool = true
 
 func _ready() -> void:
+	boss_scene = "res://scenes/bosses/hoarfrost_chorister.tscn"
 	super._ready()
 	dungeon_name = "Icebound Vault"
 	rooms = ["Entrance", "IceChamber", "CrackingFloor", "BossRoom"]
