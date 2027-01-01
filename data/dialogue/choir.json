@@ -1,0 +1,57 @@
+{
+  "choirmaster_vale": {
+    "nodes": {
+      "start": {
+        "speaker": "Choirmaster Vale",
+        "text": "The arches sing when the wind is right. Listen for the low note.",
+        "choices": [
+          { "text": "Farewell.", "next": null }
+        ]
+      }
+    }
+  },
+  "stonecutter_ruth": {
+    "nodes": {
+      "start": {
+        "speaker": "Stonecutter Ruth",
+        "text": "Limestone cuts clean, but the wind carves it finer than any chisel.",
+        "choices": [
+          { "text": "Farewell.", "next": null }
+        ]
+      }
+    }
+  },
+  "bellows_boy_pip": {
+    "nodes": {
+      "start": {
+        "speaker": "Bellows Boy Pip",
+        "text": "I pump the bellows for the glass. The wind does the rest.",
+        "choices": [
+          { "text": "Farewell.", "next": null }
+        ]
+      }
+    }
+  },
+  "herder_anse": {
+    "nodes": {
+      "start": {
+        "speaker": "Herder Anse",
+        "text": "The goats know which arches hum before the wind arrives.",
+        "choices": [
+          { "text": "Farewell.", "next": null }
+        ]
+      }
+    }
+  },
+  "keeper_lune": {
+    "nodes": {
+      "start": {
+        "speaker": "Keeper of Arches Lune",
+        "text": "Each arch remembers a note. Keep them clear and the choir stays whole.",
+        "choices": [
+          { "text": "Farewell.", "next": null }
+        ]
+      }
+    }
+  }
+}
