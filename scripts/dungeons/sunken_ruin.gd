@@ -3,8 +3,9 @@ extends "res://scripts/dungeons/dungeon_root.gd"
 
 func _ready() -> void:
 	boss_scene = "res://scenes/bosses/sunken_ruin_boss.tscn"
-	super._ready()
 	dungeon_name = "Sunken Ruin"
 	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
+	dungeon_objective = "Cross the collapsing floors."
+	super._ready()

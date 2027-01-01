@@ -6,11 +6,12 @@ var wind_push_active: bool = true
 
 func _ready() -> void:
 	boss_scene = "res://scenes/bosses/storm_herald.tscn"
-	super._ready()
 	dungeon_name = "Storm Cathedral"
 	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
+	dungeon_objective = "Solve the rods and stop the wind."
+	super._ready()
 
 func solve_rods() -> void:
 	lightning_rod_active = false

@@ -6,11 +6,12 @@ var side_room_hidden: bool = true
 
 func _ready() -> void:
 	boss_scene = "res://scenes/bosses/harbour_serpent.tscn"
-	super._ready()
 	dungeon_name = "Tide Vault"
 	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
+	dungeon_objective = "Rise above the tide."
+	super._ready()
 
 func reveal_side_room() -> void:
 	side_room_hidden = false

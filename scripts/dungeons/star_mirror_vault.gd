@@ -9,12 +9,13 @@ var sheltered: bool = false
 
 func _ready() -> void:
 	boss_scene = "res://scenes/bosses/starfall_keeper.tscn"
-	enemy_scenes = ["res://scenes/enemies/mirror_wisp.tscn", "res://scenes/enemies/lens_crawler.tscn"]
-	super._ready()
 	dungeon_name = "The Star Mirror Vault"
 	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
+	enemy_scenes = ["res://scenes/enemies/mirror_wisp.tscn", "res://scenes/enemies/lens_crawler.tscn"]
+	dungeon_objective = "Survive the star beam."
+	super._ready()
 
 func trigger_star_beam() -> void:
 	star_beam_hazard = true

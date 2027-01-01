@@ -16,12 +16,13 @@ var open_way: bool = false
 
 func _ready() -> void:
 	boss_scene = "res://scenes/bosses/starfall_warden.tscn"
-	enemy_scenes = ["res://scenes/enemies/mirror_wisp.tscn", "res://scenes/enemies/lens_crawler.tscn"]
-	super._ready()
 	dungeon_name = "The Orrery Deep"
 	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
+	enemy_scenes = ["res://scenes/enemies/mirror_wisp.tscn", "res://scenes/enemies/lens_crawler.tscn"]
+	dungeon_objective = "Align the lens and survive the beam."
+	super._ready()
 
 func trigger_mirror_beam() -> void:
 	mirror_beam_hazard = true
