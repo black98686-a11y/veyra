@@ -70,6 +70,7 @@ func run_pattern(pattern_name: String) -> void:
 			start_stagger(stagger_window)
 
 func _drop_loot() -> void:
+	# Drop starfall_core and 300 coins (visual markers).
 	if has_node("/root/InventoryManager"):
 		get_node("/root/InventoryManager").add_item("starfall_core", 1)
 		get_node("/root/InventoryManager").add_item("coins", 300)
