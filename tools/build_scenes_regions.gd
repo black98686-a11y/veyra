@@ -1,7 +1,6 @@
 extends RefCounted
 class_name BuildScenesRegions
 
-
 static func build_regions(root: Node3D) -> void:
 		# --- New regions (Ashfall Reach, Glass Fen) ---
 		var ashfall := Node3D.new()
@@ -124,10 +123,26 @@ static func build_regions(root: Node3D) -> void:
 		mirrorhold.set_script(load("res://scripts/world/mirrorhold.gd"))
 		root.add_child(mirrorhold)
 
-		# Dungeon entrance for region 13: Orrery Deep, reachable from Mirrorhold.
-		var orrery_entrance := Node3D.new()
-		orrery_entrance.name = "OrreryDeepEntrance"
-		orrery_entrance.position = Vector3(WorldLayout.MIRRORHOLD_CENTER.x, WorldLayout.height_at(WorldLayout.MIRRORHOLD_CENTER.x, WorldLayout.MIRRORHOLD_CENTER.y), WorldLayout.MIRRORHOLD_CENTER.y)
-		orrery_entrance.set_meta("dungeon_scene", "res://scenes/dungeons/orrery_deep.tscn")
-		root.add_child(orrery_entrance)
-
+		var _door_specs := [
+			["OrreryDeepDoor", "res://scenes/dungeons/orrery_deep.tscn", "Orrery Deep", WorldLayout.MIRRORHOLD_CENTER],
+			["EmberVaultDoor", "res://scenes/dungeons/ember_vault.tscn", "Ember Vault", WorldLayout.ASHFALL_CENTER],
+			["MirrorHollowDoor", "res://scenes/dungeons/mirror_hollow.tscn", "Mirror Hollow", WorldLayout.GLASSFEN_CENTER],
+			["IceboundVaultDoor", "res://scenes/dungeons/icebound_vault.tscn", "Icebound Vault", WorldLayout.FROSTFALL_CENTER],
+			["TideVaultDoor", "res://scenes/dungeons/tide_vault.tscn", "Tide Vault", WorldLayout.DROWNED_CENTER],
+			["StormCathedralDoor", "res://scenes/dungeons/storm_cathedral.tscn", "Storm Cathedral", WorldLayout.THUNDER_CENTER],
+			["SunkenRuinDoor", "res://scenes/dungeons/sunken_ruin.tscn", "Sunken Ruin", WorldLayout.VILLAGE3_CENTER],
+			["CrownSpireDoor", "res://scenes/dungeons/spire_beacon_puzzle.tscn", "Crown Spire", WorldLayout.SPIRE_CENTER],
+			["GlassDeepDoor", "res://scenes/dungeons/glass_deep.tscn", "Glass Deep", WorldLayout.SPIRE_CENTER],
+			["OrchardVaultDoor", "res://scenes/dungeons/orchard_vault.tscn", "Orchard Vault", WorldLayout.ORCHARD_CENTER],
+			["BrineKilnDoor", "res://scenes/dungeons/brine_kiln.tscn", "Brine Kiln", WorldLayout.TERRACE_CENTER],
+			["SeaCaveDoor", "res://scenes/dungeons/sea_cave.tscn", "Sea Cave", WorldLayout.VILLAGE2_CENTER],
+			["StarMirrorVaultDoor", "res://scenes/dungeons/star_mirror_vault.tscn", "Star Mirror Vault", WorldLayout.STARFALL_CENTER],
+		]
+		for _ds in _door_specs:
+			var _door := (load("res://scenes/world/dungeon_door.tscn") as PackedScene).instantiate()
+			_door.name = _ds[0]
+			_door.dungeon_scene = _ds[1]
+			_door.door_name = "The " + _ds[2]
+			var _dc: Vector2 = _ds[3]
+			_door.position = Vector3(_dc.x, WorldLayout.height_at(_dc.x, _dc.y), _dc.y)
+			root.add_child(_door)
