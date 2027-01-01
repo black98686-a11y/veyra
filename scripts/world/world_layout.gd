@@ -157,6 +157,11 @@ const BLACKGLASS_COAST_PATH: Array[Vector2] = [
 	Vector2(170.0, 130.0),
 ]
 
+## Dry amber steppe at the south-west edge: "The Amber Reach".
+const AMBER_CENTER: Vector2 = Vector2(-160.0, 160.0)
+const AMBER_HEIGHT: float = 8.0
+const AMBER_RADIUS: float = 40.0
+
 ## Safe path from the Saltwind Terraces into Starfall Rise.
 const STARFALL_RISE_PATH: Array[Vector2] = [
 	Vector2(200.0, -130.0),
@@ -306,6 +311,11 @@ static func height_at(x: float, z: float) -> float:
 	var tbg: float = 1.0 - smoothstep(BLACKGLASS_COAST_RADIUS, BLACKGLASS_COAST_RADIUS + 16.0, dbg)
 	h = lerpf(h, BLACKGLASS_COAST_HEIGHT, tbg)
 
+	# Amber Reach dry steppe.
+	var dam: float = Vector2(x, z).distance_to(AMBER_CENTER)
+	var tam: float = 1.0 - smoothstep(AMBER_RADIUS, AMBER_RADIUS + 16.0, dam)
+	h = lerpf(h, AMBER_HEIGHT, tam)
+
 	return h
 
 
@@ -358,7 +368,7 @@ static func forest_density(x: float, z: float) -> float:
 	return _noise_forest.get_noise_2d(x, z)
 
 
-## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken crown spire,11=lantern orchard,12=saltwind terraces,13=starfall rise,14=black glass coast.
+## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken crown spire,11=lantern orchard,12=saltwind terraces,13=starfall rise,14=black glass coast,15=amber reach.
 static func biome_at(x: float, z: float) -> int:
 	_ensure_noise()
 	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
@@ -377,6 +387,8 @@ static func biome_at(x: float, z: float) -> int:
 		return 5
 	if x > 150.0 and z > 100.0:
 		return 14
+	if x < -120.0 and z > 120.0:
+		return 15
 	if z > 80.0:
 		return 6
 	if x > 80.0:
@@ -414,4 +426,5 @@ static func biome_height_mod(biome: int) -> float:
 		12: return 1.8
 		13: return 1.5
 		14: return 1.0
+		15: return 1.0
 		_: return 0.0
