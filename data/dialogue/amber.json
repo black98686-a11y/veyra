@@ -1,0 +1,57 @@
+{
+  "warden_amber": {
+    "nodes": {
+      "start": {
+        "speaker": "Warden Amber",
+        "text": "The Amber Reach is dry and open. Watch the gullies; they hide sharp stone and old wire.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  },
+  "smith_dust": {
+    "nodes": {
+      "start": {
+        "speaker": "Smith Dust",
+        "text": "Red grass and amber resin both work well. Bring me grass and I will weave it into rope.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  },
+  "herbalist_grass": {
+    "nodes": {
+      "start": {
+        "speaker": "Herbalist Grass",
+        "text": "The steppe herbs are tough and bitter. They make a strong salve for wind-burned skin.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  },
+  "farmer_reed": {
+    "nodes": {
+      "start": {
+        "speaker": "Farmer Reed",
+        "text": "The grain pit stays cool even in the amber sun. We store the harvest there until the rains.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  },
+  "elder_reach": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Reach",
+        "text": "We came here for the open sky. The poles hum at dusk; that sound means home.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "quests": [
+    {"id":"side_amber_grass","title":"Tall Red Grass for Smith","stages":[{"journal":"Collect tall red grass from the steppe.","objectives":[{"id":"collect_grass","text":"Collect 5 tall red grass","done":false}]},{"journal":"Deliver to Smith Dust.","objectives":[{"id":"deliver_grass","text":"Deliver grass","done":false}]}],"reward":{"coins":40,"material":"amber_grass","amount":2}},
+    {"id":"side_amber_resin","title":"Resin from the Poles","stages":[{"journal":"Tap amber resin from the humming poles.","objectives":[{"id":"tap_resin","text":"Tap 3 resin","done":false}]},{"journal":"Bring resin to Herbalist Grass.","objectives":[{"id":"bring_resin","text":"Bring resin","done":false}]}],"reward":{"coins":35,"material":"amber_resin","amount":2}},
+    {"id":"side_amber_gully","title":"Dry Gully Survey","stages":[{"journal":"Walk the dry river gullies of the reach.","objectives":[{"id":"walk_gully","text":"Walk the gullies","done":false}]},{"journal":"Report back to Warden Amber.","objectives":[{"id":"report_warden","text":"Report to Warden","done":false}]}],"reward":{"coins":30}},
+    {"id":"side_amber_tower","title":"Fire Watch","stages":[{"journal":"Climb the fire-watch tower and scan the steppe.","objectives":[{"id":"climb_tower","text":"Climb the tower","done":false}]},{"journal":"Report sightings to Elder Reach.","objectives":[{"id":"report_elder","text":"Report to Elder","done":false}]},{"journal":"Rest and recover at Amberhollow.","objectives":[{"id":"rest","text":"Rest at Amberhollow","done":false}]}],"reward":{"coins":50,"material":"amber_grass","amount":1}}
+  ]
+}
