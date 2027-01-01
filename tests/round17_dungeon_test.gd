@@ -1,0 +1,169 @@
+extends Node
+
+var _passes: int = 0
+var _failures: int = 0
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	await get_tree().process_frame
+	if get_parent() != get_tree().root:
+		reparent(get_tree().root)
+	await _run()
+
+func _check(cond: bool, label: String) -> void:
+	if cond:
+		_passes += 1
+		print("PASS  " + label)
+	else:
+		_failures += 1
+		print("FAIL  " + label)
+
+func _run() -> void:
+	# Dungeon scene loads
+	var ds = load("res://scenes/dungeons/silent_nave.tscn")
+	_check(ds != null, "silent_nave scene loads")
+	if ds == null:
+		_finish()
+		return
+	var dinst = ds.instantiate()
+	add_child(dinst)
+	await get_tree().process_frame
+	_check(dinst.get_node_or_null("Player") != null, "dungeon has player")
+	_check(dinst.find_child("Floor", true, false) != null, "dungeon has floor")
+	var bodies = dinst.find_children("*", "StaticBody3D", true, false)
+	var shape_count := 0
+	for b in bodies:
+		for sh in b.get_children():
+			if sh is CollisionShape3D:
+				shape_count += 1
+	_check(bodies.size() >= 1 and shape_count >= 5, "dungeon has collision (%d bodies, %d shapes)" % [bodies.size(), shape_count])
+	_check(dinst.find_child("Hazard", true, false) != null, "dungeon has hazard 1")
+	var haz2 = dinst.find_child("Hazard2", true, false)
+	_check(haz2 != null, "dungeon has hazard 2")
+	if haz2 != null:
+		_check(float(haz2.damage) > 0.0, "hazard dmg from data")
+	var exit_node = dinst.find_child("DungeonExit", true, false)
+	_check(exit_node != null, "dungeon has DungeonExit")
+	var boss_node = dinst.get_node_or_null("Boss")
+	_check(boss_node != null, "dungeon spawns boss")
+	if boss_node != null:
+		var bn = boss_node.get("boss_name")
+		_check(bn != null and str(bn) == "Hollow Cantor", "boss name Hollow Cantor")
+	_check(dinst.rooms is Array and dinst.rooms.size() == 4, "dungeon has 4 rooms")
+	if dinst.rooms is Array and dinst.rooms.size() == 4:
+		_check(str(dinst.rooms[0]) == "Entrance", "room 0 Entrance")
+		_check(str(dinst.rooms[1]) == "ArchWalk", "room 1 ArchWalk")
+		_check(str(dinst.rooms[2]) == "ChoirPit", "room 2 ChoirPit")
+		_check(str(dinst.rooms[3]) == "BossRoom", "room 3 BossRoom")
+	dinst.queue_free()
+	await get_tree().process_frame
+
+	# Boss script: 3 phases
+	var boss_script = load("res://scripts/bosses/silent_nave_boss.gd")
+	_check(boss_script != null and boss_script.can_instantiate(), "boss script loads")
+	if boss_script != null:
+		var b = boss_script.new()
+		add_child(b)
+		await get_tree().process_frame
+		_check(b != null, "boss instantiates")
+		_check(float(b.max_health) > 0.0, "boss has health")
+		_check(str(b.unique_drop) == "choir_heart", "boss unique drop")
+		b.take_damage(b.max_health * 0.5)
+		_check(int(b.phase) >= 2, "boss reaches phase 2")
+		b.take_damage(b.max_health * 0.5)
+		_check(int(b.phase) >= 3, "boss reaches phase 3")
+		b.run_pattern("glass_note")
+		_check(b.is_staggered, "boss staggers")
+		b.free()
+
+	# Enemies: 2 new entries in enemies.json
+	var f = FileAccess.open("res://data/enemies.json", FileAccess.READ)
+	var txt = f.get_as_text() if f != null else ""
+	if f != null:
+		f.close()
+	var parsed = JSON.parse_string(txt)
+	var sn_entries: Array = []
+	if parsed is Array:
+		for row in parsed:
+			if row is Dictionary and str(row.get("dungeon", "")) == "silent_nave":
+				sn_entries.append(row)
+	_check(sn_entries.size() >= 2, "silent_nave has >=2 enemies (%d)" % sn_entries.size())
+	var has_ash := false
+	var has_wisp := false
+	for row in sn_entries:
+		if row is Dictionary:
+			if str(row.get("id", "")) == "choir_ash_crawler" and str(row.get("name", "")) == "Ash Crawler":
+				has_ash = true
+			if str(row.get("id", "")) == "choir_hymn_wisp" and str(row.get("name", "")) == "Hymn Wisp":
+				has_wisp = true
+	_check(has_ash, "choir_ash_crawler Ash Crawler present")
+	_check(has_wisp, "choir_hymn_wisp Hymn Wisp present")
+
+	# hazards.json has silent_nave entry
+	var hf = FileAccess.open("res://data/hazards.json", FileAccess.READ)
+	var htxt = hf.get_as_text() if hf != null else ""
+	if hf != null:
+		hf.close()
+	var hparsed = JSON.parse_string(htxt)
+	var hfound := false
+	var hkind := ""
+	if hparsed is Array:
+		for row in hparsed:
+			if row is Dictionary and str(row.get("dungeon", "")) == "silent_nave":
+				hfound = true
+				hkind = str(row.get("kind", ""))
+	_check(hfound, "hazards.json has silent_nave entry")
+	_check(hkind == "flame", "silent_nave hazard kind flame")
+
+	# Secrets: 88-93
+	var sm = get_node("/root/SecretManager")
+	_check(sm != null, "SecretManager present")
+	if sm != null:
+		_check(sm.fragments.has("secret_88"), "secret_88 exists")
+		_check(sm.fragments.has("secret_93"), "secret_93 exists")
+		_check(sm.fragments.size() >= 93, "secrets count >= 93 (%d)" % sm.fragments.size())
+
+	# Quest line
+	var qf = FileAccess.open("res://data/quests/choir.json", FileAccess.READ)
+	var qtxt = qf.get_as_text() if qf != null else ""
+	if qf != null:
+		qf.close()
+	var qparsed = JSON.parse_string(qtxt)
+	var has_main := false
+	var main_stages := 0
+	if qparsed is Dictionary and qparsed.has("quests"):
+		for q in qparsed["quests"]:
+			if q is Dictionary and str(q.get("title", "")) == "The Hollow Cantor":
+				has_main = true
+				var st = q.get("stages", [])
+				if st is Array:
+					main_stages = st.size()
+	_check(has_main, "choir has The Hollow Cantor quest")
+	_check(main_stages == 3, "Hollow Cantor has 3 stages (%d)" % main_stages)
+
+	# Door spec in doors.gd
+	var bsr = FileAccess.open("res://tools/build/doors.gd", FileAccess.READ)
+	var bsrc = bsr.get_as_text() if bsr != null else ""
+	if bsr != null:
+		bsr.close()
+	_check(bsrc.find("silent_nave.tscn") != -1, "door spec includes silent_nave")
+
+	# Door wired in main world
+	var world = load("res://scenes/world/main_world.tscn")
+	_check(world != null, "main world scene loads")
+	if world != null:
+		var winst = world.instantiate()
+		add_child(winst)
+		await get_tree().process_frame
+		_check(winst.get_node_or_null("SilentNaveDoor") != null, "SilentNaveDoor wired in main world")
+		winst.queue_free()
+		await get_tree().process_frame
+
+	_finish()
+
+func _finish() -> void:
+	print("=== %d passed, %d failed ===" % [_passes, _failures])
+	if _failures > 0:
+		get_tree().quit(1)
+	else:
+		get_tree().quit(0)

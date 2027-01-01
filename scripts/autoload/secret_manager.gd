@@ -89,7 +89,13 @@ var fragments: Dictionary = {
 	"secret_84": "Mist holds the sunken crown's echo.",
 	"secret_85": "Lowfen endures on soft ground.",
 	"secret_86": "The bellringer counts every toll.",
-	"secret_87": "Nineteen lights make the moor complete."
+	"secret_87": "Nineteen lights make the moor complete.",
+	"secret_88": "The choir keeps what the arch forgot.",
+	"secret_89": "Wind remembers the hollow cantor's note.",
+	"secret_90": "Glass hearts hold the nave's last song.",
+	"secret_91": "Choirhold endures where the arches turn.",
+	"secret_92": "The cantor counts every silent toll.",
+	"secret_93": "Twenty lights make the choir complete."
 }
 
 signal secret_collected(secret_id: String)

@@ -1,6 +1,8 @@
 extends Area3D
 ## Simple dungeon hazard: damages the player on contact.
 
+var damage: float = 6.0
+
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 

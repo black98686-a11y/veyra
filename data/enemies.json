@@ -46,5 +46,7 @@
 {"id":"amber_deep_crawler","kind":"crawler","name":"Gully Crawler","color":"#cc6633","health":8,"damage":1,"speed":5.0,"drop_item":"amber_warden_core","dungeon":"amber_deep"},
 {"id":"amber_deep_wisp","kind":"wisp","name":"Dust Wisp","color":"#ddaa66","health":14,"damage":2,"speed":2.5,"drop_item":"amber_warden_core","dungeon":"amber_deep"},
 {"id":"sable_bog_crawler","kind":"crawler","name":"Bog Crawler","color":"#224433","health":8,"damage":1,"speed":5.0,"drop_item":"moor_bell_core","dungeon":"bell_hollow"},
-{"id":"sable_mist_wisp","kind":"wisp","name":"Mist Wisp","color":"#668877","health":14,"damage":2,"speed":2.5,"drop_item":"moor_bell_core","dungeon":"bell_hollow"}
+{"id":"sable_mist_wisp","kind":"wisp","name":"Mist Wisp","color":"#668877","health":14,"damage":2,"speed":2.5,"drop_item":"moor_bell_core","dungeon":"bell_hollow"},
+{"id":"choir_ash_crawler","kind":"crawler","name":"Ash Crawler","color":"#aaaaaa","health":8,"damage":1,"speed":6.0,"drop_item":"starfall_glass","dungeon":"silent_nave"},
+{"id":"choir_hymn_wisp","kind":"wisp","name":"Hymn Wisp","color":"#cccccc","health":14,"damage":2,"speed":2.0,"drop_item":"starfall_glass","dungeon":"silent_nave"}
 ]

@@ -5,7 +5,10 @@
         "speaker": "Choirmaster Vale",
         "text": "The arches sing when the wind is right. Listen for the low note.",
         "choices": [
-          { "text": "Farewell.", "next": null }
+          {
+            "text": "Farewell.",
+            "next": null
+          }
         ]
       }
     }
@@ -16,7 +19,10 @@
         "speaker": "Stonecutter Ruth",
         "text": "Limestone cuts clean, but the wind carves it finer than any chisel.",
         "choices": [
-          { "text": "Farewell.", "next": null }
+          {
+            "text": "Farewell.",
+            "next": null
+          }
         ]
       }
     }
@@ -27,7 +33,10 @@
         "speaker": "Bellows Boy Pip",
         "text": "I pump the bellows for the glass. The wind does the rest.",
         "choices": [
-          { "text": "Farewell.", "next": null }
+          {
+            "text": "Farewell.",
+            "next": null
+          }
         ]
       }
     }
@@ -38,7 +47,10 @@
         "speaker": "Herder Anse",
         "text": "The goats know which arches hum before the wind arrives.",
         "choices": [
-          { "text": "Farewell.", "next": null }
+          {
+            "text": "Farewell.",
+            "next": null
+          }
         ]
       }
     }
@@ -49,7 +61,24 @@
         "speaker": "Keeper of Arches Lune",
         "text": "Each arch remembers a note. Keep them clear and the choir stays whole.",
         "choices": [
-          { "text": "Farewell.", "next": null }
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "hollow_cantor": {
+    "nodes": {
+      "start": {
+        "speaker": "Hollow Cantor",
+        "text": "The nave is silent until you listen. Then it sings your name.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
         ]
       }
     }

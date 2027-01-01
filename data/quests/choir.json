@@ -7,23 +7,39 @@
         {
           "journal": "Count the wind-carved arches along the limestone ridge.",
           "objectives": [
-            { "id": "count_arches", "text": "Count the arches", "done": false }
+            {
+              "id": "count_arches",
+              "text": "Count the arches",
+              "done": false
+            }
           ]
         },
         {
           "journal": "Bring choir glass shards to Stonecutter Ruth.",
           "objectives": [
-            { "id": "bring_glass", "text": "Bring choir glass", "done": false }
+            {
+              "id": "bring_glass",
+              "text": "Bring choir glass",
+              "done": false
+            }
           ]
         },
         {
           "journal": "Rest in Choirhold after the survey.",
           "objectives": [
-            { "id": "rest_choirhold", "text": "Rest in Choirhold", "done": false }
+            {
+              "id": "rest_choirhold",
+              "text": "Rest in Choirhold",
+              "done": false
+            }
           ]
         }
       ],
-      "reward": { "coins": 40, "material": "choir_glass", "amount": 2 }
+      "reward": {
+        "coins": 40,
+        "material": "choir_glass",
+        "amount": 2
+      }
     },
     {
       "id": "side_wind_reeds",
@@ -32,23 +48,37 @@
         {
           "journal": "Gather wind reeds from the dry grass.",
           "objectives": [
-            { "id": "gather_reeds", "text": "Gather wind reeds", "done": false }
+            {
+              "id": "gather_reeds",
+              "text": "Gather wind reeds",
+              "done": false
+            }
           ]
         },
         {
           "journal": "Deliver the reeds to Bellows Boy Pip.",
           "objectives": [
-            { "id": "deliver_reeds", "text": "Deliver reeds", "done": false }
+            {
+              "id": "deliver_reeds",
+              "text": "Deliver reeds",
+              "done": false
+            }
           ]
         },
         {
           "journal": "Hear the reeds hum in the arch ring.",
           "objectives": [
-            { "id": "hear_hum", "text": "Hear the reeds hum", "done": false }
+            {
+              "id": "hear_hum",
+              "text": "Hear the reeds hum",
+              "done": false
+            }
           ]
         }
       ],
-      "reward": { "coins": 35 }
+      "reward": {
+        "coins": 35
+      }
     },
     {
       "id": "side_herder_anse",
@@ -57,23 +87,39 @@
         {
           "journal": "Find the lost goats among the arches.",
           "objectives": [
-            { "id": "find_goats", "text": "Find the goats", "done": false }
+            {
+              "id": "find_goats",
+              "text": "Find the goats",
+              "done": false
+            }
           ]
         },
         {
           "journal": "Return them to Herder Anse.",
           "objectives": [
-            { "id": "return_goats", "text": "Return goats", "done": false }
+            {
+              "id": "return_goats",
+              "text": "Return goats",
+              "done": false
+            }
           ]
         },
         {
           "journal": "Share a meal at Choirhold.",
           "objectives": [
-            { "id": "share_meal", "text": "Share a meal", "done": false }
+            {
+              "id": "share_meal",
+              "text": "Share a meal",
+              "done": false
+            }
           ]
         }
       ],
-      "reward": { "coins": 45, "material": "wind_reed", "amount": 1 }
+      "reward": {
+        "coins": 45,
+        "material": "wind_reed",
+        "amount": 1
+      }
     },
     {
       "id": "side_keeper_lune",
@@ -82,23 +128,83 @@
         {
           "journal": "Speak with Keeper of Arches Lune.",
           "objectives": [
-            { "id": "speak_lune", "text": "Speak with Lune", "done": false }
+            {
+              "id": "speak_lune",
+              "text": "Speak with Lune",
+              "done": false
+            }
           ]
         },
         {
           "journal": "Clean the wind well.",
           "objectives": [
-            { "id": "clean_well", "text": "Clean the wind well", "done": false }
+            {
+              "id": "clean_well",
+              "text": "Clean the wind well",
+              "done": false
+            }
           ]
         },
         {
           "journal": "Ring the arch at dawn.",
           "objectives": [
-            { "id": "ring_arch", "text": "Ring the arch", "done": false }
+            {
+              "id": "ring_arch",
+              "text": "Ring the arch",
+              "done": false
+            }
           ]
         }
       ],
-      "reward": { "coins": 50 }
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "main_hollow_cantor",
+      "title": "The Hollow Cantor",
+      "stages": [
+        {
+          "journal": "Find the Silent Nave entrance in The Hollow Choir.",
+          "objectives": [
+            {
+              "id": "find_entrance",
+              "text": "Find the Silent Nave entrance",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Reach the Hollow Cantor in the boss room.",
+          "objectives": [
+            {
+              "id": "reach_cantor",
+              "text": "Reach the Hollow Cantor",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat the Hollow Cantor and take the choir_heart.",
+          "objectives": [
+            {
+              "id": "defeat_cantor",
+              "text": "Defeat the Hollow Cantor",
+              "done": false
+            },
+            {
+              "id": "take_heart",
+              "text": "Take choir_heart",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 200,
+        "material": "relic",
+        "amount": 1
+      }
     }
   ]
 }
