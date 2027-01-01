@@ -171,7 +171,7 @@ func _sync_quest_manager() -> void:
 	var qm = get_node("/root/QuestManager")
 	qm.player_coins = get_count("coins")
 	qm.lantern_fuel = float(get_count("lantern_fuel"))
-	var mats := ["iron", "herb", "pearl", "relic", "tideglass", "lanternfruit", "saltglass"]
+	var mats := ["iron", "herb", "pearl", "relic", "tideglass", "lanternfruit", "saltglass", "starglass"]
 	var dict: Dictionary = {}
 	for m in mats:
 		dict[m] = get_count(m)
