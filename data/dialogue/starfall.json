@@ -1,0 +1,6 @@
+{
+  "warden_rise": {"nodes":{"start":{"speaker":"Warden Star","text":"Starfall Rise keeps its broken observatory. The star beams sweep the courtyard; do not stand in their path.","choices":[{"text":"Farewell.","next":null}]}}},
+  "smith_mirror": {"nodes":{"start":{"speaker":"Smith Prism","text":"The star mirrors on the roof still turn and read the old sky. Their glass is rare and bright.","choices":[{"text":"Farewell.","next":null}]}}},
+  "lensmaker_rise": {"nodes":{"start":{"speaker":"Lens-Maker Luma","text":"A lens cracked and scattered into three shards near the observatory. Bring them to me and I will mend it.","choices":[{"text":"Farewell.","next":null}]}}},
+  "elder_rise": {"nodes":{"start":{"speaker":"Elder Comet","text":"The Warden guards the Star Mirror Vault below. She reads the beams and keeps the deep light.","choices":[{"text":"Farewell.","next":null}]}}}
+}
