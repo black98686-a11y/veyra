@@ -6,7 +6,9 @@ signal quest_completed(quest_id: String)
 signal objective_updated(quest_id: String, objective_id: String)
 signal faction_changed(faction: String, value: int)
 
+const QUESTS_DIR := "res://data/quests"
 const QUESTS_PATH := "res://data/quests.json"
+const QUEST_FILE_ORDER := ["core.json", "ashfall.json", "fen.json", "frost.json", "drowned.json", "steppe.json", "spire.json", "orchard.json", "terraces.json", "observatory.json", "starfall.json"]
 
 var quests: Dictionary = {}
 var active_quests: Dictionary = {}
@@ -25,6 +27,30 @@ func _ready() -> void:
 	_load_quests()
 
 func _load_quests() -> void:
+	var files: Array[String] = []
+	var dir := DirAccess.open(QUESTS_DIR)
+	if dir != null:
+		dir.list_dir_begin()
+		var n := dir.get_next()
+		while n != "":
+			if (not dir.current_is_dir()) and n.ends_with(".json"):
+				files.append(n)
+			n = dir.get_next()
+		dir.list_dir_end()
+	if not files.is_empty():
+		# Load in a stable order so quest insertion order is preserved.
+		var ordered: Array[String] = []
+		for wanted in QUEST_FILE_ORDER:
+			if files.has(wanted):
+				ordered.append(wanted)
+				files.erase(wanted)
+		files.sort()
+		for f in files:
+			ordered.append(f)
+		for f in ordered:
+			_load_quests_file(QUESTS_DIR + "/" + f)
+		return
+	# Fallback to the single big file.
 	if not FileAccess.file_exists(QUESTS_PATH):
 		return
 	var file := FileAccess.open(QUESTS_PATH, FileAccess.READ)
@@ -33,6 +59,22 @@ func _load_quests() -> void:
 	var json := JSON.new()
 	if json.parse(text) != OK:
 		push_error("QuestManager: failed to parse quests.json")
+		return
+	var data = json.data
+	if data is Dictionary and data.has("quests"):
+		for q in data["quests"]:
+			quests[q["id"]] = q
+
+
+func _load_quests_file(path: String) -> void:
+	if not FileAccess.file_exists(path):
+		return
+	var file := FileAccess.open(path, FileAccess.READ)
+	var text := file.get_as_text()
+	file.close()
+	var json := JSON.new()
+	if json.parse(text) != OK:
+		push_error("QuestManager: failed to parse " + path)
 		return
 	var data = json.data
 	if data is Dictionary and data.has("quests"):
