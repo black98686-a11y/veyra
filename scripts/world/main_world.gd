@@ -60,9 +60,14 @@ func _setup_gameplay() -> void:
 		weather.weather_changed.connect(_on_weather_changed)
 		_on_weather_changed(weather.current_state)
 	if player != null:
-		var spawn: Vector3 = WorldLayout.spawn_point()
-		player.global_position = spawn
-		player.spawn_position = spawn
+		if SceneFlow.dungeon_return_pending:
+			player.global_position = SceneFlow.dungeon_return_point
+			player.spawn_position = SceneFlow.dungeon_return_point
+			SceneFlow.dungeon_return_pending = false
+		else:
+			var spawn: Vector3 = WorldLayout.spawn_point()
+			player.global_position = spawn
+			player.spawn_position = spawn
 		if terrain != null:
 			terrain.set_target(player)
 		if player.camera_rig != null:
