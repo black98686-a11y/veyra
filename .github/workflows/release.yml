@@ -38,7 +38,7 @@ jobs:
           unzip -q -o godot.zip
           chmod +x "${GODOT_BIN}"
           echo "$HOME" >> "$GITHUB_PATH"
-          godot --version
+          "$HOME/${GODOT_BIN}" --version
 
       - name: Download and install export templates
         run: |
