@@ -119,7 +119,7 @@ func _run() -> void:
 	_check(has_main, "blackglass has main quest line")
 
 	# Door spec in build_scenes_regions
-	var bsr = FileAccess.open("res://tools/build_scenes_regions.gd", FileAccess.READ)
+	var bsr = FileAccess.open("res://tools/build/doors.gd", FileAccess.READ)
 	var bsrc = bsr.get_as_text() if bsr != null else ""
 	if bsr != null:
 		bsr.close()

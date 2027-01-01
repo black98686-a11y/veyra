@@ -67,7 +67,7 @@ func _run() -> void:
 	_check(all_have_exit, "all dungeon scenes have an exit door")
 
 	# build_scenes_regions.gd places doors
-	var f = FileAccess.open("res://tools/build_scenes_regions.gd", FileAccess.READ)
+	var f = FileAccess.open("res://tools/build/doors.gd", FileAccess.READ)
 	var src := ""
 	if f != null:
 		src = f.get_as_text()
