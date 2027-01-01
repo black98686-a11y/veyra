@@ -9,7 +9,7 @@ func _ready() -> void:
 	boss_scene = "res://scenes/bosses/fen_widow.tscn"
 	super._ready()
 	dungeon_name = "Mirror Hollow"
-	rooms = ["Entrance", "MirrorChamber", "RisingWater", "BossRoom"]
+	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
 

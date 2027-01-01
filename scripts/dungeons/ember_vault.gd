@@ -9,7 +9,7 @@ func _ready() -> void:
 	boss_scene = "res://scenes/bosses/cinder_warden.tscn"
 	super._ready()
 	dungeon_name = "Ember Vault"
-	rooms = ["Entrance", "FireChamber", "TimedGate", "BossRoom"]
+	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
 

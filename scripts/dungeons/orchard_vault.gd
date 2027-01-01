@@ -11,7 +11,7 @@ func _ready() -> void:
 	boss_scene = "res://scenes/bosses/orchard_keeper.tscn"
 	super._ready()
 	dungeon_name = "The Orchard Vault"
-	rooms = ["Entrance", "PressRoom", "FruitHall", "BossRoom"]
+	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
 

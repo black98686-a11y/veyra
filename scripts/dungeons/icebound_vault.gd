@@ -8,7 +8,7 @@ func _ready() -> void:
 	boss_scene = "res://scenes/bosses/hoarfrost_chorister.tscn"
 	super._ready()
 	dungeon_name = "Icebound Vault"
-	rooms = ["Entrance", "IceChamber", "CrackingFloor", "BossRoom"]
+	rooms = ["Entrance", "BossRoom"]
 	entrance_pos = Vector3(0, 0, 0)
 	exit_pos = Vector3(0, 0, -2)
 
