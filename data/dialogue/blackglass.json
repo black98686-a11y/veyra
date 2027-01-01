@@ -1,0 +1,57 @@
+{
+  "warden_glass": {
+    "nodes": {
+      "start": {
+        "speaker": "Warden Glass",
+        "text": "Black Glass Coast is quiet today. The shards ring in the wind; do not step on the sharp ones.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  },
+  "smith_shard": {
+    "nodes": {
+      "start": {
+        "speaker": "Smith Shard",
+        "text": "Black glass cuts clean and holds an edge. Bring me shards and I will shape them.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  },
+  "herbalist_coast": {
+    "nodes": {
+      "start": {
+        "speaker": "Herbalist Coast",
+        "text": "Salt-tolerant herbs grow between the glass. They soothe burns from the sharp shards.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  },
+  "fisher_tide": {
+    "nodes": {
+      "start": {
+        "speaker": "Fisher Tide",
+        "text": "The tide pools here are full of small bright fish. The glass keeps the predators away.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  },
+  "elder_glass": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Glass",
+        "text": "We settled this coast for its glass. It rings when the wind blows, like a bell of stone.",
+        "choices": [
+          {"text": "Farewell.", "next": null}
+        ]
+      }
+    }
+  }
+}

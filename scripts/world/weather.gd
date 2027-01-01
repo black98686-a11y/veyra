@@ -49,5 +49,7 @@ func region_weight(region: String) -> float:
 			return 0.7
 		"Starfall Rise":
 			return 0.7
+		"Black Glass Coast":
+			return 0.6
 		_:
 			return 1.0
