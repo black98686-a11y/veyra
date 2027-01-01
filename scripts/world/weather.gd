@@ -47,5 +47,7 @@ func region_weight(region: String) -> float:
 			return 0.8
 		"The Hollow Observatory":
 			return 0.7
+		"Starfall Rise":
+			return 0.7
 		_:
 			return 1.0
