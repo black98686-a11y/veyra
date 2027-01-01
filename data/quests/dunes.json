@@ -159,6 +159,52 @@
       "reward": {
         "coins": 50
       }
+    },
+    {
+      "id": "main_kiln_warden",
+      "title": "The Kiln Warden",
+      "stages": [
+        {
+          "journal": "Find the Glass Kiln entrance in The Cinder Dunes.",
+          "objectives": [
+            {
+              "id": "find_entrance",
+              "text": "Find the Glass Kiln entrance",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Reach the Kiln Warden Hask in the boss room.",
+          "objectives": [
+            {
+              "id": "reach_hask",
+              "text": "Reach the Kiln Warden",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat the Kiln Warden Hask and take the kiln_heart.",
+          "objectives": [
+            {
+              "id": "defeat_hask",
+              "text": "Defeat the Kiln Warden",
+              "done": false
+            },
+            {
+              "id": "take_heart",
+              "text": "Take kiln_heart",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 200,
+        "material": "relic",
+        "amount": 1
+      }
     }
   ]
 }
