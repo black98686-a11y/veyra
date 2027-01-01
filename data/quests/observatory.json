@@ -1,0 +1,8 @@
+{
+  "quests": [
+    {"id":"side_observatory_beam","title":"Between the Beams","stages":[{"journal":"Cross the Star Mirror Vault while the star beams sweep.","objectives":[{"id":"shelter_beam","text":"Shelter from the star beam","done":false}]},{"journal":"Return to Warden Star.","objectives":[{"id":"report_star","text":"Report to Warden Star","done":false}]}],"reward":{"coins":55,"material":"starglass","amount":2}},
+    {"id":"side_observatory_star","title":"Star Pans","stages":[{"journal":"Read five star mirrors in the observatory.","objectives":[{"id":"read_mirrors","text":"Read 5 star mirrors","done":false}]},{"journal":"Return to Herbalist Nebula.","objectives":[{"id":"return_nebula","text":"Return to Nebula","done":false}]}],"reward":{"coins":35,"material":"starglass","amount":2}},
+    {"id":"side_observatory_glass","title":"Starglass for Smith Mirror","stages":[{"journal":"Collect three starglass shards from the observatory.","objectives":[{"id":"collect_starglass","text":"Collect 3 starglass","done":false}]},{"journal":"Deliver to Smith Mirror.","objectives":[{"id":"deliver_starglass","text":"Deliver starglass","done":false}]}],"reward":{"coins":45,"material":"starglass","amount":3}},
+    {"id":"side_observatory_favour","title":"An Observatory Favour","stages":[{"journal":"Aid the folk of Starfall among the star mirrors.","objectives":[{"id":"aid_observatory","text":"Aid the observatory folk","done":false}]},{"journal":"Report to Elder Observatory.","objectives":[{"id":"report_observatory","text":"Report to Elder Observatory","done":false}]}],"reward":{"coins":60}}
+  ]
+}

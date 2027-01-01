@@ -1,0 +1,8 @@
+{
+  "quests": [
+    {"id":"main_ash","title":"The Ashfall Crown","stages":[{"journal":"Cross the safe path into the Ashfall Reach.","objectives":[{"id":"enter_ashfall","text":"Enter the Ashfall Reach","done":false}]},{"journal":"Reach Cinderhold and speak to Warden Ash.","objectives":[{"id":"talk_warden","text":"Talk to Warden Ash","done":false}]},{"journal":"Defeat the Cinder Warden in the Ember Vault.","objectives":[{"id":"defeat_cinder","text":"Defeat the Cinder Warden","done":false}]},{"journal":"The ash settles. Quest complete.","objectives":[]}],"reward":{"coins":150,"material":"relic","amount":1}},
+    {"id":"side_ember","title":"Ember's Herbs","stages":[{"journal":"Gather five firecap herbs on the burnt highland.","objectives":[{"id":"gather_firecap","text":"Gather 5 firecap","done":false}]},{"journal":"Return to Herbalist Ember.","objectives":[{"id":"return_ember","text":"Return to Ember","done":false}]}],"reward":{"coins":35,"material":"herb","amount":4}},
+    {"id":"side_watchtower","title":"The Fallen Watchtower","stages":[{"journal":"Investigate the ruined watchtower.","objectives":[{"id":"investigate_tower","text":"Investigate watchtower","done":false}]},{"journal":"Recover the warden's log.","objectives":[{"id":"recover_log","text":"Recover log","done":false}]}],"reward":{"coins":40}},
+    {"id":"side_ash_glass","title":"Ash Glass for Cinder","stages":[{"journal":"Collect three ash glass shards from the lava cleft.","objectives":[{"id":"collect_shards","text":"Collect 3 ash glass","done":false}]},{"journal":"Deliver to Smith Cinder.","objectives":[{"id":"deliver_shards","text":"Deliver shards","done":false}]}],"reward":{"coins":50,"material":"tideglass","amount":2}}
+  ]
+}

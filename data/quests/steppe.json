@@ -1,0 +1,8 @@
+{
+  "quests": [
+    {"id":"side_thunder_storm","title":"The Lightning Window","stages":[{"journal":"Wait for a lightning strike window on the steppe.","objectives":[{"id":"wait_strike","text":"Wait for lightning window","done":false}]},{"journal":"Recover the storm shard from the crater.","objectives":[{"id":"recover_shard","text":"Recover storm shard","done":false}]},{"journal":"Return to Elder Steppe.","objectives":[{"id":"return_steppe","text":"Return to Elder Steppe","done":false}]}],"reward":{"coins":55,"material":"stormglass","amount":2}},
+    {"id":"side_thunder_stones","title":"Standing Stones","stages":[{"journal":"Visit the three standing stones on the steppe.","objectives":[{"id":"visit_stones","text":"Visit 3 stones","done":false}]},{"journal":"Read the storm runes at each stone.","objectives":[{"id":"read_runes","text":"Read runes","done":false}]}],"reward":{"coins":40}},
+    {"id":"side_thunder_glass","title":"Storm Glass for Smith Bolt","stages":[{"journal":"Collect three storm glass shards from the crater.","objectives":[{"id":"collect_stormglass","text":"Collect 3 storm glass","done":false}]},{"journal":"Deliver to Smith Bolt.","objectives":[{"id":"deliver_stormglass","text":"Deliver storm glass","done":false}]}],"reward":{"coins":45,"material":"tideglass","amount":2}},
+    {"id":"side_thunder_camp","title":"A Steppe Favour","stages":[{"journal":"Aid the nomad camp folk.","objectives":[{"id":"aid_camp","text":"Aid the camp","done":false}]},{"journal":"Report to Elder Steppe.","objectives":[{"id":"report_steppe","text":"Report to Elder Steppe","done":false}]}],"reward":{"coins":60}}
+  ]
+}

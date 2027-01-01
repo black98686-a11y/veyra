@@ -1,0 +1,6 @@
+{
+  "quests": [
+    {"id":"main_finale","title":"The Last Warden","stages":[{"journal":"The gate at the spire crown is sealed. Kindle all six regions.","objectives":[{"id":"enter_finale","text":"Reach the sealed gate","done":false}]},{"journal":"Defeat the Last Warden in the Glass Deep.","objectives":[{"id":"defeat_last_warden","text":"Defeat the Last Warden","done":false}]},{"journal":"The crown is whole. The story ends.","objectives":[]}],"reward":{"coins":300,"material":"relic","amount":2}},
+    {"id":"side_cracked_lens","title":"The Cracked Lens","stages":[{"journal":"Find three lens shards near the observatory.","objectives":[{"id":"find_shards","text":"Find 3 lens shards","done":false}]},{"journal":"Bring the shards to Lens-Maker Luma in Mirrorhold.","objectives":[{"id":"return_luma","text":"Return to Luma","done":false}]}],"reward":{"coins":120}}
+  ]
+}

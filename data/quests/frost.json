@@ -1,0 +1,8 @@
+{
+  "quests": [
+    {"id":"side_frost_ice","title":"Ice Harvest","stages":[{"journal":"Collect three ice shards from the cracking floor.","objectives":[{"id":"collect_ice","text":"Collect 3 ice shards","done":false}]},{"journal":"Deliver to Smith Ice.","objectives":[{"id":"deliver_ice","text":"Deliver shards","done":false}]}],"reward":{"coins":45,"material":"tideglass","amount":2}},
+    {"id":"side_frost_herb","title":"Snowbloom","stages":[{"journal":"Gather five snowbloom on the shelf.","objectives":[{"id":"gather_snowbloom","text":"Gather 5 snowbloom","done":false}]},{"journal":"Return to Herbalist Snow.","objectives":[{"id":"return_snowbloom","text":"Return to Snow","done":false}]}],"reward":{"coins":35,"material":"herb","amount":4}},
+    {"id":"side_frost_fish","title":"Aurora's Catch","stages":[{"journal":"Catch three frost-fish from the pools.","objectives":[{"id":"catch_frostfish","text":"Catch 3 frost-fish","done":false}]},{"journal":"Return to Fisher Aurora.","objectives":[{"id":"return_frostfish","text":"Return to Aurora","done":false}]}],"reward":{"coins":40}},
+    {"id":"side_frost_choice","title":"A Frozen Favour","stages":[{"journal":"Choose: free the trapped fisher or take the ice shard.","objectives":[{"id":"choose_path","text":"Choose a path","done":false}]},{"journal":"Report to Elder Glacier.","objectives":[{"id":"report_glacier","text":"Report to Elder Glacier","done":false}]}],"reward":{"coins":60}}
+  ]
+}

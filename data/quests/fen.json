@@ -1,0 +1,9 @@
+{
+  "quests": [
+    {"id":"main_fen","title":"The Fen Widow","stages":[{"journal":"Enter the Glass Fen from the south shore.","objectives":[{"id":"enter_fen","text":"Enter the Glass Fen","done":false}]},{"journal":"Reach Reedwater and speak to Elder Reed.","objectives":[{"id":"talk_reed","text":"Talk to Elder Reed","done":false}]},{"journal":"Defeat the Fen Widow in the Mirror Hollow.","objectives":[{"id":"defeat_widow","text":"Defeat the Fen Widow","done":false}]},{"journal":"The mist clears. Quest complete.","objectives":[]}],"reward":{"coins":150,"material":"relic","amount":1}},
+    {"id":"side_lily","title":"Lantern-Lilies","stages":[{"journal":"Gather five lantern-lilies from the fen.","objectives":[{"id":"gather_lily","text":"Gather 5 lilies","done":false}]},{"journal":"Return to the Lily Keeper.","objectives":[{"id":"return_lily","text":"Return to Lily Keeper","done":false}]}],"reward":{"coins":35,"material":"herb","amount":4}},
+    {"id":"side_fen_herb","title":"Fenwort for the Fen","stages":[{"journal":"Bring three fenwort stems to the Fen Herbalist.","objectives":[{"id":"bring_fenwort","text":"Bring 3 fenwort","done":false}]}],"reward":{"coins":30,"material":"herb","amount":3}},
+    {"id":"side_fen_fish","title":"Mist-Fish","stages":[{"journal":"Catch three mist-fish from the pools.","objectives":[{"id":"catch_mistfish","text":"Catch 3 mist-fish","done":false}]},{"journal":"Return to the Mist Fisher.","objectives":[{"id":"return_mistfish","text":"Return to Mist Fisher","done":false}]}],"reward":{"coins":40}},
+    {"id":"side_fen_faction","title":"A Fen Favour","stages":[{"journal":"The fen remembers your faction. Aid the fenfolk.","objectives":[{"id":"aid_fenfolk","text":"Aid the fenfolk","done":false}]},{"journal":"Report to Elder Reed.","objectives":[{"id":"report_reed","text":"Report to Elder Reed","done":false}]}],"reward":{"coins":60}}
+  ]
+}

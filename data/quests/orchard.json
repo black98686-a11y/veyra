@@ -1,0 +1,8 @@
+{
+  "quests": [
+    {"id":"side_orchard_fruit","title":"Falling Fruit","stages":[{"journal":"Cross the Orchard Vault under the falling lantern fruit.","objectives":[{"id":"reach_cover","text":"Reach safe cover under the roots","done":false}]},{"journal":"Return to Warden Bramble.","objectives":[{"id":"report_bramble","text":"Report to Warden Bramble","done":false}]}],"reward":{"coins":55,"material":"lanternfruit","amount":2}},
+    {"id":"side_orchard_lamps","title":"Lantern Fruit","stages":[{"journal":"Gather five lantern fruits in the orchard.","objectives":[{"id":"gather_lanternfruit","text":"Gather 5 lantern fruit","done":false}]},{"journal":"Return to Herbalist Blossom.","objectives":[{"id":"return_blossom","text":"Return to Blossom","done":false}]}],"reward":{"coins":35,"material":"lanternfruit","amount":3}},
+    {"id":"side_orchard_cider","title":"Windfall Cider","stages":[{"journal":"Collect three windfall fruits from the flooded rows.","objectives":[{"id":"collect_windfall","text":"Collect 3 windfall fruit","done":false}]},{"journal":"Deliver to Smith Cider.","objectives":[{"id":"deliver_windfall","text":"Deliver windfall fruit","done":false}]}],"reward":{"coins":45,"material":"lanternfruit","amount":2}},
+    {"id":"side_orchard_favour","title":"An Orchard Favour","stages":[{"journal":"Aid the folk of Fruitmere among the lantern trees.","objectives":[{"id":"aid_orchard","text":"Aid the orchard folk","done":false}]},{"journal":"Report to Elder Root.","objectives":[{"id":"report_root","text":"Report to Elder Root","done":false}]}],"reward":{"coins":60}}
+  ]
+}

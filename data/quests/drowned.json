@@ -1,0 +1,8 @@
+{
+  "quests": [
+    {"id":"side_drowned_tide","title":"The Turning Tide","stages":[{"journal":"Wait for the tide to fall to enter the old canal.","objectives":[{"id":"wait_tide","text":"Wait for low tide","done":false}]},{"journal":"Recover the lost ledger from the canal.","objectives":[{"id":"recover_ledger","text":"Recover ledger","done":false}]},{"journal":"Return to Elder Market.","objectives":[{"id":"return_market","text":"Return to Elder Market","done":false}]}],"reward":{"coins":50,"material":"driftwood","amount":2}},
+    {"id":"side_drowned_shrine","title":"Broken Shrines","stages":[{"journal":"Visit the three broken shrines in the district.","objectives":[{"id":"visit_shrines","text":"Visit 3 shrines","done":false}]},{"journal":"Light a lantern at each shrine.","objectives":[{"id":"light_shrines","text":"Light shrines","done":false}]}],"reward":{"coins":40}},
+    {"id":"side_drowned_canal","title":"Driftwood for Smith Tide","stages":[{"journal":"Collect three driftwood pieces from the canal.","objectives":[{"id":"collect_driftwood","text":"Collect 3 driftwood","done":false}]},{"journal":"Deliver to Smith Tide.","objectives":[{"id":"deliver_driftwood","text":"Deliver driftwood","done":false}]}],"reward":{"coins":45,"material":"tideglass","amount":2}},
+    {"id":"side_drowned_market","title":"A Market Favour","stages":[{"journal":"Aid the sunken district folk.","objectives":[{"id":"aid_district","text":"Aid the district","done":false}]},{"journal":"Report to Elder Market.","objectives":[{"id":"report_market","text":"Report to Elder Market","done":false}]}],"reward":{"coins":60}}
+  ]
+}
