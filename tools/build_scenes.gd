@@ -13,45 +13,206 @@ const MENU_PATH := "res://scenes/menus/main_menu.tscn"
 const KAYKIT_ROGUE := "res://assets/thirdparty/kaykit_adventurers/Characters/gltf/Rogue_Hooded.glb"
 
 const WORLD_SIZE := 240.0
-const HALF := 120.0
+const WATER_LEVEL := 0.12
+const BEACON_POS := Vector3(-5.0, 13.0, -28.0)
 
-var _world_root: Node3D
-
-
-func _init() -> void:
-	print("Building scenes...")
-	_build_world()
-	_build_menu()
-	quit()
+const BuildScenesRegions := preload("res://tools/build_scenes_regions.gd")
 
 
-func _build_world() -> void:
-	_world_root = Node3D.new()
-	_world_root.name = "World"
+func _initialize() -> void:
+	var failures: Array[String] = []
+	failures.append_array(_build_player())
+	failures.append_array(_build_world())
+	failures.append_array(_build_menu())
+	if failures.is_empty():
+		print("[build_scenes] OK: wrote player.tscn, main_world.tscn, main_menu.tscn")
+		quit(0)
+	else:
+		for f in failures:
+			printerr("[build_scenes] FAILED: " + f)
+		quit(1)
 
-	# WorldEnvironment
-	var we := WorldEnvironment.new()
-	we.name = "WorldEnvironment"
-	_world_root.add_child(we)
 
-	# Sun
+# ------------------------------------------------------------------ player ----
+
+func _build_player() -> Array[String]:
+	var failures: Array[String] = []
+	var root := CharacterBody3D.new()
+	root.name = "Player"
+	root.set_script(load("res://scripts/player/player.gd"))
+	root.motion_mode = CharacterBody3D.MOTION_MODE_GROUNDED
+	root.floor_max_angle = deg_to_rad(48.0)
+	root.floor_snap_length = 0.35
+	root.collision_layer = 2
+	root.collision_mask = 1
+	root.set("camera_rig_path", NodePath("CameraRig"))
+	root.set("visual_path", NodePath("Visual"))
+	root.set("model_path", NodePath("Visual/Model"))
+	root.set("lantern_light_path", NodePath("Visual/LanternPivot/LanternRoot/LanternLight"))
+
+	# Collision capsule.
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.34
+	capsule.height = 1.15
+	var collision := CollisionShape3D.new()
+	collision.name = "Collision"
+	collision.shape = capsule
+	collision.position = Vector3(0.0, 0.58, 0.0)
+	root.add_child(collision)
+
+	# Visual root (rotates towards the movement direction).
+	var visual := Node3D.new()
+	visual.name = "Visual"
+	root.add_child(visual)
+
+	# KayKit hooded rogue, scaled to about 1.2 m tall. Rotated so it faces -Z.
+	var model: Node3D = null
+	if ResourceLoader.exists(KAYKIT_ROGUE):
+		model = (load(KAYKIT_ROGUE) as PackedScene).instantiate() as Node3D
+	else:
+		failures.append("missing character model " + KAYKIT_ROGUE)
+	if model != null:
+		model.name = "Model"
+		model.scale = Vector3.ONE * 0.52
+		model.rotation.y = PI
+		visual.add_child(model)
+
+	# Hand lantern: small metal frame, ember core and a warm light.
+	var pivot := Node3D.new()
+	pivot.name = "LanternPivot"
+	pivot.position = Vector3(0.4, 0.58, -0.12)
+	visual.add_child(pivot)
+
+	var lantern_root := Node3D.new()
+	lantern_root.name = "LanternRoot"
+	pivot.add_child(lantern_root)
+
+	var metal := StandardMaterial3D.new()
+	metal.albedo_color = Color(0.17, 0.15, 0.13)
+	metal.metallic = 0.65
+	metal.roughness = 0.42
+
+	var ember := StandardMaterial3D.new()
+	ember.albedo_color = Color(1.0, 0.72, 0.36)
+	ember.emission_enabled = true
+	ember.emission = Color(1.0, 0.62, 0.26)
+	ember.emission_energy_multiplier = 5.0
+
+	var base_cyl := CylinderMesh.new()
+	base_cyl.top_radius = 0.075
+	base_cyl.bottom_radius = 0.085
+	base_cyl.height = 0.035
+	base_cyl.radial_segments = 12
+	_add_mesh(lantern_root, "LanternBase", base_cyl, metal, Transform3D(Basis(), Vector3(0.0, -0.085, 0.0)))
+
+	var cage := CylinderMesh.new()
+	cage.top_radius = 0.072
+	cage.bottom_radius = 0.072
+	cage.height = 0.15
+	cage.radial_segments = 10
+	cage.cap_top = false
+	cage.cap_bottom = false
+	var cage_mat := StandardMaterial3D.new()
+	cage_mat.albedo_color = Color(0.2, 0.18, 0.15, 0.35)
+	cage_mat.metallic = 0.5
+	cage_mat.roughness = 0.35
+	cage_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_add_mesh(lantern_root, "LanternGlass", cage, cage_mat, Transform3D(Basis(), Vector3(0.0, 0.0, 0.0)))
+
+	var flame := SphereMesh.new()
+	flame.radius = 0.045
+	flame.height = 0.11
+	flame.radial_segments = 12
+	flame.rings = 6
+	_add_mesh(lantern_root, "LanternFlame", flame, ember, Transform3D(Basis(), Vector3(0.0, -0.005, 0.0)))
+
+	var cap := CylinderMesh.new()
+	cap.top_radius = 0.03
+	cap.bottom_radius = 0.085
+	cap.height = 0.06
+	cap.radial_segments = 12
+	_add_mesh(lantern_root, "LanternCap", cap, metal, Transform3D(Basis(), Vector3(0.0, 0.108, 0.0)))
+
+	var handle := TorusMesh.new()
+	handle.inner_radius = 0.05
+	handle.outer_radius = 0.068
+	handle.rings = 16
+	handle.ring_segments = 8
+	_add_mesh(lantern_root, "LanternHandle", handle, metal, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0.0, 0.19, 0.0)))
+
+	var light := OmniLight3D.new()
+	light.name = "LanternLight"
+	light.light_color = Color(1.0, 0.68, 0.38)
+	light.light_energy = 1.7
+	light.omni_range = 9.5
+	light.omni_attenuation = 1.35
+	light.shadow_enabled = false
+	light.position = Vector3(0.0, 0.0, 0.0)
+	lantern_root.add_child(light)
+
+	# Camera rig.
+	var rig := Node3D.new()
+	rig.name = "CameraRig"
+	rig.position = Vector3(0.0, 1.3, 0.0)
+	rig.set_script(load("res://scripts/player/camera_rig.gd"))
+	rig.set("target_path", NodePath(".."))
+	rig.set("follow_height", 1.35)
+	rig.set("start_yaw_deg", 0.0)
+	rig.set("start_pitch_deg", -13.0)
+	rig.set("field_of_view", 68.0)
+	root.add_child(rig)
+
+	_save_scene(root, PLAYER_PATH, failures)
+	return failures
+
+
+func _add_mesh(parent: Node, node_name: String, mesh: Mesh, material: Material, xform: Transform3D) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.name = node_name
+	mi.mesh = mesh
+	mi.material_override = material
+	mi.transform = xform
+	parent.add_child(mi)
+	return mi
+
+
+# ------------------------------------------------------------------- world ----
+
+func _build_world() -> Array[String]:
+	var failures: Array[String] = []
+	var root := Node3D.new()
+	root.name = "World"
+	root.set_script(load("res://scripts/world/main_world.gd"))
+
+	# World environment + sky.
+	var env := WorldEnvironment.new()
+	env.name = "WorldEnvironment"
+	var environment := Environment.new()
+	var sky := Sky.new()
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky.sky_material = sky_mat
+	environment.sky = sky
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.environment = environment
+	root.add_child(env)
+
+	# Sun + moon.
 	var sun := DirectionalLight3D.new()
 	sun.name = "Sun"
-	sun.transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
-	sun.light_color = Color(1, 0.96, 0.88, 1)
+	sun.rotation_degrees = Vector3(-45, 30, 0)
+	sun.light_color = Color(1, 0.96, 0.88)
 	sun.light_energy = 1.2
-	_world_root.add_child(sun)
+	root.add_child(sun)
 
-	# Moon
 	var moon := DirectionalLight3D.new()
 	moon.name = "Moon"
-	moon.transform = Transform3D(0.49999997, 0.43301272, -0.75, 0, 0.8660254, 0.5, 0.86602545, -0.24999999, 0.43301266, 0, 0, 0)
-	moon.visible = false
-	moon.light_color = Color(0.55, 0.68, 0.98, 1)
+	moon.rotation_degrees = Vector3(-30, -60, 0)
+	moon.light_color = Color(0.55, 0.68, 0.98)
 	moon.light_energy = 0.3
-	_world_root.add_child(moon)
+	moon.visible = false
+	root.add_child(moon)
 
-	# DayNight
+	# Day/night cycle.
 	var day_night := Node3D.new()
 	day_night.name = "DayNight"
 	day_night.set_script(load("res://scripts/world/day_night.gd"))
@@ -59,113 +220,151 @@ func _build_world() -> void:
 	day_night.set("moon_path", NodePath("../Moon"))
 	day_night.set("environment_path", NodePath("../WorldEnvironment"))
 	day_night.set("stars_path", NodePath("../Stars"))
+	day_night.set("day_length_seconds", 300.0)
 	day_night.set("time_of_day", 16.3)
-	_world_root.add_child(day_night)
+	day_night.set("auto_advance", true)
+	root.add_child(day_night)
 
-	# Terrain
+	# --- Terrain (chunked streamer) ---
 	var terrain := Node3D.new()
 	terrain.name = "Terrain"
 	terrain.set_script(load("res://scripts/world/terrain_streamer.gd"))
-	_world_root.add_child(terrain)
+	root.add_child(terrain)
 
-	# Water
+	# --- Sea ---
 	var water := MeshInstance3D.new()
 	water.name = "Water"
-	water.transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(900.0, 900.0)
+	water.mesh = plane
+	water.position = Vector3(0.0, WATER_LEVEL, 0.0)
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var water_mat := ShaderMaterial.new()
 	water_mat.shader = load("res://assets/shaders/water.gdshader")
 	water.material_override = water_mat
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(900, 900)
-	water.mesh = plane
-	_world_root.add_child(water)
+	root.add_child(water)
 
-	# WorldBuilder
-	var wb := Node3D.new()
-	wb.name = "WorldBuilder"
-	wb.set_script(load("res://scripts/world/world_builder.gd"))
-	_world_root.add_child(wb)
+	# --- Props, village, trail camp ---
+	var builder := Node3D.new()
+	builder.name = "WorldBuilder"
+	builder.set_script(load("res://scripts/world/world_builder.gd"))
+	root.add_child(builder)
 
-	# Beacons
-	for i in 5:
+	# --- Beacons (5 total) ---
+	var beacon_positions: Array[Vector3] = [BEACON_POS]
+	beacon_positions.append(Vector3(60.0, WorldLayout.height_at(60.0, -60.0) + 0.5, -60.0))
+	beacon_positions.append(Vector3(-80.0, WorldLayout.height_at(-80.0, -40.0) + 0.5, -40.0))
+	beacon_positions.append(Vector3(70.0, WorldLayout.height_at(70.0, 70.0) + 0.5, 70.0))
+	beacon_positions.append(Vector3(-60.0, WorldLayout.height_at(-60.0, 80.0) + 0.5, 80.0))
+	for i in beacon_positions.size():
 		var b := Node3D.new()
 		b.name = "Beacon" if i == 0 else "Beacon%d" % (i + 1)
+		b.position = beacon_positions[i]
 		b.set_script(load("res://scripts/world/beacon.gd"))
 		if i > 0:
 			b.set("beacon_name", "Beacon %d" % (i + 1))
-		_world_root.add_child(b)
+		root.add_child(b)
 
-	# Regions
-	var region_specs := [
-		{"name": "AshfallReach", "script": "res://scripts/world/ashfall_reach.gd", "center": Vector2(0, -130)},
-		{"name": "Cinderhold", "script": "res://scripts/world/cinderhold.gd", "center": Vector2(0, -120)},
-		{"name": "GlassFen", "script": "res://scripts/world/glass_fen.gd", "center": Vector2(0, 130)},
-		{"name": "Reedwater", "script": "res://scripts/world/reedwater.gd", "center": Vector2(0, 120)},
-		{"name": "FrostfallShelf", "script": "res://scripts/world/frostfall_shelf.gd", "center": Vector2(130, 0)},
-		{"name": "Hearthstone", "script": "res://scripts/world/hearthstone.gd", "center": Vector2(120, 0)},
-		{"name": "DrownedMarket", "script": "res://scripts/world/drowned_market.gd", "center": Vector2(-130, 0)},
-		{"name": "Saltgate", "script": "res://scripts/world/saltgate.gd", "center": Vector2(-120, 0)},
-		{"name": "ThunderSteppe", "script": "res://scripts/world/thunder_steppe.gd", "center": Vector2(-130, -130)},
-		{"name": "WindcallCamp", "script": "res://scripts/world/windcall_camp.gd", "center": Vector2(-120, -120)},
-		{"name": "SunkenCrownSpire", "script": "res://scripts/world/sunken_crown_spire.gd", "center": Vector2(0, -170)},
-		{"name": "LanternRest", "script": "res://scripts/world/lantern_rest.gd", "center": Vector2(0, -170)},
-		{"name": "LanternOrchard", "script": "res://scripts/world/lantern_orchard.gd", "center": Vector2(130, -130)},
-		{"name": "Fruitmere", "script": "res://scripts/world/fruitmere.gd", "center": Vector2(120, -120)},
-		{"name": "SaltwindTerraces", "script": "res://scripts/world/saltwind_terraces.gd", "center": Vector2(200, -130)},
-		{"name": "Brinewatch", "script": "res://scripts/world/brinewatch.gd", "center": Vector2(190, -120)},
-		{"name": "HollowObservatory", "script": "res://scripts/world/hollow_observatory.gd", "center": Vector2(200, 130)},
-		{"name": "Starfall", "script": "res://scripts/world/starfall.gd", "center": Vector2(190, 120)},
-		{"name": "StarfallRise", "script": "res://scripts/world/starfall_rise.gd", "center": Vector2(-100, 90)},
-	]
-	for spec in region_specs:
-		var n := Node3D.new()
-		n.name = spec["name"]
-		var c: Vector2 = spec["center"]
-		n.position = Vector3(c.x, 0, c.y)
-		if get_node_or_null(spec["name"]) == null:
-			n.set_script(load(spec["script"]))
-		_world_root.add_child(n)
+	BuildScenesRegions.build_regions(root)
 
-	# Player
-	var player_scene := load(PLAYER_PATH) as PackedScene
-	var player := player_scene.instantiate() as CharacterBody3D
-	player.name = "Player"
-	player.transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5.2, 50)
-	player.collision_layer = 2
-	player.floor_max_angle = 0.83775806
-	player.floor_snap_length = 0.35
-	player.set_script(load("res://scripts/player/player.gd"))
-	player.set("camera_rig_path", NodePath("CameraRig"))
-	player.set("visual_path", NodePath("Visual"))
-	player.set("model_path", NodePath("Visual/Model"))
-	player.set("lantern_light_path", NodePath("Visual/LanternPivot/LanternRoot/LanternLight"))
-	_world_root.add_child(player)
 
-	# HUD
+	# --- Player ---
+	if ResourceLoader.exists(PLAYER_PATH):
+		var player := (load(PLAYER_PATH) as PackedScene).instantiate() as Node3D
+		player.name = "Player"
+		player.position = Vector3(10.0, 5.2, 50.0)
+		root.add_child(player)
+	else:
+		failures.append("player.tscn missing while building the world")
+
+	# --- HUD ---
 	var hud := CanvasLayer.new()
 	hud.name = "HUD"
 	hud.set_script(load("res://scripts/ui/hud.gd"))
-	_world_root.add_child(hud)
+	root.add_child(hud)
 
-	# Weather
+	# --- Weather ---
 	var weather := Node.new()
 	weather.name = "Weather"
 	weather.set_script(load("res://scripts/world/weather.gd"))
-	_world_root.add_child(weather)
+	root.add_child(weather)
 
-	# Stars
+	# --- Stars ---
+	var stars := _build_stars()
+	stars.name = "Stars"
+	root.add_child(stars)
+
+	_save_scene(root, WORLD_PATH, failures)
+	return failures
+
+
+func _build_stars() -> MeshInstance3D:
+	# The star dome mesh is built at runtime by starfield.gd so the scene file stays small.
 	var stars := MeshInstance3D.new()
 	stars.name = "Stars"
 	stars.set_script(load("res://scripts/world/starfield.gd"))
-	_world_root.add_child(stars)
+	return stars
 
-	# Save
+
+# -------------------------------------------------------------------- menu ----
+
+func _build_menu() -> Array[String]:
+	var failures: Array[String] = []
+	var root := Control.new()
+	root.name = "MainMenu"
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.set_script(load("res://scripts/ui/main_menu.gd"))
+
+	if ResourceLoader.exists(WORLD_PATH):
+		var preview := (load(WORLD_PATH) as PackedScene).instantiate() as Node3D
+		preview.name = "WorldPreview"
+		preview.set("preview_mode", true)
+		root.add_child(preview)
+	else:
+		failures.append("main_world.tscn missing while building the menu")
+
+	_save_scene(root, MENU_PATH, failures)
+	return failures
+
+
+# ----------------------------------------------------------------- helpers ----
+
+func _try_set(obj: Object, prop: String, value: Variant) -> void:
+	for p in obj.get_property_list():
+		if String(p["name"]) == prop:
+			obj.set(prop, value)
+			return
+	failures_note("%s has no property '%s'" % [obj.get_class(), prop])
+
+
+var _notes: Array[String] = []
+
+
+func failures_note(text: String) -> void:
+	_notes.append(text)
+	printerr("[build_scenes] note: " + text)
+
+
+func _set_owner_recursive(node: Node, owner: Node) -> void:
+	for child in node.get_children():
+		child.owner = owner_root
+		if child.scene_file_path.is_empty():
+			_set_owner_recursive(child, owner_root)
+
+
+func _save_scene(root: Node, path: String, failures: Array[String]) -> void:
+	_set_owner_recursive(root, root)
 	var packed := PackedScene.new()
-	packed.pack(_world_root)
-	var err := ResourceSaver.save(packed, WORLD_PATH)
-	print("main_world.tscn saved: ", err)
-
-
-func _build_menu() -> void:
-	pass
+	var pack_error := packed.pack(root)
+	if pack_error != OK:
+		failures.append("pack(%s) failed: %d" % [path, pack_error])
+		root.free()
+		return
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
+	var save_error := ResourceSaver.save(packed, path)
+	if save_error != OK:
+		failures.append("save(%s) failed: %d" % [path, save_error])
+	else:
+		print("[build_scenes] wrote %s (%d bytes)" % [path, FileAccess.open(path, FileAccess.READ).get_length()])
+	root.free()
