@@ -15,6 +15,10 @@ const ASSET_MARKERS: Array[String] = [
 
 const FADE_TIME: float = 0.35
 
+var dungeon_return_point: Vector3 = Vector3.ZERO
+var dungeon_return_pending: bool = false
+var dungeon_return_scene: String = "res://scenes/world/main_world.tscn"
+
 var _busy: bool = false
 var _overlay_layer: CanvasLayer
 var _overlay: ColorRect
