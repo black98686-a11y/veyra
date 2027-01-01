@@ -121,6 +121,10 @@
     "observatory_boss": {"rolls": 3, "pool": [
       {"item": "coins", "weight": 3}, {"item": "starglass", "weight": 4}, {"item": "tideglass", "weight": 2}, {"item": "lantern_fuel", "weight": 2}
     ], "guaranteed": ["starglass_heart", "relic"]},
-    "observatory_chest": {"rolls": 1, "pool": [{"item": "starglass", "weight": 1}], "guaranteed": ["starglass", "coins"]}
+    "observatory_chest": {"rolls": 1, "pool": [{"item": "starglass", "weight": 1}], "guaranteed": ["starglass", "coins"]},
+    "starfall_rise_crawler": {"rolls": 1, "pool": [{"item": "coins", "weight": 4}, {"item": "starfall_glass", "weight": 3}, {"item": "lantern_fuel", "weight": 2}]},
+    "starfall_rise_wisp": {"rolls": 1, "pool": [{"item": "coins", "weight": 3}, {"item": "starfall_glass", "weight": 4}, {"item": "lantern_fuel", "weight": 3}]},
+    "starfall_rise_boss": {"rolls": 3, "pool": [{"item": "coins", "weight": 3}, {"item": "starfall_glass", "weight": 4}, {"item": "mirror_shard", "weight": 2}, {"item": "lantern_fuel", "weight": 2}], "guaranteed": ["mirror_shard", "relic"]},
+    "starfall_rise_chest": {"rolls": 1, "pool": [{"item": "starfall_glass", "weight": 1}], "guaranteed": ["starfall_glass", "coins"]}
   }
 }
