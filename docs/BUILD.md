@@ -41,3 +41,10 @@ Screenshots are written to `docs/screenshots/`.
 bash tools/build_trailer.sh
 ```
 The trailer is written to `builds/trailer.mp4` and is not committed; attach it to a GitHub Release.
+
+## Official release builds
+
+Official downloadable builds are built by GitHub Actions in `.github/workflows/release.yml`.
+The workflow runs on tag pushes matching `v*` and on manual dispatch.
+It exports the Linux and Windows presets on an Ubuntu runner, zips both files, and attaches them to the GitHub release for that tag.
+Download the latest build from the Releases page: https://github.com/black98686-a11y/veyra/releases

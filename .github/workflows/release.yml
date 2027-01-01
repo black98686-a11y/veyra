@@ -1,0 +1,113 @@
+name: Release builds
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to release, for example v0.18'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: 4.8-stable
+  GODOT_BIN: Godot_v4.8-stable_linux.x86_64
+
+jobs:
+  build:
+    name: Export and attach release builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install host packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fontconfig unzip zip
+
+      - name: Download Godot 4.8
+        run: |
+          set -euo pipefail
+          cd "$HOME"
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q -o godot.zip
+          chmod +x "${GODOT_BIN}"
+          echo "$HOME" >> "$GITHUB_PATH"
+          godot --version
+
+      - name: Download and install export templates
+        run: |
+          set -euo pipefail
+          TPL="$HOME/.local/share/godot/export_templates/4.8.stable"
+          mkdir -p "$TPL"
+          cd "$TPL"
+          curl -fsSL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          unzip -q -o templates.tpz
+          if [ -d templates ]; then
+            mv templates/* .
+            rmdir templates
+          fi
+          test -f linux_release.x86_64
+          test -f windows_release_x86_64.exe
+          cat version.txt
+
+      - name: Cache third-party assets
+        uses: actions/cache@v4
+        with:
+          path: assets/thirdparty
+          key: veyra-assets-${{ hashFiles('scripts/fetch_assets.sh') }}
+
+      - name: Fetch free asset packs
+        run: bash scripts/fetch_assets.sh
+
+      - name: Regenerate world scene
+        run: godot --headless --path . --script scripts/gen_world_scene.gd
+
+      - name: Import project
+        run: godot --headless --path . --import
+
+      - name: Export builds
+        run: |
+          set -euo pipefail
+          BUILD_DIR=/tmp/veyra_builds
+          rm -rf "$BUILD_DIR"
+          mkdir -p "$BUILD_DIR"
+          godot --headless --path . --export-release "Linux/X11" "$BUILD_DIR/veyra_linux.x86_64"
+          godot --headless --path . --export-release "Windows Desktop" "$BUILD_DIR/veyra_windows.exe"
+          cd "$BUILD_DIR"
+          zip -q veyra_linux.zip veyra_linux.x86_64
+          zip -q veyra_windows.zip veyra_windows.exe
+          ls -lh "$BUILD_DIR"
+
+      - name: Attach builds to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: Veyra: The Sunken Crown ${{ github.event.inputs.tag || github.ref_name }}
+          body: |
+            Downloadable build of Veyra: The Sunken Crown.
+
+            Includes 17 regions, 17 dungeons, and 17 bosses.
+
+            New Hollow Choir content:
+            - Hollow Choir region and Choirhold village
+            - Silent Nave dungeon
+            - Hollow Cantor boss
+            - Enemies: choir ash crawler, choir hymn wisp
+            - Flame hazards, SilentNaveDoor, secrets 88-93
+            - Quest: The Hollow Cantor (3 stages, relic reward)
+
+            Assets:
+            - veyra_linux.zip: Linux x86_64 build
+            - veyra_windows.zip: Windows x86_64 build
+          files: |
+            /tmp/veyra_builds/veyra_linux.zip
+            /tmp/veyra_builds/veyra_windows.zip
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
