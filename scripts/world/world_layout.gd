@@ -140,6 +140,20 @@ const OBSERVATORY_PATH: Array[Vector2] = [
 	Vector2(200.0, 130.0),
 ]
 
+## Ruined hilltop observatory at the west edge: "Starfall Rise".
+const STARFALL_RISE_CENTER: Vector2 = Vector2(-100.0, 90.0)
+const STARFALL_RISE_HEIGHT: float = 9.0
+const STARFALL_RISE_RADIUS: float = 40.0
+
+## Safe path from the Saltwind Terraces into Starfall Rise.
+const STARFALL_RISE_PATH: Array[Vector2] = [
+	Vector2(200.0, -130.0),
+	Vector2(120.0, -40.0),
+	Vector2(40.0, 20.0),
+	Vector2(-40.0, 60.0),
+	Vector2(-100.0, 90.0),
+]
+
 ## Safe path from the spawn area into the Glass Fen.
 const GLASSFEN_PATH: Array[Vector2] = [
 	Vector2(10.0, 50.0),
@@ -270,6 +284,11 @@ static func height_at(x: float, z: float) -> float:
 	var tobs: float = 1.0 - smoothstep(OBSERVATORY_RADIUS, OBSERVATORY_RADIUS + 16.0, dobs)
 	h = lerpf(h, OBSERVATORY_HEIGHT, tobs)
 
+	# Starfall Rise ruined hilltop.
+	var dsr: float = Vector2(x, z).distance_to(STARFALL_RISE_CENTER)
+	var tsr: float = 1.0 - smoothstep(STARFALL_RISE_RADIUS, STARFALL_RISE_RADIUS + 16.0, dsr)
+	h = lerpf(h, STARFALL_RISE_HEIGHT, tsr)
+
 	return h
 
 
@@ -322,7 +341,7 @@ static func forest_density(x: float, z: float) -> float:
 	return _noise_forest.get_noise_2d(x, z)
 
 
-## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken crown spire,11=lantern orchard,12=saltwind terraces,13=hollow observatory.
+## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken crown spire,11=lantern orchard,12=saltwind terraces,13=starfall rise.
 static func biome_at(x: float, z: float) -> int:
 	_ensure_noise()
 	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
@@ -343,6 +362,8 @@ static func biome_at(x: float, z: float) -> int:
 		return 6
 	if x > 80.0:
 		return 7
+	if x < -80.0 and z > 50.0:
+		return 13
 	if x < -80.0:
 		return 8
 	if r < 60.0:
