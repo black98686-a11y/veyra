@@ -124,3 +124,10 @@ static func build_regions(root: Node3D) -> void:
 		mirrorhold.set_script(load("res://scripts/world/mirrorhold.gd"))
 		root.add_child(mirrorhold)
 
+		# Dungeon entrance for region 13: Orrery Deep, reachable from Mirrorhold.
+		var orrery_entrance := Node3D.new()
+		orrery_entrance.name = "OrreryDeepEntrance"
+		orrery_entrance.position = Vector3(WorldLayout.MIRRORHOLD_CENTER.x, WorldLayout.height_at(WorldLayout.MIRRORHOLD_CENTER.x, WorldLayout.MIRRORHOLD_CENTER.y), WorldLayout.MIRRORHOLD_CENTER.y)
+		orrery_entrance.set_meta("dungeon_scene", "res://scenes/dungeons/orrery_deep.tscn")
+		root.add_child(orrery_entrance)
+
