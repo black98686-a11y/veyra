@@ -231,6 +231,20 @@
       "stack": 99,
       "icon": "",
       "description": "A reed that hums when the wind passes through it."
+    },
+    "dune_glass": {
+      "name": "Dune Glass",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A pale shard of glass fused from the hot sand of the Cinder Dunes."
+    },
+    "dry_reed": {
+      "name": "Dry Reed",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A brittle reed from the dry riverbeds of the Cinder Dunes."
     }
   }
 }

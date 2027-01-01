@@ -174,6 +174,12 @@ const HOLLOW_CHOIR_HEIGHT: float = 7.0
 const HOLLOW_CHOIR_RADIUS: float = 40.0
 const CHOIRHOLD_CENTER: Vector2 = Vector2(200.0, 40.0)
 
+## Hot red sand dunes south of the shore: "The Cinder Dunes".
+const CINDER_DUNES_CENTER: Vector2 = Vector2(-60.0, -240.0)
+const CINDER_DUNES_HEIGHT: float = 3.0
+const CINDER_DUNES_RADIUS: float = 40.0
+const SANDWATCH_CENTER: Vector2 = Vector2(-60.0, -240.0)
+
 ## Safe path from the Saltwind Terraces into Starfall Rise.
 const STARFALL_RISE_PATH: Array[Vector2] = [
 	Vector2(200.0, -130.0),
@@ -338,6 +344,11 @@ static func height_at(x: float, z: float) -> float:
 	var thc: float = 1.0 - smoothstep(HOLLOW_CHOIR_RADIUS, HOLLOW_CHOIR_RADIUS + 16.0, dhc)
 	h = lerpf(h, HOLLOW_CHOIR_HEIGHT, thc)
 
+	# Cinder Dunes hot red sand.
+	var dcd: float = Vector2(x, z).distance_to(CINDER_DUNES_CENTER)
+	var tcd: float = 1.0 - smoothstep(CINDER_DUNES_RADIUS, CINDER_DUNES_RADIUS + 16.0, dcd)
+	h = lerpf(h, CINDER_DUNES_HEIGHT, tcd)
+
 	return h
 
 
@@ -401,6 +412,8 @@ static func biome_at(x: float, z: float) -> int:
 		return 12
 	if Vector2(x, z).distance_to(SABLE_CENTER) < 50.0:
 		return 16
+	if Vector2(x, z).distance_to(CINDER_DUNES_CENTER) < 50.0:
+		return 18
 	if z < -150.0:
 		return 10
 	if z < -110.0 and x > 80.0:
@@ -455,4 +468,5 @@ static func biome_height_mod(biome: int) -> float:
 		15: return 1.0
 		16: return -0.5
 		17: return 1.2
+		18: return 0.5
 		_: return 0.0

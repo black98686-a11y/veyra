@@ -1,0 +1,164 @@
+{
+  "quests": [
+    {
+      "id": "side_dunes_glass",
+      "title": "Dune Glass",
+      "stages": [
+        {
+          "journal": "Collect dune glass from the black rock ridges.",
+          "objectives": [
+            {
+              "id": "collect_glass",
+              "text": "Collect dune glass",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Bring the glass to Glassmaker Tor in Sandwatch.",
+          "objectives": [
+            {
+              "id": "bring_glass",
+              "text": "Bring glass to Tor",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Watch Tor shape the glass in the heat.",
+          "objectives": [
+            {
+              "id": "watch_shaping",
+              "text": "Watch the shaping",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 40,
+        "material": "dune_glass",
+        "amount": 2
+      }
+    },
+    {
+      "id": "side_dry_reeds",
+      "title": "Dry Reeds",
+      "stages": [
+        {
+          "journal": "Gather dry reeds from the riverbeds.",
+          "objectives": [
+            {
+              "id": "gather_reeds",
+              "text": "Gather dry reeds",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Deliver the reeds to Water Seller Ila.",
+          "objectives": [
+            {
+              "id": "deliver_reeds",
+              "text": "Deliver reeds",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Hear the reeds whistle in the wind.",
+          "objectives": [
+            {
+              "id": "hear_whistle",
+              "text": "Hear the whistle",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 35
+      }
+    },
+    {
+      "id": "side_sandwatch_water",
+      "title": "Water of Sandwatch",
+      "stages": [
+        {
+          "journal": "Speak with Water Seller Ila about the dry well.",
+          "objectives": [
+            {
+              "id": "speak_ila",
+              "text": "Speak with Ila",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Clear sand from the dry well.",
+          "objectives": [
+            {
+              "id": "clear_well",
+              "text": "Clear the well",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Share water with the village.",
+          "objectives": [
+            {
+              "id": "share_water",
+              "text": "Share water",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 45,
+        "material": "dry_reed",
+        "amount": 1
+      }
+    },
+    {
+      "id": "side_scout_nadi",
+      "title": "Scout of the Dunes",
+      "stages": [
+        {
+          "journal": "Meet Scout Nadi at the broken sand tower.",
+          "objectives": [
+            {
+              "id": "meet_nadi",
+              "text": "Meet Nadi",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Map the black rock ridges.",
+          "objectives": [
+            {
+              "id": "map_ridges",
+              "text": "Map ridges",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report back to Elder Mira.",
+          "objectives": [
+            {
+              "id": "report_mira",
+              "text": "Report to Mira",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50
+      }
+    }
+  ]
+}

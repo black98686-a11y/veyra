@@ -56,3 +56,15 @@ static func build(root: Node3D) -> void:
 		choirhold.position = Vector3(WorldLayout.HOLLOW_CHOIR_CENTER.x, WorldLayout.height_at(WorldLayout.HOLLOW_CHOIR_CENTER.x, WorldLayout.HOLLOW_CHOIR_CENTER.y), WorldLayout.HOLLOW_CHOIR_CENTER.y)
 		choirhold.set_script(load("res://scripts/world/choirhold.gd"))
 		root.add_child(choirhold)
+
+		var cinder_dunes := Node3D.new()
+		cinder_dunes.name = "CinderDunes"
+		cinder_dunes.position = Vector3(WorldLayout.CINDER_DUNES_CENTER.x, WorldLayout.height_at(WorldLayout.CINDER_DUNES_CENTER.x, WorldLayout.CINDER_DUNES_CENTER.y), WorldLayout.CINDER_DUNES_CENTER.y)
+		cinder_dunes.set_script(load("res://scripts/world/cinder_dunes.gd"))
+		root.add_child(cinder_dunes)
+
+		var sandwatch := Node3D.new()
+		sandwatch.name = "Sandwatch"
+		sandwatch.position = Vector3(WorldLayout.CINDER_DUNES_CENTER.x, WorldLayout.height_at(WorldLayout.CINDER_DUNES_CENTER.x, WorldLayout.CINDER_DUNES_CENTER.y), WorldLayout.CINDER_DUNES_CENTER.y)
+		sandwatch.set_script(load("res://scripts/world/sandwatch.gd"))
+		root.add_child(sandwatch)

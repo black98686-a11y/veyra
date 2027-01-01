@@ -1,0 +1,72 @@
+{
+  "dune_warden_sef": {
+    "nodes": {
+      "start": {
+        "speaker": "Dune Warden Sef",
+        "text": "The dunes shift each night. Walk the ridges at dawn.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "water_seller_ila": {
+    "nodes": {
+      "start": {
+        "speaker": "Water Seller Ila",
+        "text": "Water is life here. Keep your skin covered and drink often.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "glassmaker_tor": {
+    "nodes": {
+      "start": {
+        "speaker": "Glassmaker Tor",
+        "text": "The sand melts into glass when the sun is high. Bring me shards.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "scout_nadi": {
+    "nodes": {
+      "start": {
+        "speaker": "Scout Nadi",
+        "text": "The black rock ridges hide the way. I mark the safe paths.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "elder_mira": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Mira",
+        "text": "Sandwatch endures. The dunes give and the dunes take.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}
