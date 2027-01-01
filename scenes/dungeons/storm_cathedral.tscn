@@ -1,11 +1,157 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/dungeons/dungeon_exit.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/dungeons/storm_cathedral.gd" id="1_a71xa"]
+[ext_resource type="PackedScene" path="res://scenes/dungeons/dungeon_exit.tscn" id="2_gkejt"]
+[ext_resource type="Script" path="res://scripts/dungeons/dungeon_exit.gd" id="3_8jpji"]
 
-[ext_resource type="Script" path="res://scripts/dungeons/storm_cathedral.gd" id="1"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_qdffe"]
+size = Vector2(6, 6)
 
-[node name="StormCathedral" type="Node3D"]
-script = ExtResource("1")
+[sub_resource type="BoxMesh" id="BoxMesh_2quvq"]
+size = Vector3(2, 3, 0.2)
 
-[node name="DungeonExit" type="Area3D" parent="."]
-script = ExtResource("2")
+[sub_resource type="BoxMesh" id="BoxMesh_57vfh"]
+size = Vector3(0.2, 3, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7mpbe"]
+size = Vector3(6, 3, 0.2)
+
+[node name="StormCathedral" type="Node3D" unique_id=1746150222]
+script = ExtResource("1_a71xa")
+
+[node name="Entrance" type="Node3D" parent="." unique_id=1385563461]
+
+[node name="Floor" type="MeshInstance3D" parent="Entrance" unique_id=697055646]
+mesh = SubResource("PlaneMesh_qdffe")
+
+[node name="WallNLeft" type="MeshInstance3D" parent="Entrance" unique_id=1721284861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, -3)
+mesh = SubResource("BoxMesh_2quvq")
+
+[node name="WallNRight" type="MeshInstance3D" parent="Entrance" unique_id=951051894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, -3)
+mesh = SubResource("BoxMesh_2quvq")
+
+[node name="WallSLeft" type="MeshInstance3D" parent="Entrance" unique_id=396811984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 3)
+mesh = SubResource("BoxMesh_2quvq")
+
+[node name="WallSRight" type="MeshInstance3D" parent="Entrance" unique_id=640211225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, 3)
+mesh = SubResource("BoxMesh_2quvq")
+
+[node name="WallE" type="MeshInstance3D" parent="Entrance" unique_id=2101308136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 0)
+mesh = SubResource("BoxMesh_57vfh")
+
+[node name="WallW" type="MeshInstance3D" parent="Entrance" unique_id=1871763877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, 0)
+mesh = SubResource("BoxMesh_57vfh")
+
+[node name="Light" type="OmniLight3D" parent="Entrance" unique_id=1756696143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+omni_range = 8.0
+
+[node name="DungeonExit" type="Area3D" parent="Entrance" unique_id=491285792 instance=ExtResource("2_gkejt")]
+script = ExtResource("3_8jpji")
+
+[node name="RodChamber" type="Node3D" parent="." unique_id=2125236356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="Floor" type="MeshInstance3D" parent="RodChamber" unique_id=1015489038]
+mesh = SubResource("PlaneMesh_qdffe")
+
+[node name="WallNLeft" type="MeshInstance3D" parent="RodChamber" unique_id=180765331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, -3)
+mesh = SubResource("BoxMesh_2quvq")
+
+[node name="WallNRight" type="MeshInstance3D" parent="RodChamber" unique_id=1683488377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, -3)
+mesh = SubResource("BoxMesh_2quvq")
+
+[node name="WallSLeft" type="MeshInstance3D" parent="RodChamber" unique_id=174024159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 3)
+mesh = SubResource("BoxMesh_2quvq")
+
+[node name="WallSRight" type="MeshInstance3D" parent="RodChamber" unique_id=1251000054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, 3)
+mesh = SubResource("BoxMesh_2quvq")
+
+[node name="WallE" type="MeshInstance3D" parent="RodChamber" unique_id=1696736184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 0)
+mesh = SubResource("BoxMesh_57vfh")
+
+[node name="WallW" type="MeshInstance3D" parent="RodChamber" unique_id=86846249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, 0)
+mesh = SubResource("BoxMesh_57vfh")
+
+[node name="Light" type="OmniLight3D" parent="RodChamber" unique_id=2033779922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+omni_range = 8.0
+
+[node name="WindGallery" type="Node3D" parent="." unique_id=2130116861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
+
+[node name="Floor" type="MeshInstance3D" parent="WindGallery" unique_id=1557831866]
+mesh = SubResource("PlaneMesh_qdffe")
+
+[node name="WallNLeft" type="MeshInstance3D" parent="WindGallery" unique_id=1851629999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, -3)
+mesh = SubResource("BoxMesh_2quvq")
+
+[node name="WallNRight" type="MeshInstance3D" parent="WindGallery" unique_id=1607398688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, -3)
+mesh = SubResource("BoxMesh_2quvq")
+
+[node name="WallSLeft" type="MeshInstance3D" parent="WindGallery" unique_id=28001125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 3)
+mesh = SubResource("BoxMesh_2quvq")
+
+[node name="WallSRight" type="MeshInstance3D" parent="WindGallery" unique_id=1210529237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, 3)
+mesh = SubResource("BoxMesh_2quvq")
+
+[node name="WallE" type="MeshInstance3D" parent="WindGallery" unique_id=473752168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 0)
+mesh = SubResource("BoxMesh_57vfh")
+
+[node name="WallW" type="MeshInstance3D" parent="WindGallery" unique_id=273178499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, 0)
+mesh = SubResource("BoxMesh_57vfh")
+
+[node name="Light" type="OmniLight3D" parent="WindGallery" unique_id=683027626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+omni_range = 8.0
+
+[node name="BossRoom" type="Node3D" parent="." unique_id=582364090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24)
+
+[node name="Floor" type="MeshInstance3D" parent="BossRoom" unique_id=1999210132]
+mesh = SubResource("PlaneMesh_qdffe")
+
+[node name="WallNLeft" type="MeshInstance3D" parent="BossRoom" unique_id=751197463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, -3)
+mesh = SubResource("BoxMesh_2quvq")
+
+[node name="WallNRight" type="MeshInstance3D" parent="BossRoom" unique_id=1084650139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, -3)
+mesh = SubResource("BoxMesh_2quvq")
+
+[node name="WallS" type="MeshInstance3D" parent="BossRoom" unique_id=2014296101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 3)
+mesh = SubResource("BoxMesh_7mpbe")
+
+[node name="WallE" type="MeshInstance3D" parent="BossRoom" unique_id=1402651136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 0)
+mesh = SubResource("BoxMesh_57vfh")
+
+[node name="WallW" type="MeshInstance3D" parent="BossRoom" unique_id=31109802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, 0)
+mesh = SubResource("BoxMesh_57vfh")
+
+[node name="Light" type="OmniLight3D" parent="BossRoom" unique_id=866959617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+omni_range = 8.0
+
+[node name="DungeonExit" type="Area3D" parent="BossRoom" unique_id=846098405 instance=ExtResource("2_gkejt")]
+script = ExtResource("3_8jpji")
