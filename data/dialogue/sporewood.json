@@ -1,0 +1,72 @@
+{
+  "cap_cutter_nayeem": {
+    "nodes": {
+      "start": {
+        "speaker": "Cap Cutter Nayeem",
+        "text": "The caps are soft but tall.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "spore_reader_muna": {
+    "nodes": {
+      "start": {
+        "speaker": "Spore Reader Muna",
+        "text": "The spores tell of old paths.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "lantern_boy_rafi": {
+    "nodes": {
+      "start": {
+        "speaker": "Lantern Boy Rafi",
+        "text": "My lantern keeps the dark away.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "moss_girl_keya": {
+    "nodes": {
+      "start": {
+        "speaker": "Moss Girl Keya",
+        "text": "The moss gives under your feet.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "elder_sultan": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Sultan",
+        "text": "The wood breathes in blue light.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

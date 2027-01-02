@@ -216,3 +216,8 @@ const COPPER_STEPS_RADIUS: float = 40.0
 const STEAM_BASIN_CENTER: Vector2 = Vector2(140.0, -520.0)
 const STEAM_BASIN_HEIGHT: float = 2.0
 const STEAM_BASIN_RADIUS: float = 40.0
+
+## Giant mushrooms: "The Spore Wood".
+const SPORE_WOOD_CENTER: Vector2 = Vector2(-620.0, -220.0)
+const SPORE_WOOD_HEIGHT: float = 4.0
+const SPORE_WOOD_RADIUS: float = 40.0

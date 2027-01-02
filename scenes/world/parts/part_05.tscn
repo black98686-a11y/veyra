@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/dungeon_door.tscn" id="28_dsvco"]
 [ext_resource type="Script" path="res://scripts/world/dungeon_door.gd" id="29_q3eye"]
@@ -8,6 +8,8 @@
 [ext_resource type="Script" path="res://scripts/world/coppergate.gd" id="6_cg"]
 [ext_resource type="Script" path="res://scripts/world/steam_basin.gd" id="7_sb"]
 [ext_resource type="Script" path="res://scripts/world/venthollow.gd" id="8_vh"]
+[ext_resource type="Script" path="res://scripts/world/spore_wood.gd" id="9_sw"]
+[ext_resource type="Script" path="res://scripts/world/sporefall.gd" id="10_sf"]
 
 [ext_resource type="Script" path="res://scripts/world/fallen_city.gd" id="1_fc"]
 [ext_resource type="Script" path="res://scripts/world/stone_rest.gd" id="2_sr"]
@@ -76,3 +78,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 140, 4, -520)
 script = ExtResource("29_q3eye")
 dungeon_scene = "res://scenes/dungeons/boiling_deep.tscn"
 door_name = "The Boiling Deep"
+
+
+[node name="SporeWood" type="Node3D" parent="." unique_id=999986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -620, 4, -220)
+script = ExtResource("9_sw")
+
+[node name="Sporefall" type="Node3D" parent="." unique_id=999985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -620, 4, -220)
+script = ExtResource("10_sf")

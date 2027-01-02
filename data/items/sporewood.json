@@ -1,0 +1,18 @@
+{
+  "items": {
+    "glow_cap": {
+      "name": "Glow Cap",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A glowing cap from the Spore Wood."
+    },
+    "spore_dust": {
+      "name": "Spore Dust",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Dust from the drifting spores."
+    }
+  }
+}

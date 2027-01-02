@@ -1,0 +1,18 @@
+[
+  {
+    "name": "SporeWood",
+    "script": "res://scripts/world/spore_wood.gd",
+    "center": [
+      -620.0,
+      -220.0
+    ]
+  },
+  {
+    "name": "Sporefall",
+    "script": "res://scripts/world/sporefall.gd",
+    "center": [
+      -620.0,
+      -220.0
+    ]
+  }
+]

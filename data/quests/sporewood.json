@@ -1,0 +1,160 @@
+{
+  "quests": [
+    {
+      "id": "side_cap_walk",
+      "title": "Cap Walk",
+      "stages": [
+        {
+          "journal": "Walk under the caps.",
+          "objectives": [
+            {
+              "id": "walk",
+              "text": "Walk under caps",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mark the safe path.",
+          "objectives": [
+            {
+              "id": "mark",
+              "text": "Mark path",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Cap Cutter Nayeem.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 45
+      }
+    },
+    {
+      "id": "side_spore_read",
+      "title": "Spore Read",
+      "stages": [
+        {
+          "journal": "Read the spore signs.",
+          "objectives": [
+            {
+              "id": "read",
+              "text": "Read signs",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Collect spore dust.",
+          "objectives": [
+            {
+              "id": "collect",
+              "text": "Collect dust",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Spore Reader Muna.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "side_lantern_run",
+      "title": "Lantern Run",
+      "stages": [
+        {
+          "journal": "Light the dark path.",
+          "objectives": [
+            {
+              "id": "light",
+              "text": "Light path",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Carry lanterns to the camp.",
+          "objectives": [
+            {
+              "id": "carry",
+              "text": "Carry lanterns",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Lantern Boy Rafi.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "side_moss_step",
+      "title": "Moss Step",
+      "stages": [
+        {
+          "journal": "Step on the moss.",
+          "objectives": [
+            {
+              "id": "step",
+              "text": "Step on moss",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mark the soft spots.",
+          "objectives": [
+            {
+              "id": "mark",
+              "text": "Mark spots",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Moss Girl Keya.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 55
+      }
+    }
+  ]
+}
