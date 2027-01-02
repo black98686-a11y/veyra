@@ -296,5 +296,14 @@
     "warning_time": 0.5,
     "active_time": 2.0,
     "burn_time": 2.0
+  },
+  {
+    "dungeon": "dust_mill_dungeon",
+    "kind": "hot_wind",
+    "damage": 4.0,
+    "cooldown": 1.5,
+    "warning_time": 0.4,
+    "active_time": 0.8,
+    "push_force": 8.0
   }
 ]

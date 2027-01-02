@@ -4,41 +4,206 @@
       "id": "lost_mill_sail",
       "title": "The Lost Mill Sail",
       "stages": [
-        {"journal": "Find the torn mill sail on the steppe.", "objectives": [{"id": "find_sail", "text": "Find the lost mill sail", "done": false}]},
-        {"journal": "Return the sail to Miller Aldric.", "objectives": [{"id": "return_sail", "text": "Return the sail to the miller", "done": false}]},
-        {"journal": "The mill sail is restored.", "objectives": [{"id": "done_sail", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Find the torn mill sail on the steppe.",
+          "objectives": [
+            {
+              "id": "find_sail",
+              "text": "Find the lost mill sail",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Return the sail to Miller Aldric.",
+          "objectives": [
+            {
+              "id": "return_sail",
+              "text": "Return the sail to the miller",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The mill sail is restored.",
+          "objectives": [
+            {
+              "id": "done_sail",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 30, "material": "mill_sail", "amount": 1}
+      "reward": {
+        "coins": 30,
+        "material": "mill_sail",
+        "amount": 1
+      }
     },
     {
       "id": "dry_well",
       "title": "The Dry Well",
       "stages": [
-        {"journal": "Investigate the dry well in Windmere.", "objectives": [{"id": "investigate_well", "text": "Investigate the dry well", "done": false}]},
-        {"journal": "Clear the blockage in the well.", "objectives": [{"id": "clear_well", "text": "Clear the well blockage", "done": false}]},
-        {"journal": "The well flows again.", "objectives": [{"id": "done_well", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Investigate the dry well in Windmere.",
+          "objectives": [
+            {
+              "id": "investigate_well",
+              "text": "Investigate the dry well",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Clear the blockage in the well.",
+          "objectives": [
+            {
+              "id": "clear_well",
+              "text": "Clear the well blockage",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The well flows again.",
+          "objectives": [
+            {
+              "id": "done_well",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 25, "material": "steppe_grass", "amount": 2}
+      "reward": {
+        "coins": 25,
+        "material": "steppe_grass",
+        "amount": 2
+      }
     },
     {
       "id": "grass_fire_line",
       "title": "The Grass Fire Line",
       "stages": [
-        {"journal": "Spot the grass fire line on the steppe.", "objectives": [{"id": "spot_fire", "text": "Spot the fire line", "done": false}]},
-        {"journal": "Cut a fire break across the steppe.", "objectives": [{"id": "cut_break", "text": "Cut a fire break", "done": false}]},
-        {"journal": "The fire line is contained.", "objectives": [{"id": "done_fire", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Spot the grass fire line on the steppe.",
+          "objectives": [
+            {
+              "id": "spot_fire",
+              "text": "Spot the fire line",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Cut a fire break across the steppe.",
+          "objectives": [
+            {
+              "id": "cut_break",
+              "text": "Cut a fire break",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The fire line is contained.",
+          "objectives": [
+            {
+              "id": "done_fire",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 35, "material": "steppe_grass", "amount": 3}
+      "reward": {
+        "coins": 35,
+        "material": "steppe_grass",
+        "amount": 3
+      }
     },
     {
       "id": "wind_measure",
       "title": "A Wind Measure for the Miller",
       "stages": [
-        {"journal": "Build a wind gauge for Miller Aldric.", "objectives": [{"id": "build_gauge", "text": "Build a wind gauge", "done": false}]},
-        {"journal": "Place the gauge on the windmill.", "objectives": [{"id": "place_gauge", "text": "Place the gauge", "done": false}]},
-        {"journal": "The miller can now read the wind.", "objectives": [{"id": "done_gauge", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Build a wind gauge for Miller Aldric.",
+          "objectives": [
+            {
+              "id": "build_gauge",
+              "text": "Build a wind gauge",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Place the gauge on the windmill.",
+          "objectives": [
+            {
+              "id": "place_gauge",
+              "text": "Place the gauge",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The miller can now read the wind.",
+          "objectives": [
+            {
+              "id": "done_gauge",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 40, "material": "wind_gauge", "amount": 1}
+      "reward": {
+        "coins": 40,
+        "material": "wind_gauge",
+        "amount": 1
+      }
+    },
+    {
+      "id": "keeper_of_the_mill",
+      "title": "The Keeper of the Mill",
+      "stages": [
+        {
+          "journal": "Enter the Dust Mill.",
+          "objectives": [
+            {
+              "id": "enter_mill",
+              "text": "Enter the Dust Mill",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat Mill Keeper Farid.",
+          "objectives": [
+            {
+              "id": "defeat_farid",
+              "text": "Defeat Mill Keeper Farid",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Claim the wind cut stone.",
+          "objectives": [
+            {
+              "id": "claim_stone",
+              "text": "Claim the wind cut stone",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 80,
+        "material": "wind_cut_stone",
+        "amount": 1
+      }
     }
   ]
 }

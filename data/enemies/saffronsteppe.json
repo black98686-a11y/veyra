@@ -31,5 +31,27 @@
     "speed": 3.8,
     "drop_item": "wind_gauge",
     "dungeon": "saffron_steppe"
+  },
+  {
+    "id": "straw_stalker",
+    "kind": "crawler",
+    "name": "Straw Stalker",
+    "color": "#b89050",
+    "health": 18,
+    "damage": 5,
+    "speed": 2.8,
+    "drop_item": "mill_sail",
+    "dungeon": "dust_mill_dungeon"
+  },
+  {
+    "id": "dust_wraith",
+    "kind": "wisp",
+    "name": "Dust Wraith",
+    "color": "#d8c080",
+    "health": 12,
+    "damage": 3,
+    "speed": 4.0,
+    "drop_item": "steppe_grass",
+    "dungeon": "dust_mill_dungeon"
   }
 ]

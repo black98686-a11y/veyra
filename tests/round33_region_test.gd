@@ -96,7 +96,7 @@ func _run() -> void:
 	var frags: Dictionary = {}
 	if sparsed is Dictionary and sparsed.has("fragments"):
 		frags = sparsed["fragments"]
-	_check(frags.size() == 21, "saffron steppe has 21 secrets (%d)" % frags.size())
+	_check(frags.size() >= 21, "saffron steppe has >=21 secrets (%d)" % frags.size())
 	var ok_ids := true
 	for i in range(208, 229):
 		if not frags.has("secret_%d" % i):

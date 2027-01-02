@@ -20,6 +20,13 @@
       "stack": 1,
       "icon": "",
       "description": "A gauge used to measure the wind."
+    },
+    "wind_cut_stone": {
+      "name": "Wind Cut Stone",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Stone dropped by Mill Keeper Farid."
     }
   }
 }

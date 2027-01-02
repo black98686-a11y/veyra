@@ -123,3 +123,10 @@ script = ExtResource("11_ss")
 [node name="Windmere" type="Node3D" parent="." unique_id=999979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 250, 4, -220)
 script = ExtResource("12_wm")
+
+
+[node name="MillGateDoor" type="Area3D" parent="." unique_id=999978 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 250, 6, -220)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/dust_mill_dungeon.tscn"
+door_name = "The Dust Mill"
