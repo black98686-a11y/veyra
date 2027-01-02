@@ -1,0 +1,44 @@
+{
+  "quests": [
+    {
+      "id": "rope_lift",
+      "title": "The Rope Lift That Slips",
+      "stages": [
+        {"journal": "Find the rope lift that slips.", "objectives": [{"id": "find_lift", "text": "Find the rope lift", "done": false}]},
+        {"journal": "Fix the rope so it holds.", "objectives": [{"id": "fix_rope", "text": "Fix the rope", "done": false}]},
+        {"journal": "The rope lift runs true again.", "objectives": [{"id": "done_lift", "text": "Quest complete", "done": false}]}
+      ],
+      "reward": {"coins": 30, "material": "rope_fiber", "amount": 2}
+    },
+    {
+      "id": "moss_spring",
+      "title": "Moss Over the Spring",
+      "stages": [
+        {"journal": "Find the spring blocked by moss.", "objectives": [{"id": "find_spring", "text": "Find the spring", "done": false}]},
+        {"journal": "Clear the moss from the spring.", "objectives": [{"id": "clear_moss", "text": "Clear the moss", "done": false}]},
+        {"journal": "The spring runs clear again.", "objectives": [{"id": "done_spring", "text": "Quest complete", "done": false}]}
+      ],
+      "reward": {"coins": 25, "material": "moss_clump", "amount": 2}
+    },
+    {
+      "id": "lost_guide",
+      "title": "The Guide on the Wet Steps",
+      "stages": [
+        {"journal": "Find the guide lost on the wet steps.", "objectives": [{"id": "find_guide", "text": "Find the guide", "done": false}]},
+        {"journal": "Lead the guide back to Cliffend.", "objectives": [{"id": "lead_back", "text": "Lead the guide back", "done": false}]},
+        {"journal": "The guide is safe in Cliffend.", "objectives": [{"id": "done_guide", "text": "Quest complete", "done": false}]}
+      ],
+      "reward": {"coins": 35, "material": "wet_stone", "amount": 2}
+    },
+    {
+      "id": "count_falls",
+      "title": "A Count of the Falls at Noon",
+      "stages": [
+        {"journal": "Count the falls at noon.", "objectives": [{"id": "count", "text": "Count the falls", "done": false}]},
+        {"journal": "Record the count for the guide.", "objectives": [{"id": "record", "text": "Record the count", "done": false}]},
+        {"journal": "The count of the falls is complete.", "objectives": [{"id": "done_count", "text": "Quest complete", "done": false}]}
+      ],
+      "reward": {"coins": 40, "material": "fall_token", "amount": 1}
+    }
+  ]
+}

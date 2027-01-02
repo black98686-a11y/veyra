@@ -256,3 +256,8 @@ const BONE_PLATEAU_RADIUS: float = 40.0
 const AMBER_MARSH_CENTER: Vector2 = Vector2(440.0, -260.0)
 const AMBER_MARSH_HEIGHT: float = 1.0
 const AMBER_MARSH_RADIUS: float = 40.0
+
+## Tall grey cliffs: "The Weeping Cliffs".
+const WEEPING_CLIFFS_CENTER: Vector2 = Vector2(300.0, -180.0)
+const WEEPING_CLIFFS_HEIGHT: float = 6.0
+const WEEPING_CLIFFS_RADIUS: float = 40.0

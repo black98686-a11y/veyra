@@ -78,5 +78,21 @@
       440.0,
       -260.0
     ]
+  },
+  {
+    "name": "WeepingCliffs",
+    "script": "res://scripts/world/weeping_cliffs.gd",
+    "center": [
+      300.0,
+      -180.0
+    ]
+  },
+  {
+    "name": "Cliffend",
+    "script": "res://scripts/world/cliffend.gd",
+    "center": [
+      300.0,
+      -180.0
+    ]
   }
 ]

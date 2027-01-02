@@ -1,0 +1,32 @@
+{
+  "items": {
+    "rope_fiber": {
+      "name": "Rope Fiber",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Strong fiber from the cliff ropes."
+    },
+    "moss_clump": {
+      "name": "Moss Clump",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Green moss from the wet cliffs."
+    },
+    "wet_stone": {
+      "name": "Wet Stone",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A stone slick with cliff water."
+    },
+    "fall_token": {
+      "name": "Fall Token",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "A token for the falls at noon."
+    }
+  }
+}

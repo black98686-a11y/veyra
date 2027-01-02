@@ -1,0 +1,35 @@
+[
+  {
+    "id": "cliff_goat",
+    "kind": "crawler",
+    "name": "Cliff Goat",
+    "color": "#a9a9a9",
+    "health": 15,
+    "damage": 4,
+    "speed": 3.0,
+    "drop_item": "wet_stone",
+    "dungeon": "weeping_cliffs"
+  },
+  {
+    "id": "moss_crab",
+    "kind": "crawler",
+    "name": "Moss Crab",
+    "color": "#3cb371",
+    "health": 12,
+    "damage": 3,
+    "speed": 2.5,
+    "drop_item": "moss_clump",
+    "dungeon": "weeping_cliffs"
+  },
+  {
+    "id": "grey_falcon",
+    "kind": "flyer",
+    "name": "Grey Falcon",
+    "color": "#808080",
+    "health": 9,
+    "damage": 2,
+    "speed": 5.0,
+    "drop_item": "rope_fiber",
+    "dungeon": "weeping_cliffs"
+  }
+]
