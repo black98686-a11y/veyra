@@ -1,0 +1,160 @@
+{
+  "quests": [
+    {
+      "id": "side_white_path",
+      "title": "Wind Path",
+      "stages": [
+        {
+          "journal": "Walk the wind-carved path.",
+          "objectives": [
+            {
+              "id": "walk",
+              "text": "Walk path",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mark the safe cairns.",
+          "objectives": [
+            {
+              "id": "cairns",
+              "text": "Mark cairns",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Ice Guide Toma.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 45
+      }
+    },
+    {
+      "id": "side_rope_bridge",
+      "title": "Rope Bridge",
+      "stages": [
+        {
+          "journal": "Gather frost hemp.",
+          "objectives": [
+            {
+              "id": "gather",
+              "text": "Gather hemp",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Twist the rope.",
+          "objectives": [
+            {
+              "id": "twist",
+              "text": "Twist rope",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Rope Maker Nusrat.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "side_snow_read",
+      "title": "Snow Reading",
+      "stages": [
+        {
+          "journal": "Read the snow drifts.",
+          "objectives": [
+            {
+              "id": "read",
+              "text": "Read drifts",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Find the buried marker.",
+          "objectives": [
+            {
+              "id": "marker",
+              "text": "Find marker",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Snow Reader Vik.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "side_fur_trade",
+      "title": "Fur Trade",
+      "stages": [
+        {
+          "journal": "Collect warm pelts.",
+          "objectives": [
+            {
+              "id": "collect",
+              "text": "Collect pelts",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Trade at Snowgate.",
+          "objectives": [
+            {
+              "id": "trade",
+              "text": "Trade",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Fur Trader Alta.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 55
+      }
+    }
+  ]
+}

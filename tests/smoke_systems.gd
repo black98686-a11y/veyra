@@ -56,4 +56,4 @@ static func run(t: Node) -> void:
 			var _iparsed = JSON.parse_string(_itxt)
 			if _iparsed is Dictionary and _iparsed.has("items"):
 				_item_count += (_iparsed["items"] as Dictionary).size()
-		t._check(_item_count == 44, "item count after split is 44 (got %d)" % _item_count)
+		t._check(_item_count == 46, "item count after split is 46 (got %d)" % _item_count)

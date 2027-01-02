@@ -181,3 +181,8 @@ const HOLLOW_REEF_RADIUS: float = 40.0
 const RUSSET_WOOD_CENTER: Vector2 = Vector2(320.0, 120.0)
 const RUSSET_WOOD_HEIGHT: float = 5.0
 const RUSSET_WOOD_RADIUS: float = 40.0
+
+## High snow fields: "The White Scarp".
+const WHITE_SCARP_CENTER: Vector2 = Vector2(-320.0, -140.0)
+const WHITE_SCARP_HEIGHT: float = 12.0
+const WHITE_SCARP_RADIUS: float = 40.0

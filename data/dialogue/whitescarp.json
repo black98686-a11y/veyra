@@ -1,0 +1,72 @@
+{
+  "ice_guide_toma": {
+    "nodes": {
+      "start": {
+        "speaker": "Ice Guide Toma",
+        "text": "The wind cuts where the path is lost.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "rope_maker_nusrat": {
+    "nodes": {
+      "start": {
+        "speaker": "Rope Maker Nusrat",
+        "text": "Frost hemp holds when wet.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "snow_reader_vik": {
+    "nodes": {
+      "start": {
+        "speaker": "Snow Reader Vik",
+        "text": "Drifts tell where the ice will break.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "fur_trader_alta": {
+    "nodes": {
+      "start": {
+        "speaker": "Fur Trader Alta",
+        "text": "Warm wrap saves more lives than steel.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "elder_rahim": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Rahim",
+        "text": "The scarp keeps its secrets in white.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

@@ -105,6 +105,20 @@
       "stack": 99,
       "icon": "",
       "description": "Oil pressed from fog-dampened sap."
+    },
+    "ice_shard": {
+      "name": "Ice Shard",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A shard of wind-blown ice from the White Scarp."
+    },
+    "warm_wrap": {
+      "name": "Warm Wrap",
+      "type": "gear",
+      "stack": 1,
+      "icon": "",
+      "description": "A fur wrap that holds off the scarp wind."
     }
   }
 }

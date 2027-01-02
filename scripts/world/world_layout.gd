@@ -186,6 +186,8 @@ static func biome_at(x: float, z: float) -> int:
 	var r: float = Vector2(x, z).length()
 	if Vector2(x, z).distance_to(RUSSET_WOOD_CENTER) < 50.0:
 		return 23
+	if Vector2(x, z).distance_to(WHITE_SCARP_CENTER) < 50.0:
+		return 24
 	if x > 165.0 and z > 80.0:
 		return 13
 	if x > 165.0 and z < -80.0:
