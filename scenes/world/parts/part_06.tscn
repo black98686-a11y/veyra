@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/dungeon_door.tscn" id="1_dd"]
 [ext_resource type="Script" path="res://scripts/world/dungeon_door.gd" id="2_dd"]
 [ext_resource type="Script" path="res://scripts/world/bone_plateau.gd" id="3_bp"]
 [ext_resource type="Script" path="res://scripts/world/highwatch.gd" id="4_hw"]
+[ext_resource type="Script" path="res://scripts/world/amber_marsh.gd" id="5_am"]
+[ext_resource type="Script" path="res://scripts/world/reedmoor.gd" id="6_rm"]
 
 [node name="PartRoot" type="Node3D"]
 
@@ -35,3 +37,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 440, 8, -180)
 script = ExtResource("2_dd")
 dungeon_scene = "res://scenes/dungeons/white_stair_dungeon.tscn"
 door_name = "The White Stair"
+
+
+[node name="AmberMarsh" type="Node3D" parent="." unique_id=999967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 440, 1, -260)
+script = ExtResource("5_am")
+
+[node name="Reedmoor" type="Node3D" parent="." unique_id=999966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 440, 1, -260)
+script = ExtResource("6_rm")

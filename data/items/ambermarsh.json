@@ -1,0 +1,32 @@
+{
+  "items": {
+    "reed_stalk": {
+      "name": "Reed Stalk",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A tall reed from the amber marsh."
+    },
+    "amber_light": {
+      "name": "Amber Light",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A warm yellow light caught in a jar."
+    },
+    "mud_pot": {
+      "name": "Mud Pot",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A pot of thick marsh mud."
+    },
+    "boat_token": {
+      "name": "Boat Token",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "A token for the reed boat."
+    }
+  }
+}

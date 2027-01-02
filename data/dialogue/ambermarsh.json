@@ -1,0 +1,7 @@
+{
+  "net_mender": {"nodes": {"start": {"speaker": "Net Mender", "text": "The reed nets tear on the mud fish.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "lamp_lighter": {"nodes": {"start": {"speaker": "Lamp Lighter", "text": "The lamps need amber light at dusk.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "net": {"nodes": {"start": {"speaker": "Net", "text": "A net tears where the reeds are thick.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "lamp": {"nodes": {"start": {"speaker": "Lamp", "text": "A lamp will not light in the fog.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "boat": {"nodes": {"start": {"speaker": "Boat", "text": "A boat drifts where the current bends.", "choices": [{"text": "Farewell.", "next": null}]} }}
+}

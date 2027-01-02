@@ -1,0 +1,35 @@
+[
+  {
+    "id": "reed_stork",
+    "kind": "flyer",
+    "name": "Reed Stork",
+    "color": "#d2b48c",
+    "health": 11,
+    "damage": 3,
+    "speed": 4.0,
+    "drop_item": "reed_stalk",
+    "dungeon": "amber_marsh"
+  },
+  {
+    "id": "mud_fish",
+    "kind": "crawler",
+    "name": "Mud Fish",
+    "color": "#556b2f",
+    "health": 13,
+    "damage": 4,
+    "speed": 2.8,
+    "drop_item": "mud_pot",
+    "dungeon": "amber_marsh"
+  },
+  {
+    "id": "amber_fly",
+    "kind": "wisp",
+    "name": "Amber Fly",
+    "color": "#ffd700",
+    "health": 8,
+    "damage": 2,
+    "speed": 4.5,
+    "drop_item": "amber_light",
+    "dungeon": "amber_marsh"
+  }
+]

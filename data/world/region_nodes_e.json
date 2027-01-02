@@ -62,5 +62,21 @@
       440.0,
       -180.0
     ]
+  },
+  {
+    "name": "AmberMarsh",
+    "script": "res://scripts/world/amber_marsh.gd",
+    "center": [
+      440.0,
+      -260.0
+    ]
+  },
+  {
+    "name": "Reedmoor",
+    "script": "res://scripts/world/reedmoor.gd",
+    "center": [
+      440.0,
+      -260.0
+    ]
   }
 ]
