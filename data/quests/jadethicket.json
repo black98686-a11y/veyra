@@ -1,0 +1,160 @@
+{
+  "quests": [
+    {
+      "id": "side_bamboo_cut",
+      "title": "Bamboo Cut",
+      "stages": [
+        {
+          "journal": "Walk the stepping-stone path.",
+          "objectives": [
+            {
+              "id": "walk",
+              "text": "Walk path",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Cut hollow bamboo.",
+          "objectives": [
+            {
+              "id": "cut",
+              "text": "Cut bamboo",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Bamboo Cutter Rana.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 45
+      }
+    },
+    {
+      "id": "side_frog_song",
+      "title": "Frog Song",
+      "stages": [
+        {
+          "journal": "Listen to the frog chorus.",
+          "objectives": [
+            {
+              "id": "listen",
+              "text": "Listen",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mark the safe stones.",
+          "objectives": [
+            {
+              "id": "mark",
+              "text": "Mark stones",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Frog Catcher Sita.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "side_tea_run",
+      "title": "Tea Run",
+      "stages": [
+        {
+          "journal": "Gather jade leaves.",
+          "objectives": [
+            {
+              "id": "gather",
+              "text": "Gather leaves",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Brew bamboo tea.",
+          "objectives": [
+            {
+              "id": "brew",
+              "text": "Brew tea",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Tea Maker Habib.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "side_thicket_ring",
+      "title": "Thicket Ring",
+      "stages": [
+        {
+          "journal": "Circle the giant bamboo.",
+          "objectives": [
+            {
+              "id": "circle",
+              "text": "Circle",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Read the mist marks.",
+          "objectives": [
+            {
+              "id": "read",
+              "text": "Read marks",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Elder Nahar.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 55
+      }
+    }
+  ]
+}

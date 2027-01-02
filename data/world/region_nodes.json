@@ -278,5 +278,21 @@
       40.0,
       260.0
     ]
+  },
+  {
+    "name": "JadeThicket",
+    "script": "res://scripts/world/jade_thicket.gd",
+    "center": [
+      300.0,
+      300.0
+    ]
+  },
+  {
+    "name": "Mosscross",
+    "script": "res://scripts/world/mosscross.gd",
+    "center": [
+      300.0,
+      300.0
+    ]
   }
 ]

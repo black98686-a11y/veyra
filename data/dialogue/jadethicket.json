@@ -1,0 +1,72 @@
+{
+  "bamboo_cutter_rana": {
+    "nodes": {
+      "start": {
+        "speaker": "Bamboo Cutter Rana",
+        "text": "Cut bamboo only where the mist is thin.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "frog_catcher_sita": {
+    "nodes": {
+      "start": {
+        "speaker": "Frog Catcher Sita",
+        "text": "The frogs sing where the stones are safe.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "path_guide_oli": {
+    "nodes": {
+      "start": {
+        "speaker": "Path Guide Oli",
+        "text": "Step only on the mossy stones.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "tea_maker_habib": {
+    "nodes": {
+      "start": {
+        "speaker": "Tea Maker Habib",
+        "text": "Bamboo tea clears the green mist.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "elder_nahar": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Nahar",
+        "text": "The thicket keeps its paths secret.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

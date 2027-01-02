@@ -191,3 +191,8 @@ const WHITE_SCARP_RADIUS: float = 40.0
 const SALT_WASTE_CENTER: Vector2 = Vector2(40.0, 260.0)
 const SALT_WASTE_HEIGHT: float = 2.0
 const SALT_WASTE_RADIUS: float = 40.0
+
+## Dense bamboo thicket: "The Jade Thicket".
+const JADE_THICKET_CENTER: Vector2 = Vector2(300.0, 300.0)
+const JADE_THICKET_HEIGHT: float = 6.0
+const JADE_THICKET_RADIUS: float = 40.0

@@ -25,6 +25,7 @@ static var REGIONS: Array[Dictionary] = [
 	{"name": "RussetWood", "center": Vector2(320.0, 120.0), "radius": 40.0, "height": 5.0, "biome": 23},
 	{"name": "WhiteScarp", "center": Vector2(-320.0, -140.0), "radius": 40.0, "height": 12.0, "biome": 24},
 	{"name": "SaltWaste", "center": Vector2(40.0, 260.0), "radius": 40.0, "height": 2.0, "biome": 25},
+	{"name": "JadeThicket", "center": Vector2(300.0, 300.0), "radius": 40.0, "height": 6.0, "biome": 26},
 ]
 
 static func height_blend(h: float, x: float, z: float) -> float:

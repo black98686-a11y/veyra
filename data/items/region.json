@@ -133,6 +133,20 @@
       "stack": 99,
       "icon": "",
       "description": "A flask of stinging brine."
+    },
+    "bamboo_tube": {
+      "name": "Bamboo Tube",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A hollow bamboo tube from the Jade Thicket."
+    },
+    "jade_leaf": {
+      "name": "Jade Leaf",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A green jade leaf from the thicket."
     }
   }
 }
