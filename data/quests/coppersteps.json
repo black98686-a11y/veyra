@@ -155,6 +155,45 @@
       "reward": {
         "coins": 55
       }
+    },
+    {
+      "id": "dungeon_mine_foreman",
+      "title": "The Mine Foreman",
+      "stages": [
+        {
+          "journal": "Enter Copper Mine.",
+          "objectives": [
+            {
+              "id": "enter",
+              "text": "Enter",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat Mine Foreman Zahir.",
+          "objectives": [
+            {
+              "id": "defeat",
+              "text": "Defeat",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Claim the copper hammer.",
+          "objectives": [
+            {
+              "id": "claim",
+              "text": "Claim",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "material": "relic"
+      }
     }
   ]
 }

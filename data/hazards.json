@@ -260,5 +260,14 @@
     "warning_time": 0.5,
     "active_time": 2.0,
     "burn_time": 2.0
+  },
+  {
+    "dungeon": "copper_mine",
+    "kind": "gravel_slide",
+    "damage": 2.0,
+    "cooldown": 2.0,
+    "warning_time": 0.5,
+    "active_time": 2.0,
+    "burn_time": 2.0
   }
 ]

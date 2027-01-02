@@ -13,6 +13,13 @@
       "stack": 99,
       "icon": "",
       "description": "Clay from the dry step well."
+    },
+    "copper_hammer": {
+      "name": "Copper Hammer",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Hammer dropped by Mine Foreman Zahir."
     }
   }
 }

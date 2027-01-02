@@ -1,0 +1,24 @@
+[
+  {
+    "id": "copper_beetle",
+    "kind": "crawler",
+    "name": "Copper Beetle",
+    "color": "#b87333",
+    "health": 13,
+    "damage": 3,
+    "speed": 3.1,
+    "drop_item": "copper_bar",
+    "dungeon": "copper_mine"
+  },
+  {
+    "id": "dust_mole",
+    "kind": "wisp",
+    "name": "Dust Mole",
+    "color": "#a1887f",
+    "health": 9,
+    "damage": 2,
+    "speed": 3.9,
+    "drop_item": "step_clay",
+    "dungeon": "copper_mine"
+  }
+]

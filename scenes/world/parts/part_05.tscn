@@ -51,3 +51,10 @@ script = ExtResource("5_cs")
 [node name="Coppergate" type="Node3D" parent="." unique_id=999991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 6, -420)
 script = ExtResource("6_cg")
+
+
+[node name="MineGateDoor" type="Area3D" parent="." unique_id=999990 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, -120, 8, -420)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/copper_mine.tscn"
+door_name = "The Copper Mine"

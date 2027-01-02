@@ -32,6 +32,7 @@ static func build(root: Node3D) -> void:
 			["ThicketGateDoor", "res://scenes/dungeons/root_cage.tscn", "Root Cage", WorldLayout.JADE_THICKET_CENTER],
 			["CryptGateDoor", "res://scenes/dungeons/drowned_crypt.tscn", "Drowned Crypt", WorldLayout.FALLEN_CITY_CENTER],
 			["FenGateDoor", "res://scenes/dungeons/fen_vault.tscn", "Fen Vault", WorldLayout.GLASS_FEN_CENTER],
+			["MineGateDoor", "res://scenes/dungeons/copper_mine.tscn", "Copper Mine", WorldLayout.COPPER_STEPS_CENTER],
 		]
 		for _ds in _door_specs:
 			var _door := (load("res://scenes/world/dungeon_door.tscn") as PackedScene).instantiate()
