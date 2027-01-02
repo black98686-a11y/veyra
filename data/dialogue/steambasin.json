@@ -1,0 +1,72 @@
+{
+  "steam_guide_selim": {
+    "nodes": {
+      "start": {
+        "speaker": "Steam Guide Selim",
+        "text": "The vents are hot but the paths are safe.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "pool_watcher_rina": {
+    "nodes": {
+      "start": {
+        "speaker": "Pool Watcher Rina",
+        "text": "The pools glow orange at noon.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "egg_boiler_jalal": {
+    "nodes": {
+      "start": {
+        "speaker": "Egg Boiler Jalal",
+        "text": "The steam cooks eggs in minutes.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "mud_girl_sumi": {
+    "nodes": {
+      "start": {
+        "speaker": "Mud Girl Sumi",
+        "text": "The mud is warm and soft.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "elder_faruk": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Faruk",
+        "text": "The basin breathes and we live with it.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

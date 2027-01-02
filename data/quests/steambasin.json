@@ -1,0 +1,160 @@
+{
+  "quests": [
+    {
+      "id": "side_steam_walk",
+      "title": "Steam Walk",
+      "stages": [
+        {
+          "journal": "Walk the vent path.",
+          "objectives": [
+            {
+              "id": "walk",
+              "text": "Walk path",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mark the safe vents.",
+          "objectives": [
+            {
+              "id": "mark",
+              "text": "Mark vents",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Steam Guide Selim.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 45
+      }
+    },
+    {
+      "id": "side_pool_watch",
+      "title": "Pool Watch",
+      "stages": [
+        {
+          "journal": "Watch the pools.",
+          "objectives": [
+            {
+              "id": "watch",
+              "text": "Watch pools",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Collect a hot stone.",
+          "objectives": [
+            {
+              "id": "collect",
+              "text": "Collect stone",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Pool Watcher Rina.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "side_egg_boil",
+      "title": "Egg Boil",
+      "stages": [
+        {
+          "journal": "Boil eggs in steam.",
+          "objectives": [
+            {
+              "id": "boil",
+              "text": "Boil eggs",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Carry eggs to the bath.",
+          "objectives": [
+            {
+              "id": "carry",
+              "text": "Carry eggs",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Egg Boiler Jalal.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "side_mud_play",
+      "title": "Mud Play",
+      "stages": [
+        {
+          "journal": "Find warm mud.",
+          "objectives": [
+            {
+              "id": "find",
+              "text": "Find mud",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Shape a mud figure.",
+          "objectives": [
+            {
+              "id": "shape",
+              "text": "Shape figure",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Mud Girl Sumi.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 55
+      }
+    }
+  ]
+}

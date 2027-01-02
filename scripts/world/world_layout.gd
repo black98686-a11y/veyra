@@ -75,6 +75,17 @@ const TRAIL: Array[Vector2] = [
 static var _noise_hills: FastNoiseLite
 static var _noise_detail: FastNoiseLite
 static var _noise_forest: FastNoiseLite
+static var _biomes_cache: Array = []
+static func _biomes() -> Array:
+	if _biomes_cache.is_empty():
+		var f := FileAccess.open("res://data/world/biomes.json", FileAccess.READ)
+		if f != null:
+			var txt := f.get_as_text()
+			f.close()
+			var parsed = JSON.parse_string(txt)
+			if parsed is Array:
+				_biomes_cache = parsed
+	return _biomes_cache
 
 
 static func _ensure_noise() -> void:
@@ -184,36 +195,15 @@ static func biome_at(x: float, z: float) -> int:
 	_ensure_noise()
 	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
 	var r: float = Vector2(x, z).length()
-	if Vector2(x, z).distance_to(RUSSET_WOOD_CENTER) < 50.0:
-		return 23
-	if Vector2(x, z).distance_to(WHITE_SCARP_CENTER) < 50.0:
-		return 24
-	if Vector2(x, z).distance_to(SALT_WASTE_CENTER) < 50.0:
-		return 25
-	if Vector2(x, z).distance_to(JADE_THICKET_CENTER) < 50.0:
-		return 26
-	if Vector2(x, z).distance_to(FALLEN_CITY_CENTER) < 50.0:
-		return 27
-	if Vector2(x, z).distance_to(GLASS_FEN_CENTER) < 50.0:
-		return 28
-	if Vector2(x, z).distance_to(COPPER_STEPS_CENTER) < 50.0:
-		return 29
+	var pt := Vector2(x, z)
+	for e in _biomes():
+		var c: Array = e["center"]
+		if pt.distance_to(Vector2(float(c[0]), float(c[1]))) < 50.0:
+			return int(e["biome"])
 	if x > 165.0 and z > 80.0:
 		return 13
 	if x > 165.0 and z < -80.0:
 		return 12
-	if Vector2(x, z).distance_to(SABLE_CENTER) < 50.0:
-		return 16
-	if Vector2(x, z).distance_to(CINDER_DUNES_CENTER) < 50.0:
-		return 18
-	if Vector2(x, z).distance_to(WHISPER_MARSH_CENTER) < 50.0:
-		return 19
-	if Vector2(x, z).distance_to(IRON_STEPS_CENTER) < 50.0:
-		return 20
-	if Vector2(x, z).distance_to(ASH_GARDEN_CENTER) < 50.0:
-		return 21
-	if Vector2(x, z).distance_to(HOLLOW_REEF_CENTER) < 50.0:
-		return 22
 	if z < -150.0:
 		return 10
 	if z < -110.0 and x > 80.0:
@@ -228,8 +218,6 @@ static func biome_at(x: float, z: float) -> int:
 		return 15
 	if z > 80.0:
 		return 6
-	if Vector2(x, z).distance_to(HOLLOW_CHOIR_CENTER) < 50.0:
-		return 17
 	if x > 80.0:
 		return 7
 	if x < -80.0 and z > 50.0:

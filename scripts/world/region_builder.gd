@@ -211,3 +211,8 @@ const GLASS_FEN_RADIUS: float = 40.0
 const COPPER_STEPS_CENTER: Vector2 = Vector2(-120.0, -420.0)
 const COPPER_STEPS_HEIGHT: float = 6.0
 const COPPER_STEPS_RADIUS: float = 40.0
+
+## Grey basin of hot springs: "The Steam Basin".
+const STEAM_BASIN_CENTER: Vector2 = Vector2(140.0, -520.0)
+const STEAM_BASIN_HEIGHT: float = 2.0
+const STEAM_BASIN_RADIUS: float = 40.0

@@ -1,0 +1,18 @@
+{
+  "items": {
+    "sulphur_lump": {
+      "name": "Sulphur Lump",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A sulphur lump from the Steam Basin."
+    },
+    "hot_stone": {
+      "name": "Hot Stone",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A hot stone from the vents."
+    }
+  }
+}

@@ -342,5 +342,21 @@
       -120.0,
       -420.0
     ]
+  },
+  {
+    "name": "SteamBasin",
+    "script": "res://scripts/world/steam_basin.gd",
+    "center": [
+      140.0,
+      -520.0
+    ]
+  },
+  {
+    "name": "Venthollow",
+    "script": "res://scripts/world/venthollow.gd",
+    "center": [
+      140.0,
+      -520.0
+    ]
   }
 ]
