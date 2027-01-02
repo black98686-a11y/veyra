@@ -163,6 +163,47 @@
         "material": "midnight_token",
         "amount": 1
       }
+    },
+    {
+      "id": "light_below_still_water",
+      "title": "The Light Below Still Water",
+      "stages": [
+        {
+          "journal": "Find the light below still water.",
+          "objectives": [
+            {
+              "id": "find_light",
+              "text": "Find the light",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Follow the light into the deep.",
+          "objectives": [
+            {
+              "id": "follow",
+              "text": "Follow the light",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The fen keeper is defeated.",
+          "objectives": [
+            {
+              "id": "done_fen",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "material": "deep_lantern",
+        "amount": 1
+      }
     }
   ]
 }

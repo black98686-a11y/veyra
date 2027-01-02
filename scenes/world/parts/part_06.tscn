@@ -82,3 +82,10 @@ script = ExtResource("9_lf")
 [node name="Pierlight" type="Node3D" parent="." unique_id=999960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 300, 0.5, -100)
 script = ExtResource("10_pl")
+
+
+[node name="FenGateDoor" type="Area3D" parent="." unique_id=999959 instance=ExtResource("1_dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 300, 0.5, -100)
+script = ExtResource("2_dd")
+dungeon_scene = "res://scenes/dungeons/lantern_deep_dungeon.tscn"
+door_name = "The Lantern Deep"

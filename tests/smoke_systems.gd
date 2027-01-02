@@ -38,7 +38,7 @@ static func run(t: Node) -> void:
 			var _eparsed = JSON.parse_string(_etxt)
 			if _eparsed is Array:
 				_enemy_count += _eparsed.size()
-		t._check(_enemy_count == 118, "enemy count after split is 118 (got %d)" % _enemy_count)
+		t._check(_enemy_count == 120, "enemy count after split is 120 (got %d)" % _enemy_count)
 
 		# --- Item data split ---
 		var _iidx_file = FileAccess.open("res://data/items/index.json", FileAccess.READ)

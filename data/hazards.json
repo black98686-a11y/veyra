@@ -382,5 +382,25 @@
     "active_time": 1.0,
     "slow_factor": 0.4,
     "push_force": 0.0
+  },
+  {
+    "dungeon": "lantern_deep_dungeon",
+    "kind": "dark_water",
+    "damage": 4.0,
+    "cooldown": 2.0,
+    "warning_time": 0.5,
+    "active_time": 1.0,
+    "slow_factor": 0.5,
+    "push_force": 6.0
+  },
+  {
+    "dungeon": "lantern_deep_dungeon",
+    "kind": "lantern_smoke",
+    "damage": 2.0,
+    "cooldown": 2.0,
+    "warning_time": 0.5,
+    "active_time": 1.0,
+    "slow_factor": 0.4,
+    "push_force": 0.0
   }
 ]

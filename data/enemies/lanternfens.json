@@ -31,5 +31,27 @@
     "speed": 2.6,
     "drop_item": "pier_wood",
     "dungeon": "lantern_fens"
+  },
+  {
+    "id": "water_wraith_fen",
+    "kind": "wisp",
+    "name": "Water Wraith",
+    "color": "#4682b4",
+    "health": 10,
+    "damage": 3,
+    "speed": 3.6,
+    "drop_item": "lantern_glass",
+    "dungeon": "lantern_deep_dungeon"
+  },
+  {
+    "id": "mud_crab_fen",
+    "kind": "crawler",
+    "name": "Mud Crab",
+    "color": "#556b2f",
+    "health": 16,
+    "damage": 4,
+    "speed": 2.5,
+    "drop_item": "pier_wood",
+    "dungeon": "lantern_deep_dungeon"
   }
 ]
