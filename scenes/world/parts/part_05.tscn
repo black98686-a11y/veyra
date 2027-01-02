@@ -1,9 +1,11 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/dungeon_door.tscn" id="28_dsvco"]
 [ext_resource type="Script" path="res://scripts/world/dungeon_door.gd" id="29_q3eye"]
 [ext_resource type="Script" path="res://scripts/world/glass_fen.gd" id="3_gf"]
 [ext_resource type="Script" path="res://scripts/world/reedhold.gd" id="4_rh"]
+[ext_resource type="Script" path="res://scripts/world/copper_steps.gd" id="5_cs"]
+[ext_resource type="Script" path="res://scripts/world/coppergate.gd" id="6_cg"]
 
 [ext_resource type="Script" path="res://scripts/world/fallen_city.gd" id="1_fc"]
 [ext_resource type="Script" path="res://scripts/world/stone_rest.gd" id="2_sr"]
@@ -40,3 +42,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 520, 8, -300)
 script = ExtResource("29_q3eye")
 dungeon_scene = "res://scenes/dungeons/fen_vault.tscn"
 door_name = "The Fen Vault"
+
+
+[node name="CopperSteps" type="Node3D" parent="." unique_id=999992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 6, -420)
+script = ExtResource("5_cs")
+
+[node name="Coppergate" type="Node3D" parent="." unique_id=999991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 6, -420)
+script = ExtResource("6_cg")

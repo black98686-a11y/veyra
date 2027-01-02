@@ -1,0 +1,160 @@
+{
+  "quests": [
+    {
+      "id": "side_stair_walk",
+      "title": "Stair Walk",
+      "stages": [
+        {
+          "journal": "Climb the copper stairs.",
+          "objectives": [
+            {
+              "id": "climb",
+              "text": "Climb stairs",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mark the safe steps.",
+          "objectives": [
+            {
+              "id": "mark",
+              "text": "Mark steps",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Stair Guide Kamrul.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 45
+      }
+    },
+    {
+      "id": "side_copper_run",
+      "title": "Copper Run",
+      "stages": [
+        {
+          "journal": "Find old copper ore.",
+          "objectives": [
+            {
+              "id": "find",
+              "text": "Find ore",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Smelt a copper bar.",
+          "objectives": [
+            {
+              "id": "smelt",
+              "text": "Smelt bar",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Copper Smith Rehana.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "side_water_run",
+      "title": "Water Run",
+      "stages": [
+        {
+          "journal": "Check the dry channels.",
+          "objectives": [
+            {
+              "id": "check",
+              "text": "Check channels",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Carry water to the well.",
+          "objectives": [
+            {
+              "id": "carry",
+              "text": "Carry water",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Water Carrier Aziz.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "side_goat_ring",
+      "title": "Goat Ring",
+      "stages": [
+        {
+          "journal": "Follow the goats.",
+          "objectives": [
+            {
+              "id": "follow",
+              "text": "Follow goats",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mark the safe terrace.",
+          "objectives": [
+            {
+              "id": "mark",
+              "text": "Mark terrace",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Goat Girl Taslima.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 55
+      }
+    }
+  ]
+}

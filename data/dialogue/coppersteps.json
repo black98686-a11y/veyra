@@ -1,0 +1,72 @@
+{
+  "stair_guide_kamrul": {
+    "nodes": {
+      "start": {
+        "speaker": "Stair Guide Kamrul",
+        "text": "The stairs are steep but safe.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "copper_smith_rehana": {
+    "nodes": {
+      "start": {
+        "speaker": "Copper Smith Rehana",
+        "text": "Copper keeps its shine in the sun.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "water_carrier_aziz": {
+    "nodes": {
+      "start": {
+        "speaker": "Water Carrier Aziz",
+        "text": "The channels are dry but the well remembers.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "goat_girl_taslima": {
+    "nodes": {
+      "start": {
+        "speaker": "Goat Girl Taslima",
+        "text": "The goats know every terrace.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "elder_jabbar": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Jabbar",
+        "text": "The noon sun burns but the steps endure.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

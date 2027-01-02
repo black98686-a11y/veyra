@@ -326,5 +326,21 @@
       520.0,
       -300.0
     ]
+  },
+  {
+    "name": "CopperSteps",
+    "script": "res://scripts/world/copper_steps.gd",
+    "center": [
+      -120.0,
+      -420.0
+    ]
+  },
+  {
+    "name": "Coppergate",
+    "script": "res://scripts/world/coppergate.gd",
+    "center": [
+      -120.0,
+      -420.0
+    ]
   }
 ]

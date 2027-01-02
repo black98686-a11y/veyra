@@ -206,3 +206,8 @@ const FALLEN_CITY_RADIUS: float = 40.0
 const GLASS_FEN_CENTER: Vector2 = Vector2(520.0, -300.0)
 const GLASS_FEN_HEIGHT: float = 1.0
 const GLASS_FEN_RADIUS: float = 40.0
+
+## Dry terraced hills: "The Copper Steps".
+const COPPER_STEPS_CENTER: Vector2 = Vector2(-120.0, -420.0)
+const COPPER_STEPS_HEIGHT: float = 6.0
+const COPPER_STEPS_RADIUS: float = 40.0
