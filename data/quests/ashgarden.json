@@ -4,41 +4,198 @@
       "id": "side_ash_beds",
       "title": "Ash Beds",
       "stages": [
-        {"journal": "Turn the warm soil in the terraced beds.", "objectives": [{"id": "turn_soil", "text": "Turn soil", "done": false}]},
-        {"journal": "Plant ash bloom seeds.", "objectives": [{"id": "plant_seeds", "text": "Plant seeds", "done": false}]},
-        {"journal": "Report to Bed Tender Osun.", "objectives": [{"id": "report_osun", "text": "Report to Osun", "done": false}]}
+        {
+          "journal": "Turn the warm soil in the terraced beds.",
+          "objectives": [
+            {
+              "id": "turn_soil",
+              "text": "Turn soil",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Plant ash bloom seeds.",
+          "objectives": [
+            {
+              "id": "plant_seeds",
+              "text": "Plant seeds",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Bed Tender Osun.",
+          "objectives": [
+            {
+              "id": "report_osun",
+              "text": "Report to Osun",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 40}
+      "reward": {
+        "coins": 40
+      }
     },
     {
       "id": "side_ash_garden",
       "title": "Ash Gardening",
       "stages": [
-        {"journal": "Collect black dust from the paths.", "objectives": [{"id": "collect_dust", "text": "Collect dust", "done": false}]},
-        {"journal": "Mix dust into the garden beds.", "objectives": [{"id": "mix_dust", "text": "Mix dust", "done": false}]},
-        {"journal": "Show the results to Ash Gardener Lila.", "objectives": [{"id": "show_lila", "text": "Show Lila", "done": false}]}
+        {
+          "journal": "Collect black dust from the paths.",
+          "objectives": [
+            {
+              "id": "collect_dust",
+              "text": "Collect dust",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mix dust into the garden beds.",
+          "objectives": [
+            {
+              "id": "mix_dust",
+              "text": "Mix dust",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Show the results to Ash Gardener Lila.",
+          "objectives": [
+            {
+              "id": "show_lila",
+              "text": "Show Lila",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 45}
+      "reward": {
+        "coins": 45
+      }
     },
     {
       "id": "side_ash_seeds",
       "title": "Seed Keeping",
       "stages": [
-        {"journal": "Gather ripe seed pods.", "objectives": [{"id": "gather_pods", "text": "Gather pods", "done": false}]},
-        {"journal": "Dry the pods in the smoke.", "objectives": [{"id": "dry_pods", "text": "Dry pods", "done": false}]},
-        {"journal": "Store them with Seed Keeper Fatima.", "objectives": [{"id": "store_pods", "text": "Store pods", "done": false}]}
+        {
+          "journal": "Gather ripe seed pods.",
+          "objectives": [
+            {
+              "id": "gather_pods",
+              "text": "Gather pods",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Dry the pods in the smoke.",
+          "objectives": [
+            {
+              "id": "dry_pods",
+              "text": "Dry pods",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Store them with Seed Keeper Fatima.",
+          "objectives": [
+            {
+              "id": "store_pods",
+              "text": "Store pods",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 35}
+      "reward": {
+        "coins": 35
+      }
     },
     {
       "id": "side_ash_water",
       "title": "Water Carrying",
       "stages": [
-        {"journal": "Fill the watering trough.", "objectives": [{"id": "fill_trough", "text": "Fill trough", "done": false}]},
-        {"journal": "Carry water to the upper beds.", "objectives": [{"id": "carry_water", "text": "Carry water", "done": false}]},
-        {"journal": "Return the empty jar to Water Carrier Reza.", "objectives": [{"id": "return_jar", "text": "Return jar", "done": false}]}
+        {
+          "journal": "Fill the watering trough.",
+          "objectives": [
+            {
+              "id": "fill_trough",
+              "text": "Fill trough",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Carry water to the upper beds.",
+          "objectives": [
+            {
+              "id": "carry_water",
+              "text": "Carry water",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Return the empty jar to Water Carrier Reza.",
+          "objectives": [
+            {
+              "id": "return_jar",
+              "text": "Return jar",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 50}
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "dungeon_gardener_debt",
+      "title": "The Gardener's Debt",
+      "stages": [
+        {
+          "journal": "Enter Cinder Conservatory and reach the steam rooms.",
+          "objectives": [
+            {
+              "id": "enter_conservatory",
+              "text": "Enter the conservatory",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Survive the steam vents and reach the burning vault.",
+          "objectives": [
+            {
+              "id": "reach_vault",
+              "text": "Reach the vault",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat Gardener Vesh.",
+          "objectives": [
+            {
+              "id": "defeat_vesh",
+              "text": "Defeat Vesh",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 120,
+        "material": "relic",
+        "amount": 1
+      }
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "items": {
+    "saltglass_heart": {
+      "name": "Saltglass Heart",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Unique drop from the Saltwind Matron."
+    },
+    "starglass_heart": {
+      "name": "Starglass Heart",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Unique drop from the Starfall Keeper."
+    },
+    "cinder_heart": {
+      "name": "Cinder Heart",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A warm heart from the conservatory."
+    },
+    "starfall_core": {
+      "name": "Starfall Core",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Core dropped by the Starfall Warden."
+    },
+    "mirror_shard": {
+      "name": "Mirror Shard",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A shard of a broken star mirror."
+    }
+  }
+}

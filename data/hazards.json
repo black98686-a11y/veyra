@@ -186,5 +186,16 @@
     "slow_factor": 0.5,
     "pull_force": 0.0,
     "push_force": 0.0
+  },
+  {
+    "dungeon": "cinder_conservatory",
+    "kind": "steam",
+    "damage": 6.0,
+    "cooldown": 1.0,
+    "warning_time": 0.4,
+    "active_time": 0.8,
+    "slow_factor": 0.6,
+    "pull_force": 0.0,
+    "push_force": 0.0
   }
 ]

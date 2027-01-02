@@ -1,0 +1,25 @@
+{
+  "items": {
+    "healing_salve": {
+      "name": "Healing Salve",
+      "type": "consumable",
+      "stack": 10,
+      "icon": "",
+      "description": "Restores health."
+    },
+    "light_elixir": {
+      "name": "Light Elixir",
+      "type": "consumable",
+      "stack": 10,
+      "icon": "",
+      "description": "Restores lantern charge."
+    },
+    "ash_bloom": {
+      "name": "Ash Bloom",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A bright bloom from the Ash Garden."
+    }
+  }
+}

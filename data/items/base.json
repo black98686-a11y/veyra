@@ -1,0 +1,176 @@
+{
+  "items": {
+    "coins": {
+      "name": "Coins",
+      "type": "currency",
+      "stack": 999,
+      "icon": "",
+      "description": "Shore currency. Spent at merchants."
+    },
+    "lantern_fuel": {
+      "name": "Lantern Fuel",
+      "type": "consumable",
+      "stack": 99,
+      "icon": "",
+      "description": "Keeps the lantern burning."
+    },
+    "iron": {
+      "name": "Iron Ore",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Forged into gear."
+    },
+    "herb": {
+      "name": "Redcap Herb",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Used in crafting and salves."
+    },
+    "pearl": {
+      "name": "Tide Pearl",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Dungeon material from the sea cave."
+    },
+    "relic": {
+      "name": "Sunken Relic",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Dungeon material from the sunken ruin."
+    },
+    "tideglass": {
+      "name": "Tideglass",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Dungeon material with light properties."
+    },
+    "lanternfruit": {
+      "name": "Lantern Fruit",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Glowing fruit from the drowned orchard rows."
+    },
+    "saltglass": {
+      "name": "Saltglass",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Wind-polished salt glass from the terraces."
+    },
+    "starglass": {
+      "name": "Starglass",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Star-polished glass from the ruined observatory."
+    },
+    "lantern_mk2": {
+      "name": "Iron Lantern",
+      "type": "equipment",
+      "slot": "lantern",
+      "stack": 1,
+      "icon": "",
+      "description": "Brighter light, lower burn rate.",
+      "stats": {
+        "light_radius": 2.0,
+        "damage": 2.0,
+        "burn_rate": -0.1
+      }
+    },
+    "tideglass_lantern": {
+      "name": "Tideglass Lantern",
+      "type": "equipment",
+      "slot": "lantern",
+      "stack": 1,
+      "icon": "",
+      "description": "Strong light and a sharper flame.",
+      "stats": {
+        "light_radius": 4.0,
+        "damage": 3.0,
+        "burn_rate": -0.15
+      }
+    },
+    "cloak_iron": {
+      "name": "Iron Cloak",
+      "type": "equipment",
+      "slot": "cloak",
+      "stack": 1,
+      "icon": "",
+      "description": "Heavy cloak that reduces damage.",
+      "stats": {
+        "defence": 3.0
+      }
+    },
+    "herb_cloak": {
+      "name": "Herb Cloak",
+      "type": "equipment",
+      "slot": "cloak",
+      "stack": 1,
+      "icon": "",
+      "description": "Light cloak with a small defence bonus.",
+      "stats": {
+        "defence": 1.0
+      }
+    },
+    "charm_pearl": {
+      "name": "Pearl Charm",
+      "type": "equipment",
+      "slot": "charm",
+      "stack": 1,
+      "icon": "",
+      "description": "Raises damage and saves fuel.",
+      "stats": {
+        "damage": 2.0,
+        "burn_rate": -0.05
+      }
+    },
+    "relic_charm": {
+      "name": "Relic Charm",
+      "type": "equipment",
+      "slot": "charm",
+      "stack": 1,
+      "icon": "",
+      "description": "Raises defence.",
+      "stats": {
+        "defence": 2.0
+      }
+    },
+    "mist_lantern": {
+      "name": "Mist Lantern",
+      "type": "equipment",
+      "slot": "lantern",
+      "stack": 1,
+      "icon": "",
+      "description": "A lantern that cuts the marsh mist.",
+      "stats": {
+        "light_radius": 3.0,
+        "damage": 1.0,
+        "burn_rate": -0.1
+      }
+    },
+    "lift_token": {
+      "name": "Lift Token",
+      "type": "key",
+      "stack": 99,
+      "icon": "",
+      "description": "A token that calls the mine lift."
+    },
+    "seed_pouch": {
+      "name": "Seed Pouch",
+      "type": "equipment",
+      "slot": "pouch",
+      "stack": 1,
+      "icon": "",
+      "description": "A pouch of fast-growing seeds.",
+      "stats": {
+        "growth": 1.0
+      }
+    }
+  }
+}

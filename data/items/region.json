@@ -1,0 +1,81 @@
+{
+  "items": {
+    "starfall_glass": {
+      "name": "Starfall Glass",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Star-polished glass from Starfall Rise."
+    },
+    "amber_grass": {
+      "name": "Tall Red Grass",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Dry red grass from the Amber Reach steppe."
+    },
+    "amber_resin": {
+      "name": "Amber Resin",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Sticky resin tapped from amber steppe poles."
+    },
+    "sable_eel": {
+      "name": "Black Eel",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A black eel caught in the slow water of the Sable Moor."
+    },
+    "moor_bell_shard": {
+      "name": "Moor Bell Shard",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A shard from the drowned stones of the Sable Moor."
+    },
+    "choir_glass": {
+      "name": "Choir Glass",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A pale shard of glass from the wind-carved arches of the Hollow Choir."
+    },
+    "wind_reed": {
+      "name": "Wind Reed",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A reed that hums when the wind passes through it."
+    },
+    "dune_glass": {
+      "name": "Dune Glass",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A pale shard of glass fused from the hot sand of the Cinder Dunes."
+    },
+    "dry_reed": {
+      "name": "Dry Reed",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A brittle reed from the dry riverbeds of the Cinder Dunes."
+    },
+    "marsh_reed": {
+      "name": "Marsh Reed",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A grey reed from the mud banks of the Whisper Marsh."
+    },
+    "iron_scale": {
+      "name": "Iron Scale",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A rusted iron scale from the terraced mines."
+    }
+  }
+}

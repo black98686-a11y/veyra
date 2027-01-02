@@ -113,7 +113,13 @@ var fragments: Dictionary = {
 	"secret_108": "Rails hold the old digger's last run.",
 	"secret_109": "Anvilrest endures where the lift turns.",
 	"secret_110": "The foreman counts every fallen stone.",
-	"secret_111": "Twenty-three lights make the steps complete."
+	"secret_111": "Twenty-three lights make the steps complete.",
+	"secret_112": "Steam feeds the glasshouse beds.",
+	"secret_113": "The conservatory remembers warm rain.",
+	"secret_114": "Broken glass roofs still catch light.",
+	"secret_115": "A burning vault hides bright seeds.",
+	"secret_116": "The gardener tends the last bloom.",
+	"secret_117": "Cinder heart beats in the ash.",
 }
 
 signal secret_collected(secret_id: String)
