@@ -206,5 +206,14 @@
     "warning_time": 0.5,
     "active_time": 1.0,
     "push_force": 8.0
+  },
+  {
+    "dungeon": "rootfall_warren",
+    "kind": "leaf",
+    "damage": 3.0,
+    "cooldown": 2.0,
+    "warning_time": 0.5,
+    "active_time": 1.2,
+    "blind_time": 2.0
   }
 ]

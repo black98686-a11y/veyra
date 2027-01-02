@@ -1,0 +1,24 @@
+[
+  {
+    "id": "leaf_husk",
+    "kind": "wisp",
+    "name": "Leaf Husk",
+    "color": "#a5d6a7",
+    "health": 9,
+    "damage": 2,
+    "speed": 4.0,
+    "drop_item": "russet_leaf",
+    "dungeon": "rootfall_warren"
+  },
+  {
+    "id": "burrow_fox",
+    "kind": "crawler",
+    "name": "Burrow Fox",
+    "color": "#8d6e63",
+    "health": 11,
+    "damage": 3,
+    "speed": 3.2,
+    "drop_item": "russet_leaf",
+    "dungeon": "rootfall_warren"
+  }
+]

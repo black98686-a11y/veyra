@@ -70,3 +70,10 @@ dungeon_scene = "res://scenes/dungeons/silent_nave.tscn"
 door_name = "The Silent Nave"
 
 
+
+
+[node name="WarrenGateDoor" type="Area3D" parent="." unique_id=999998 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 320, 8, 120)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/rootfall_warren.tscn"
+door_name = "The Rootfall Warren"

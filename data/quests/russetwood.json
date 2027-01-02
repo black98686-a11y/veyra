@@ -155,6 +155,45 @@
       "reward": {
         "coins": 35
       }
+    },
+    {
+      "id": "dungeon_root_warden",
+      "title": "The Root Warden",
+      "stages": [
+        {
+          "journal": "Enter Rootfall Warren.",
+          "objectives": [
+            {
+              "id": "enter",
+              "text": "Enter",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat Warden of Roots Oghma.",
+          "objectives": [
+            {
+              "id": "defeat",
+              "text": "Defeat",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Claim the russet heartwood.",
+          "objectives": [
+            {
+              "id": "claim",
+              "text": "Claim",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "material": "relic"
+      }
     }
   ]
 }

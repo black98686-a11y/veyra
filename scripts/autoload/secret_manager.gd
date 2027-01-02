@@ -7,13 +7,16 @@ var fragments: Dictionary = {}
 signal secret_collected(secret_id: String)
 
 func _ready() -> void:
-	var f := FileAccess.open("res://data/secrets.json", FileAccess.READ)
-	if f != null:
+	for path in ["res://data/secrets.json", "res://data/secrets_russet.json"]:
+		var f := FileAccess.open(path, FileAccess.READ)
+		if f == null:
+			continue
 		var txt := f.get_as_text()
 		f.close()
 		var parsed = JSON.parse_string(txt)
 		if parsed is Dictionary and parsed.has("fragments"):
-			fragments = parsed["fragments"]
+			for k in parsed["fragments"].keys():
+				fragments[k] = parsed["fragments"][k]
 
 func collect(secret_id: String) -> bool:
 	if not fragments.has(secret_id):

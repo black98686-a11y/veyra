@@ -41,6 +41,13 @@
       "stack": 1,
       "icon": "",
       "description": "Crown dropped by Reef Matron Osea."
+    },
+    "russet_heartwood": {
+      "name": "Russet Heartwood",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Heartwood dropped by Warden of Roots Oghma."
     }
   }
 }
