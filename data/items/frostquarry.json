@@ -1,0 +1,25 @@
+{
+  "items": {
+    "frost_stone": {
+      "name": "Frost Stone",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A cold stone from the quarry."
+    },
+    "chisel": {
+      "name": "Chisel",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A mason's chisel."
+    },
+    "night_bell": {
+      "name": "Night Bell",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A bell rung on the night watch."
+    }
+  }
+}

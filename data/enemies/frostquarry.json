@@ -1,0 +1,35 @@
+[
+  {
+    "id": "rock_dove",
+    "kind": "flyer",
+    "name": "Rock Dove",
+    "color": "#9aa0a6",
+    "health": 9,
+    "damage": 2,
+    "speed": 3.6,
+    "drop_item": "frost_stone",
+    "dungeon": "frost_quarry"
+  },
+  {
+    "id": "frost_mite",
+    "kind": "crawler",
+    "name": "Frost Mite",
+    "color": "#b0d0e0",
+    "health": 6,
+    "damage": 2,
+    "speed": 4.8,
+    "drop_item": "chisel",
+    "dungeon": "frost_quarry"
+  },
+  {
+    "id": "quarry_hound",
+    "kind": "crawler",
+    "name": "Quarry Hound",
+    "color": "#606870",
+    "health": 18,
+    "damage": 5,
+    "speed": 3.2,
+    "drop_item": "night_bell",
+    "dungeon": "frost_quarry"
+  }
+]

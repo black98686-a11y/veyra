@@ -14,6 +14,8 @@
 [ext_resource type="Script" path="res://scripts/world/trenchhold.gd" id="10_th"]
 [ext_resource type="Script" path="res://scripts/world/saffron_steppe.gd" id="11_ss"]
 [ext_resource type="Script" path="res://scripts/world/windmere.gd" id="12_wm"]
+[ext_resource type="Script" path="res://scripts/world/frost_quarry.gd" id="13_fq"]
+[ext_resource type="Script" path="res://scripts/world/quarryrest.gd" id="14_qr"]
 
 [ext_resource type="Script" path="res://scripts/world/fallen_city.gd" id="1_fc"]
 [ext_resource type="Script" path="res://scripts/world/stone_rest.gd" id="2_sr"]
@@ -130,3 +132,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 250, 6, -220)
 script = ExtResource("29_q3eye")
 dungeon_scene = "res://scenes/dungeons/dust_mill_dungeon.tscn"
 door_name = "The Dust Mill"
+
+
+[node name="FrostQuarry" type="Node3D" parent="." unique_id=999977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 250, 6, -300)
+script = ExtResource("13_fq")
+
+[node name="Quarryrest" type="Node3D" parent="." unique_id=999976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 250, 6, -300)
+script = ExtResource("14_qr")

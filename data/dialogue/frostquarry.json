@@ -1,0 +1,7 @@
+{
+  "mason_torin": {"nodes": {"start": {"speaker": "Mason Torin", "text": "The stone is cold and hard. Mind the ice on the quarry face.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "night_watch_vera": {"nodes": {"start": {"speaker": "Night Watch Vera", "text": "The bells ring at night. Count them well.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "stone_crane": {"nodes": {"start": {"speaker": "Stone Crane", "text": "The crane creaks in the cold wind.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "quarry_face": {"nodes": {"start": {"speaker": "Quarry Face", "text": "Ice falls from the quarry face.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "cold_room": {"nodes": {"start": {"speaker": "Cold Room", "text": "The stone rests in the cold room.", "choices": [{"text": "Farewell.", "next": null}]} }}
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "name": "FrostQuarry",
+    "script": "res://scripts/world/frost_quarry.gd",
+    "center": [
+      250.0,
+      -300.0
+    ]
+  },
+  {
+    "name": "Quarryrest",
+    "script": "res://scripts/world/quarryrest.gd",
+    "center": [
+      250.0,
+      -300.0
+    ]
+  }
+]

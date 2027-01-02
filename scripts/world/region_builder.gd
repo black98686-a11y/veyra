@@ -231,3 +231,8 @@ const SUNKEN_STEPS_RADIUS: float = 40.0
 const SAFFRON_STEPPE_CENTER: Vector2 = Vector2(250.0, -220.0)
 const SAFFRON_STEPPE_HEIGHT: float = 4.0
 const SAFFRON_STEPPE_RADIUS: float = 40.0
+
+## Cold stone pit above the steppe: "The Frost Quarry".
+const FROST_QUARRY_CENTER: Vector2 = Vector2(250.0, -300.0)
+const FROST_QUARRY_HEIGHT: float = 6.0
+const FROST_QUARRY_RADIUS: float = 40.0
