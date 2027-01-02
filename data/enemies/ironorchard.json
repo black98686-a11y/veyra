@@ -1,0 +1,35 @@
+[
+  {
+    "id": "iron_wasp",
+    "kind": "flyer",
+    "name": "Iron Wasp",
+    "color": "#b87333",
+    "health": 9,
+    "damage": 3,
+    "speed": 4.6,
+    "drop_item": "rust_flake",
+    "dungeon": "iron_orchard"
+  },
+  {
+    "id": "rust_rat",
+    "kind": "crawler",
+    "name": "Rust Rat",
+    "color": "#8b4513",
+    "health": 11,
+    "damage": 3,
+    "speed": 3.2,
+    "drop_item": "iron_fruit",
+    "dungeon": "iron_orchard"
+  },
+  {
+    "id": "orchard_goat",
+    "kind": "crawler",
+    "name": "Orchard Goat",
+    "color": "#a0522d",
+    "health": 15,
+    "damage": 4,
+    "speed": 2.8,
+    "drop_item": "red_soil",
+    "dungeon": "iron_orchard"
+  }
+]

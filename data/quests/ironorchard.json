@@ -1,0 +1,168 @@
+{
+  "quests": [
+    {
+      "id": "bell_alone",
+      "title": "The Bell That Rings Alone",
+      "stages": [
+        {
+          "journal": "Find the bell that rings alone.",
+          "objectives": [
+            {
+              "id": "find_bell",
+              "text": "Find the bell",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Find who rings the bell.",
+          "objectives": [
+            {
+              "id": "find_who",
+              "text": "Find who rings it",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The bell is still.",
+          "objectives": [
+            {
+              "id": "done",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 30,
+        "material": "rust_flake",
+        "amount": 2
+      }
+    },
+    {
+      "id": "iron_fruit_rust",
+      "title": "Iron Fruit That Rusts Fast",
+      "stages": [
+        {
+          "journal": "Find the iron fruit that rusts fast.",
+          "objectives": [
+            {
+              "id": "find_fruit",
+              "text": "Find the fruit",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Pick the fruit before it rusts.",
+          "objectives": [
+            {
+              "id": "pick",
+              "text": "Pick the fruit",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The fruit is saved.",
+          "objectives": [
+            {
+              "id": "done",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 25,
+        "material": "iron_fruit",
+        "amount": 2
+      }
+    },
+    {
+      "id": "wall_gap",
+      "title": "The Wall Gap That Lets Goats In",
+      "stages": [
+        {
+          "journal": "Find the gap in the wall.",
+          "objectives": [
+            {
+              "id": "find_gap",
+              "text": "Find the gap",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mend the gap in the wall.",
+          "objectives": [
+            {
+              "id": "mend",
+              "text": "Mend the gap",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The wall holds the goats back.",
+          "objectives": [
+            {
+              "id": "done",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 35,
+        "material": "red_soil",
+        "amount": 2
+      }
+    },
+    {
+      "id": "count_trees",
+      "title": "A Count of the Trees in a Row",
+      "stages": [
+        {
+          "journal": "Count the trees in a row.",
+          "objectives": [
+            {
+              "id": "count",
+              "text": "Count the trees",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Record the count for the mason.",
+          "objectives": [
+            {
+              "id": "record",
+              "text": "Record the count",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The count of the trees is complete.",
+          "objectives": [
+            {
+              "id": "done",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 40,
+        "material": "row_token",
+        "amount": 1
+      }
+    }
+  ]
+}

@@ -110,5 +110,21 @@
       300.0,
       -100.0
     ]
+  },
+  {
+    "name": "IronOrchard",
+    "script": "res://scripts/world/iron_orchard.gd",
+    "center": [
+      200.0,
+      -100.0
+    ]
+  },
+  {
+    "name": "Belltree",
+    "script": "res://scripts/world/belltree.gd",
+    "center": [
+      200.0,
+      -100.0
+    ]
   }
 ]

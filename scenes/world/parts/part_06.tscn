@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/dungeon_door.tscn" id="1_dd"]
 [ext_resource type="Script" path="res://scripts/world/dungeon_door.gd" id="2_dd"]
@@ -10,6 +10,8 @@
 [ext_resource type="Script" path="res://scripts/world/cliffend.gd" id="8_ce"]
 [ext_resource type="Script" path="res://scripts/world/lantern_fens.gd" id="9_lf"]
 [ext_resource type="Script" path="res://scripts/world/pierlight.gd" id="10_pl"]
+[ext_resource type="Script" path="res://scripts/world/iron_orchard.gd" id="11_io"]
+[ext_resource type="Script" path="res://scripts/world/belltree.gd" id="12_bt"]
 
 [node name="PartRoot" type="Node3D"]
 
@@ -89,3 +91,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 300, 0.5, -100)
 script = ExtResource("2_dd")
 dungeon_scene = "res://scenes/dungeons/lantern_deep_dungeon.tscn"
 door_name = "The Lantern Deep"
+
+
+[node name="IronOrchard" type="Node3D" parent="." unique_id=999958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 200, 2, -100)
+script = ExtResource("11_io")
+
+[node name="Belltree" type="Node3D" parent="." unique_id=999957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 200, 2, -100)
+script = ExtResource("12_bt")

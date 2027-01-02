@@ -266,3 +266,8 @@ const WEEPING_CLIFFS_RADIUS: float = 40.0
 const LANTERN_FENS_CENTER: Vector2 = Vector2(300.0, -100.0)
 const LANTERN_FENS_HEIGHT: float = 0.5
 const LANTERN_FENS_RADIUS: float = 40.0
+
+## Red soil orchard: "The Iron Orchard".
+const IRON_ORCHARD_CENTER: Vector2 = Vector2(200.0, -100.0)
+const IRON_ORCHARD_HEIGHT: float = 2.0
+const IRON_ORCHARD_RADIUS: float = 40.0
