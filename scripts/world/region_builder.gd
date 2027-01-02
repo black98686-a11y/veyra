@@ -226,3 +226,8 @@ const SPORE_WOOD_RADIUS: float = 40.0
 const SUNKEN_STEPS_CENTER: Vector2 = Vector2(250.0, -140.0)
 const SUNKEN_STEPS_HEIGHT: float = 2.0
 const SUNKEN_STEPS_RADIUS: float = 40.0
+
+## Dry grassland above the trench: "The Saffron Steppe".
+const SAFFRON_STEPPE_CENTER: Vector2 = Vector2(250.0, -220.0)
+const SAFFRON_STEPPE_HEIGHT: float = 4.0
+const SAFFRON_STEPPE_RADIUS: float = 40.0

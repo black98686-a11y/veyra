@@ -1,0 +1,7 @@
+{
+  "miller_aldric": {"nodes": {"start": {"speaker": "Miller Aldric", "text": "The wind keeps the mill turning. Mind the gusts on the open road.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "road_guard_sera": {"nodes": {"start": {"speaker": "Road Guard Sera", "text": "The long road is hot and windy. Keep to the verge.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "windmill": {"nodes": {"start": {"speaker": "Windmill", "text": "The windmill creaks in the hot wind.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "long_road": {"nodes": {"start": {"speaker": "Road", "text": "One long road crosses the steppe.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "hot_wind": {"nodes": {"start": {"speaker": "Wind", "text": "Hot wind gusts push across the open road.", "choices": [{"text": "Farewell.", "next": null}]} }}
+}

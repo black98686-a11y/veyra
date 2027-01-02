@@ -1,0 +1,35 @@
+[
+  {
+    "id": "dust_hare",
+    "kind": "crawler",
+    "name": "Dust Hare",
+    "color": "#c8a060",
+    "health": 10,
+    "damage": 3,
+    "speed": 3.4,
+    "drop_item": "steppe_grass",
+    "dungeon": "saffron_steppe"
+  },
+  {
+    "id": "straw_wisp",
+    "kind": "wisp",
+    "name": "Straw Wisp",
+    "color": "#e8d080",
+    "health": 7,
+    "damage": 2,
+    "speed": 4.5,
+    "drop_item": "mill_sail",
+    "dungeon": "saffron_steppe"
+  },
+  {
+    "id": "steppe_hawk",
+    "kind": "flyer",
+    "name": "Steppe Hawk",
+    "color": "#9c7a3c",
+    "health": 12,
+    "damage": 4,
+    "speed": 3.8,
+    "drop_item": "wind_gauge",
+    "dungeon": "saffron_steppe"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "items": {
+    "mill_sail": {
+      "name": "Mill Sail",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A torn sail from the windmill."
+    },
+    "steppe_grass": {
+      "name": "Steppe Grass",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Dry grass from the saffron steppe."
+    },
+    "wind_gauge": {
+      "name": "Wind Gauge",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "A gauge used to measure the wind."
+    }
+  }
+}

@@ -12,6 +12,8 @@
 [ext_resource type="Script" path="res://scripts/world/sporefall.gd" id="10_sf"]
 [ext_resource type="Script" path="res://scripts/world/sunken_steps.gd" id="9_ss"]
 [ext_resource type="Script" path="res://scripts/world/trenchhold.gd" id="10_th"]
+[ext_resource type="Script" path="res://scripts/world/saffron_steppe.gd" id="11_ss"]
+[ext_resource type="Script" path="res://scripts/world/windmere.gd" id="12_wm"]
 
 [ext_resource type="Script" path="res://scripts/world/fallen_city.gd" id="1_fc"]
 [ext_resource type="Script" path="res://scripts/world/stone_rest.gd" id="2_sr"]
@@ -112,3 +114,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 250, 4, -140)
 script = ExtResource("29_q3eye")
 dungeon_scene = "res://scenes/dungeons/sunken_steps_dungeon.tscn"
 door_name = "The Sunken Steps"
+
+
+[node name="SaffronSteppe" type="Node3D" parent="." unique_id=999980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 250, 4, -220)
+script = ExtResource("11_ss")
+
+[node name="Windmere" type="Node3D" parent="." unique_id=999979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 250, 4, -220)
+script = ExtResource("12_wm")
