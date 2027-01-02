@@ -69,3 +69,10 @@ script = ExtResource("7_sb")
 [node name="Venthollow" type="Node3D" parent="." unique_id=999988]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 2, -520)
 script = ExtResource("8_vh")
+
+
+[node name="VentGateDoor" type="Area3D" parent="." unique_id=999987 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 140, 4, -520)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/boiling_deep.tscn"
+door_name = "The Boiling Deep"

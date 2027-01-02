@@ -1,0 +1,24 @@
+[
+  {
+    "id": "steam_crab",
+    "kind": "crawler",
+    "name": "Steam Crab",
+    "color": "#ff7043",
+    "health": 15,
+    "damage": 3,
+    "speed": 2.8,
+    "drop_item": "sulphur_lump",
+    "dungeon": "boiling_deep"
+  },
+  {
+    "id": "cinder_bat",
+    "kind": "wisp",
+    "name": "Cinder Bat",
+    "color": "#bf360c",
+    "health": 8,
+    "damage": 2,
+    "speed": 4.2,
+    "drop_item": "hot_stone",
+    "dungeon": "boiling_deep"
+  }
+]

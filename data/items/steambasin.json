@@ -13,6 +13,13 @@
       "stack": 99,
       "icon": "",
       "description": "A hot stone from the vents."
+    },
+    "boiling_core": {
+      "name": "Boiling Core",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Core dropped by Steam Keeper Rafiq."
     }
   }
 }
