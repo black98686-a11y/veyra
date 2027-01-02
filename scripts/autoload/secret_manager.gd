@@ -120,6 +120,12 @@ var fragments: Dictionary = {
 	"secret_115": "A burning vault hides bright seeds.",
 	"secret_116": "The gardener tends the last bloom.",
 	"secret_117": "Cinder heart beats in the ash.",
+	"secret_118": "Coral tunnels hide bright grottos.",
+	"secret_119": "Tide pools shelter reef crawlers.",
+	"secret_120": "Air pockets ring the labyrinth.",
+	"secret_121": "The matron crowns the reef.",
+	"secret_122": "Tide rope binds the surge.",
+	"secret_123": "Reef pearl gleams in the grotto.",
 }
 
 signal secret_collected(secret_id: String)

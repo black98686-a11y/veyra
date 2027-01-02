@@ -197,5 +197,14 @@
     "slow_factor": 0.6,
     "pull_force": 0.0,
     "push_force": 0.0
+  },
+  {
+    "dungeon": "coral_labyrinth",
+    "kind": "tide",
+    "damage": 4.0,
+    "cooldown": 1.5,
+    "warning_time": 0.5,
+    "active_time": 1.0,
+    "push_force": 8.0
   }
 ]

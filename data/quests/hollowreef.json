@@ -4,41 +4,196 @@
       "id": "side_reef_walk",
       "title": "Reef Walk",
       "stages": [
-        {"journal": "Walk the sandbars at low tide.", "objectives": [{"id": "walk_sandbars", "text": "Walk sandbars", "done": false}]},
-        {"journal": "Mark the safe channels.", "objectives": [{"id": "mark_channels", "text": "Mark channels", "done": false}]},
-        {"journal": "Report to Reef Walker Anu.", "objectives": [{"id": "report_anu", "text": "Report to Anu", "done": false}]}
+        {
+          "journal": "Walk the sandbars at low tide.",
+          "objectives": [
+            {
+              "id": "walk_sandbars",
+              "text": "Walk sandbars",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mark the safe channels.",
+          "objectives": [
+            {
+              "id": "mark_channels",
+              "text": "Mark channels",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Reef Walker Anu.",
+          "objectives": [
+            {
+              "id": "report_anu",
+              "text": "Report to Anu",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 40}
+      "reward": {
+        "coins": 40
+      }
     },
     {
       "id": "side_reef_tide",
       "title": "Tide Reading",
       "stages": [
-        {"journal": "Read the tide pools.", "objectives": [{"id": "read_pools", "text": "Read pools", "done": false}]},
-        {"journal": "Predict the next high tide.", "objectives": [{"id": "predict_tide", "text": "Predict tide", "done": false}]},
-        {"journal": "Tell Tide Reader Imran.", "objectives": [{"id": "tell_imran", "text": "Tell Imran", "done": false}]}
+        {
+          "journal": "Read the tide pools.",
+          "objectives": [
+            {
+              "id": "read_pools",
+              "text": "Read pools",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Predict the next high tide.",
+          "objectives": [
+            {
+              "id": "predict_tide",
+              "text": "Predict tide",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Tell Tide Reader Imran.",
+          "objectives": [
+            {
+              "id": "tell_imran",
+              "text": "Tell Imran",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 45}
+      "reward": {
+        "coins": 45
+      }
     },
     {
       "id": "side_reef_nets",
       "title": "Net Mending",
       "stages": [
-        {"journal": "Gather torn nets from the reef.", "objectives": [{"id": "gather_nets", "text": "Gather nets", "done": false}]},
-        {"journal": "Mend the nets on the shore.", "objectives": [{"id": "mend_nets", "text": "Mend nets", "done": false}]},
-        {"journal": "Return them to Net Mender Shila.", "objectives": [{"id": "return_nets", "text": "Return nets", "done": false}]}
+        {
+          "journal": "Gather torn nets from the reef.",
+          "objectives": [
+            {
+              "id": "gather_nets",
+              "text": "Gather nets",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mend the nets on the shore.",
+          "objectives": [
+            {
+              "id": "mend_nets",
+              "text": "Mend nets",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Return them to Net Mender Shila.",
+          "objectives": [
+            {
+              "id": "return_nets",
+              "text": "Return nets",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 35}
+      "reward": {
+        "coins": 35
+      }
     },
     {
       "id": "side_reef_shells",
       "title": "Shell Picking",
       "stages": [
-        {"journal": "Pick shells from the tide pools.", "objectives": [{"id": "pick_shells", "text": "Pick shells", "done": false}]},
-        {"journal": "Sort the shells by colour.", "objectives": [{"id": "sort_shells", "text": "Sort shells", "done": false}]},
-        {"journal": "Give them to Shell Picker Joya.", "objectives": [{"id": "give_shells", "text": "Give shells", "done": false}]}
+        {
+          "journal": "Pick shells from the tide pools.",
+          "objectives": [
+            {
+              "id": "pick_shells",
+              "text": "Pick shells",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Sort the shells by colour.",
+          "objectives": [
+            {
+              "id": "sort_shells",
+              "text": "Sort shells",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Give them to Shell Picker Joya.",
+          "objectives": [
+            {
+              "id": "give_shells",
+              "text": "Give shells",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 50}
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "dungeon_reef_matron",
+      "title": "The Reef Matron",
+      "stages": [
+        {
+          "journal": "Enter the Coral Labyrinth.",
+          "objectives": [
+            {
+              "id": "enter",
+              "text": "Enter",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat Reef Matron Osea.",
+          "objectives": [
+            {
+              "id": "defeat",
+              "text": "Defeat",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Claim the tide crown.",
+          "objectives": [
+            {
+              "id": "claim",
+              "text": "Claim",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "material": "relic"
+      }
     }
   ]
 }

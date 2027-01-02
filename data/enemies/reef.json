@@ -1,0 +1,24 @@
+[
+  {
+    "id": "coral_crawler",
+    "kind": "crawler",
+    "name": "Coral Crawler",
+    "color": "#ff8a65",
+    "health": 10,
+    "damage": 3,
+    "speed": 3.0,
+    "drop_item": "reef_pearl",
+    "dungeon": "coral_labyrinth"
+  },
+  {
+    "id": "reef_screecher",
+    "kind": "wisp",
+    "name": "Reef Screecher",
+    "color": "#80deea",
+    "health": 8,
+    "damage": 2,
+    "speed": 4.5,
+    "drop_item": "reef_pearl",
+    "dungeon": "coral_labyrinth"
+  }
+]

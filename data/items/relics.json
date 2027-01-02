@@ -34,6 +34,13 @@
       "stack": 99,
       "icon": "",
       "description": "A shard of a broken star mirror."
+    },
+    "tide_crown": {
+      "name": "Tide Crown",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Crown dropped by Reef Matron Osea."
     }
   }
 }

@@ -77,3 +77,10 @@ door_name = "The Ironshaft Deep"
 
 
 
+
+
+[node name="ReefGateDoor" type="Area3D" parent="." unique_id=999999 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 250, 8, -60)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/coral_labyrinth.tscn"
+door_name = "The Coral Labyrinth"
