@@ -342,5 +342,25 @@
     "active_time": 1.0,
     "slow_factor": 0.5,
     "push_force": 6.0
+  },
+  {
+    "dungeon": "amber_pool_dungeon",
+    "kind": "deep_mud",
+    "damage": 5.0,
+    "cooldown": 2.0,
+    "warning_time": 0.5,
+    "active_time": 1.0,
+    "slow_factor": 0.4,
+    "push_force": 0.0
+  },
+  {
+    "dungeon": "amber_pool_dungeon",
+    "kind": "reed_fog",
+    "damage": 2.0,
+    "cooldown": 2.0,
+    "warning_time": 0.5,
+    "active_time": 1.0,
+    "slow_factor": 0.6,
+    "push_force": 0.0
   }
 ]

@@ -31,5 +31,27 @@
     "speed": 4.5,
     "drop_item": "amber_light",
     "dungeon": "amber_marsh"
+  },
+  {
+    "id": "mud_lurker",
+    "kind": "crawler",
+    "name": "Mud Lurker",
+    "color": "#556b2f",
+    "health": 16,
+    "damage": 5,
+    "speed": 2.5,
+    "drop_item": "mud_pot",
+    "dungeon": "amber_pool_dungeon"
+  },
+  {
+    "id": "reed_wisp",
+    "kind": "wisp",
+    "name": "Reed Wisp",
+    "color": "#ffd700",
+    "health": 10,
+    "damage": 3,
+    "speed": 4.0,
+    "drop_item": "amber_light",
+    "dungeon": "amber_pool_dungeon"
   }
 ]

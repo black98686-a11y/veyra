@@ -4,41 +4,206 @@
       "id": "torn_net",
       "title": "The Net That Keeps Tearing",
       "stages": [
-        {"journal": "Find the net that keeps tearing.", "objectives": [{"id": "find_net", "text": "Find the torn net", "done": false}]},
-        {"journal": "Mend the net with reed stalks.", "objectives": [{"id": "mend", "text": "Mend the net", "done": false}]},
-        {"journal": "The net holds again.", "objectives": [{"id": "done_net", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Find the net that keeps tearing.",
+          "objectives": [
+            {
+              "id": "find_net",
+              "text": "Find the torn net",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mend the net with reed stalks.",
+          "objectives": [
+            {
+              "id": "mend",
+              "text": "Mend the net",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The net holds again.",
+          "objectives": [
+            {
+              "id": "done_net",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 25, "material": "reed_stalk", "amount": 2}
+      "reward": {
+        "coins": 25,
+        "material": "reed_stalk",
+        "amount": 2
+      }
     },
     {
       "id": "lamp_wont_light",
       "title": "The Lamp That Will Not Light",
       "stages": [
-        {"journal": "Find the lamp that will not light.", "objectives": [{"id": "find_lamp", "text": "Find the lamp", "done": false}]},
-        {"journal": "Fill the lamp with amber light.", "objectives": [{"id": "fill", "text": "Fill the lamp", "done": false}]},
-        {"journal": "The lamp lights the path.", "objectives": [{"id": "done_lamp", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Find the lamp that will not light.",
+          "objectives": [
+            {
+              "id": "find_lamp",
+              "text": "Find the lamp",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Fill the lamp with amber light.",
+          "objectives": [
+            {
+              "id": "fill",
+              "text": "Fill the lamp",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The lamp lights the path.",
+          "objectives": [
+            {
+              "id": "done_lamp",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 30, "material": "amber_light", "amount": 2}
+      "reward": {
+        "coins": 30,
+        "material": "amber_light",
+        "amount": 2
+      }
     },
     {
       "id": "drifting_boat",
       "title": "The Boat That Drifts Away",
       "stages": [
-        {"journal": "Find the boat that drifted away.", "objectives": [{"id": "find_boat", "text": "Find the drifting boat", "done": false}]},
-        {"journal": "Steer the boat back to Reedmoor.", "objectives": [{"id": "steer", "text": "Steer the boat back", "done": false}]},
-        {"journal": "The boat is moored again.", "objectives": [{"id": "done_boat", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Find the boat that drifted away.",
+          "objectives": [
+            {
+              "id": "find_boat",
+              "text": "Find the drifting boat",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Steer the boat back to Reedmoor.",
+          "objectives": [
+            {
+              "id": "steer",
+              "text": "Steer the boat back",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The boat is moored again.",
+          "objectives": [
+            {
+              "id": "done_boat",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 35, "material": "boat_token", "amount": 1}
+      "reward": {
+        "coins": 35,
+        "material": "boat_token",
+        "amount": 1
+      }
     },
     {
       "id": "count_frogs",
       "title": "A Count of the Frogs at Dusk",
       "stages": [
-        {"journal": "Count the frogs at dusk.", "objectives": [{"id": "count", "text": "Count the frogs", "done": false}]},
-        {"journal": "Record the count for the lamp lighter.", "objectives": [{"id": "record", "text": "Record the count", "done": false}]},
-        {"journal": "The frog count is complete.", "objectives": [{"id": "done_count", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Count the frogs at dusk.",
+          "objectives": [
+            {
+              "id": "count",
+              "text": "Count the frogs",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Record the count for the lamp lighter.",
+          "objectives": [
+            {
+              "id": "record",
+              "text": "Record the count",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The frog count is complete.",
+          "objectives": [
+            {
+              "id": "done_count",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 40, "material": "mud_pot", "amount": 1}
+      "reward": {
+        "coins": 40,
+        "material": "mud_pot",
+        "amount": 1
+      }
+    },
+    {
+      "id": "light_under_reeds",
+      "title": "The Light Under the Reeds",
+      "stages": [
+        {
+          "journal": "Find the light under the reeds.",
+          "objectives": [
+            {
+              "id": "find_light",
+              "text": "Find the light under the reeds",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Follow the light into the pool.",
+          "objectives": [
+            {
+              "id": "follow",
+              "text": "Follow the light",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The pool keeper is defeated.",
+          "objectives": [
+            {
+              "id": "done_pool",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "material": "amber_reed_crown",
+        "amount": 1
+      }
     }
   ]
 }

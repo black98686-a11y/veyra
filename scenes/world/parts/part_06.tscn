@@ -46,3 +46,10 @@ script = ExtResource("5_am")
 [node name="Reedmoor" type="Node3D" parent="." unique_id=999966]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 440, 1, -260)
 script = ExtResource("6_rm")
+
+
+[node name="PoolGateDoor" type="Area3D" parent="." unique_id=999965 instance=ExtResource("1_dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 440, 1, -260)
+script = ExtResource("2_dd")
+dungeon_scene = "res://scenes/dungeons/amber_pool_dungeon.tscn"
+door_name = "The Amber Pool"
