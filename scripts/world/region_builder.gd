@@ -246,3 +246,8 @@ const GLASS_DESERT_RADIUS: float = 40.0
 const COPPER_RAIN_FOREST_CENTER: Vector2 = Vector2(380.0, -200.0)
 const COPPER_RAIN_FOREST_HEIGHT: float = 3.0
 const COPPER_RAIN_FOREST_RADIUS: float = 40.0
+
+## High dry ground: "The Bone Plateau".
+const BONE_PLATEAU_CENTER: Vector2 = Vector2(440.0, -180.0)
+const BONE_PLATEAU_HEIGHT: float = 8.0
+const BONE_PLATEAU_RADIUS: float = 40.0

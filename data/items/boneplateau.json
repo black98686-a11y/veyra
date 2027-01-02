@@ -1,0 +1,32 @@
+{
+  "items": {
+    "bone_shard": {
+      "name": "Bone Shard",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A shard of white bone from the plateau."
+    },
+    "white_stone": {
+      "name": "White Stone",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A pale stone from the high ground."
+    },
+    "eagle_feather": {
+      "name": "Eagle Feather",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A feather dropped by a plateau eagle."
+    },
+    "watch_token": {
+      "name": "Watch Token",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "A token for the high watch."
+    }
+  }
+}

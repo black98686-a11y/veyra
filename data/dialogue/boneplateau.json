@@ -1,0 +1,7 @@
+{
+  "lookout": {"nodes": {"start": {"speaker": "Lookout", "text": "The watch tower stands above the clouds.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "stone_cutter": {"nodes": {"start": {"speaker": "Stone Cutter", "text": "White stone is hard to cut. Mind the dust.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "watch_tower": {"nodes": {"start": {"speaker": "Watch Tower", "text": "The lookout sleeps at dawn.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "eagle": {"nodes": {"start": {"speaker": "Eagle", "text": "An eagle was lost in the thin air.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "fires": {"nodes": {"start": {"speaker": "Fires", "text": "Count the fires at night from the tower.", "choices": [{"text": "Farewell.", "next": null}]} }}
+}

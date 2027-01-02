@@ -1,0 +1,35 @@
+[
+  {
+    "id": "bone_crow",
+    "kind": "flyer",
+    "name": "Bone Crow",
+    "color": "#f0f0f0",
+    "health": 10,
+    "damage": 3,
+    "speed": 4.5,
+    "drop_item": "bone_shard",
+    "dungeon": "bone_plateau"
+  },
+  {
+    "id": "stone_lizard",
+    "kind": "crawler",
+    "name": "Stone Lizard",
+    "color": "#c0c0c0",
+    "health": 14,
+    "damage": 4,
+    "speed": 3.0,
+    "drop_item": "white_stone",
+    "dungeon": "bone_plateau"
+  },
+  {
+    "id": "plateau_goat",
+    "kind": "crawler",
+    "name": "Plateau Goat",
+    "color": "#d8d8d0",
+    "health": 16,
+    "damage": 5,
+    "speed": 3.2,
+    "drop_item": "white_stone",
+    "dungeon": "bone_plateau"
+  }
+]
