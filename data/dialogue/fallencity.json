@@ -1,0 +1,72 @@
+{
+  "stone_cutter_amin": {
+    "nodes": {
+      "start": {
+        "speaker": "Stone Cutter Amin",
+        "text": "Stone keeps the wind out.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "coin_finder_lila": {
+    "nodes": {
+      "start": {
+        "speaker": "Coin Finder Lila",
+        "text": "Coins sleep under the dust.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "rope_keeper_sabbir": {
+    "nodes": {
+      "start": {
+        "speaker": "Rope Keeper Sabbir",
+        "text": "Rope holds the arch together.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "map_girl_rumi": {
+    "nodes": {
+      "start": {
+        "speaker": "Map Girl Rumi",
+        "text": "The streets still make sense.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "elder_hamid": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Hamid",
+        "text": "The sea wind never rests.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

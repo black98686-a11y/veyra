@@ -1,0 +1,160 @@
+{
+  "quests": [
+    {
+      "id": "side_stone_cut",
+      "title": "Stone Cut",
+      "stages": [
+        {
+          "journal": "Walk the broken streets.",
+          "objectives": [
+            {
+              "id": "walk",
+              "text": "Walk streets",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Carve a stone block.",
+          "objectives": [
+            {
+              "id": "carve",
+              "text": "Carve stone",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Stone Cutter Amin.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 45
+      }
+    },
+    {
+      "id": "side_coin_run",
+      "title": "Coin Run",
+      "stages": [
+        {
+          "journal": "Search under the dust.",
+          "objectives": [
+            {
+              "id": "search",
+              "text": "Search",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Find an old coin.",
+          "objectives": [
+            {
+              "id": "find",
+              "text": "Find coin",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Coin Finder Lila.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "side_rope_hold",
+      "title": "Rope Hold",
+      "stages": [
+        {
+          "journal": "Check the broken arch.",
+          "objectives": [
+            {
+              "id": "check",
+              "text": "Check arch",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Tie the rope.",
+          "objectives": [
+            {
+              "id": "tie",
+              "text": "Tie rope",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Rope Keeper Sabbir.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "side_map_ring",
+      "title": "Map Ring",
+      "stages": [
+        {
+          "journal": "Read the street marks.",
+          "objectives": [
+            {
+              "id": "read",
+              "text": "Read marks",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mark the safe route.",
+          "objectives": [
+            {
+              "id": "mark",
+              "text": "Mark route",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Map Girl Rumi.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 55
+      }
+    }
+  ]
+}

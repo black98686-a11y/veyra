@@ -196,3 +196,8 @@ const SALT_WASTE_RADIUS: float = 40.0
 const JADE_THICKET_CENTER: Vector2 = Vector2(300.0, 300.0)
 const JADE_THICKET_HEIGHT: float = 6.0
 const JADE_THICKET_RADIUS: float = 40.0
+
+## Broken stone city: "The Fallen City".
+const FALLEN_CITY_CENTER: Vector2 = Vector2(-460.0, 40.0)
+const FALLEN_CITY_HEIGHT: float = 4.0
+const FALLEN_CITY_RADIUS: float = 40.0

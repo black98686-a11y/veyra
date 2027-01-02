@@ -294,5 +294,21 @@
       300.0,
       300.0
     ]
+  },
+  {
+    "name": "FallenCity",
+    "script": "res://scripts/world/fallen_city.gd",
+    "center": [
+      -460.0,
+      40.0
+    ]
+  },
+  {
+    "name": "StoneRest",
+    "script": "res://scripts/world/stone_rest.gd",
+    "center": [
+      -460.0,
+      40.0
+    ]
   }
 ]

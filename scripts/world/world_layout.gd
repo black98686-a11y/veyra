@@ -192,6 +192,8 @@ static func biome_at(x: float, z: float) -> int:
 		return 25
 	if Vector2(x, z).distance_to(JADE_THICKET_CENTER) < 50.0:
 		return 26
+	if Vector2(x, z).distance_to(FALLEN_CITY_CENTER) < 50.0:
+		return 27
 	if x > 165.0 and z > 80.0:
 		return 13
 	if x > 165.0 and z < -80.0:
