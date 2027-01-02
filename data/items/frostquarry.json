@@ -20,6 +20,13 @@
       "stack": 99,
       "icon": "",
       "description": "A bell rung on the night watch."
+    },
+    "frost_chisel": {
+      "name": "Frost Chisel",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Chisel dropped by Quarry Warden Tarek."
     }
   }
 }

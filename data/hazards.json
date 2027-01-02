@@ -305,5 +305,14 @@
     "warning_time": 0.4,
     "active_time": 0.8,
     "push_force": 8.0
+  },
+  {
+    "dungeon": "ice_vault_dungeon",
+    "kind": "falling_ice",
+    "damage": 5.0,
+    "cooldown": 2.0,
+    "warning_time": 0.5,
+    "active_time": 1.0,
+    "push_force": 0.0
   }
 ]

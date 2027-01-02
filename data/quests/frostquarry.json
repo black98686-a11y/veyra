@@ -4,41 +4,206 @@
       "id": "cracked_crane_rope",
       "title": "The Cracked Crane Rope",
       "stages": [
-        {"journal": "Inspect the cracked crane rope.", "objectives": [{"id": "inspect_rope", "text": "Inspect the crane rope", "done": false}]},
-        {"journal": "Replace the rope on the stone crane.", "objectives": [{"id": "replace_rope", "text": "Replace the rope", "done": false}]},
-        {"journal": "The crane lifts again.", "objectives": [{"id": "done_rope", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Inspect the cracked crane rope.",
+          "objectives": [
+            {
+              "id": "inspect_rope",
+              "text": "Inspect the crane rope",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Replace the rope on the stone crane.",
+          "objectives": [
+            {
+              "id": "replace_rope",
+              "text": "Replace the rope",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The crane lifts again.",
+          "objectives": [
+            {
+              "id": "done_rope",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 30, "material": "frost_stone", "amount": 2}
+      "reward": {
+        "coins": 30,
+        "material": "frost_stone",
+        "amount": 2
+      }
     },
     {
       "id": "missing_chisel",
       "title": "The Missing Chisel",
       "stages": [
-        {"journal": "Find the missing chisel in the quarry.", "objectives": [{"id": "find_chisel", "text": "Find the chisel", "done": false}]},
-        {"journal": "Return the chisel to Mason Torin.", "objectives": [{"id": "return_chisel", "text": "Return the chisel", "done": false}]},
-        {"journal": "The chisel is back in hand.", "objectives": [{"id": "done_chisel", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Find the missing chisel in the quarry.",
+          "objectives": [
+            {
+              "id": "find_chisel",
+              "text": "Find the chisel",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Return the chisel to Mason Torin.",
+          "objectives": [
+            {
+              "id": "return_chisel",
+              "text": "Return the chisel",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The chisel is back in hand.",
+          "objectives": [
+            {
+              "id": "done_chisel",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 25, "material": "chisel", "amount": 1}
+      "reward": {
+        "coins": 25,
+        "material": "chisel",
+        "amount": 1
+      }
     },
     {
       "id": "cold_room_stone",
       "title": "A Cold Room for the Stone",
       "stages": [
-        {"journal": "Prepare a cold room for the stone.", "objectives": [{"id": "prepare_room", "text": "Prepare the cold room", "done": false}]},
-        {"journal": "Move the stone into the cold room.", "objectives": [{"id": "move_stone", "text": "Move the stone", "done": false}]},
-        {"journal": "The stone is stored cold.", "objectives": [{"id": "done_room", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Prepare a cold room for the stone.",
+          "objectives": [
+            {
+              "id": "prepare_room",
+              "text": "Prepare the cold room",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Move the stone into the cold room.",
+          "objectives": [
+            {
+              "id": "move_stone",
+              "text": "Move the stone",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The stone is stored cold.",
+          "objectives": [
+            {
+              "id": "done_room",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 35, "material": "frost_stone", "amount": 3}
+      "reward": {
+        "coins": 35,
+        "material": "frost_stone",
+        "amount": 3
+      }
     },
     {
       "id": "count_night_bells",
       "title": "A Count of the Night Bells",
       "stages": [
-        {"journal": "Count the night bells on the watch.", "objectives": [{"id": "count_bells", "text": "Count the bells", "done": false}]},
-        {"journal": "Report the count to Night Watch Vera.", "objectives": [{"id": "report_bells", "text": "Report the count", "done": false}]},
-        {"journal": "The night bells are tallied.", "objectives": [{"id": "done_bells", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Count the night bells on the watch.",
+          "objectives": [
+            {
+              "id": "count_bells",
+              "text": "Count the bells",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report the count to Night Watch Vera.",
+          "objectives": [
+            {
+              "id": "report_bells",
+              "text": "Report the count",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The night bells are tallied.",
+          "objectives": [
+            {
+              "id": "done_bells",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 20, "material": "night_bell", "amount": 1}
+      "reward": {
+        "coins": 20,
+        "material": "night_bell",
+        "amount": 1
+      }
+    },
+    {
+      "id": "warden_below_ice",
+      "title": "The Warden Below the Ice",
+      "stages": [
+        {
+          "journal": "Enter the Ice Vault.",
+          "objectives": [
+            {
+              "id": "enter_vault",
+              "text": "Enter the Ice Vault",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat Quarry Warden Tarek.",
+          "objectives": [
+            {
+              "id": "defeat_tarek",
+              "text": "Defeat Quarry Warden Tarek",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Claim the frost chisel.",
+          "objectives": [
+            {
+              "id": "claim_chisel",
+              "text": "Claim the frost chisel",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 80,
+        "material": "frost_chisel",
+        "amount": 1
+      }
     }
   ]
 }

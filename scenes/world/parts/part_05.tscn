@@ -141,3 +141,10 @@ script = ExtResource("13_fq")
 [node name="Quarryrest" type="Node3D" parent="." unique_id=999976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 250, 6, -300)
 script = ExtResource("14_qr")
+
+
+[node name="IceGateDoor" type="Area3D" parent="." unique_id=999975 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 250, 8, -300)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/ice_vault_dungeon.tscn"
+door_name = "The Ice Vault"

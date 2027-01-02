@@ -31,5 +31,27 @@
     "speed": 3.2,
     "drop_item": "night_bell",
     "dungeon": "frost_quarry"
+  },
+  {
+    "id": "ice_shard",
+    "kind": "wisp",
+    "name": "Ice Shard",
+    "color": "#a0e0ff",
+    "health": 10,
+    "damage": 3,
+    "speed": 4.2,
+    "drop_item": "frost_stone",
+    "dungeon": "ice_vault_dungeon"
+  },
+  {
+    "id": "vault_guard",
+    "kind": "crawler",
+    "name": "Vault Guard",
+    "color": "#708090",
+    "health": 20,
+    "damage": 6,
+    "speed": 2.6,
+    "drop_item": "chisel",
+    "dungeon": "ice_vault_dungeon"
   }
 ]
