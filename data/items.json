@@ -265,6 +265,20 @@
         "damage": 1.0,
         "burn_rate": -0.1
       }
+    },
+    "iron_scale": {
+      "name": "Iron Scale",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A rusted iron scale from the terraced mines."
+    },
+    "lift_token": {
+      "name": "Lift Token",
+      "type": "key",
+      "stack": 99,
+      "icon": "",
+      "description": "A token that calls the mine lift."
     }
   }
 }

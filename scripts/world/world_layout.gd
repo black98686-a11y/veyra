@@ -1,5 +1,7 @@
 class_name WorldLayout
 extends RefCounted
+
+const RegionTable = preload("res://scripts/world/region_table.gd")
 ## Single source of truth for the shape of the stage 0 island, "Emberlight Shore".
 ## Terrain, prop scatter, player spawn, beacon and the menu backdrop all read from here.
 
@@ -185,6 +187,11 @@ const WHISPER_MARSH_CENTER: Vector2 = Vector2(90.0, -120.0)
 const WHISPER_MARSH_HEIGHT: float = 1.0
 const WHISPER_MARSH_RADIUS: float = 40.0
 
+## Steep terraced cliffs: "The Iron Steps".
+const IRON_STEPS_CENTER: Vector2 = Vector2(-150.0, 60.0)
+const IRON_STEPS_HEIGHT: float = 8.0
+const IRON_STEPS_RADIUS: float = 40.0
+
 ## Safe path from the Saltwind Terraces into Starfall Rise.
 const STARFALL_RISE_PATH: Array[Vector2] = [
 	Vector2(200.0, -130.0),
@@ -279,85 +286,8 @@ static func height_at(x: float, z: float) -> float:
 	var ts: float = 1.0 - smoothstep(5.0, 16.0, ds)
 	h = lerpf(h, SPAWN_HEIGHT, ts)
 
-	# Ashfall highland plateau.
-	var da: float = Vector2(x, z).distance_to(ASHFALL_CENTER)
-	var ta: float = 1.0 - smoothstep(ASHFALL_RADIUS, ASHFALL_RADIUS + 16.0, da)
-	h = lerpf(h, ASHFALL_HEIGHT, ta)
-
-	# Glass Fen shallow marsh.
-	var dg: float = Vector2(x, z).distance_to(GLASSFEN_CENTER)
-	var tg: float = 1.0 - smoothstep(GLASSFEN_RADIUS, GLASSFEN_RADIUS + 16.0, dg)
-	h = lerpf(h, GLASSFEN_HEIGHT, tg)
-
-	# Frostfall high shelf.
-	var df: float = Vector2(x, z).distance_to(FROSTFALL_CENTER)
-	var tf: float = 1.0 - smoothstep(FROSTFALL_RADIUS, FROSTFALL_RADIUS + 16.0, df)
-	h = lerpf(h, FROSTFALL_HEIGHT, tf)
-
-	# Drowned Market half-sunk district.
-	var dd: float = Vector2(x, z).distance_to(DROWNED_CENTER)
-	var td: float = 1.0 - smoothstep(DROWNED_RADIUS, DROWNED_RADIUS + 16.0, dd)
-	h = lerpf(h, DROWNED_HEIGHT, td)
-
-	# Thunder Steppe high plateau.
-	var dt: float = Vector2(x, z).distance_to(THUNDER_CENTER)
-	var tt: float = 1.0 - smoothstep(THUNDER_RADIUS, THUNDER_RADIUS + 16.0, dt)
-	h = lerpf(h, THUNDER_HEIGHT, tt)
-
-	# Sunken Crown Spire plateau.
-	var dsp: float = Vector2(x, z).distance_to(SPIRE_CENTER)
-	var tsp: float = 1.0 - smoothstep(SPIRE_RADIUS, SPIRE_RADIUS + 16.0, dsp)
-	h = lerpf(h, SPIRE_HEIGHT, tsp)
-
-	# Lantern Orchard terraces.
-	var dor: float = Vector2(x, z).distance_to(ORCHARD_CENTER)
-	var tor: float = 1.0 - smoothstep(ORCHARD_RADIUS, ORCHARD_RADIUS + 16.0, dor)
-	h = lerpf(h, ORCHARD_HEIGHT, tor)
-
-	# Saltwind Terraces stepped salt garden.
-	var dte: float = Vector2(x, z).distance_to(TERRACE_CENTER)
-	var tte: float = 1.0 - smoothstep(TERRACE_RADIUS, TERRACE_RADIUS + 16.0, dte)
-	h = lerpf(h, TERRACE_HEIGHT, tte)
-
-	# Hollow Observatory ruined plateau.
-	var dobs: float = Vector2(x, z).distance_to(OBSERVATORY_CENTER)
-	var tobs: float = 1.0 - smoothstep(OBSERVATORY_RADIUS, OBSERVATORY_RADIUS + 16.0, dobs)
-	h = lerpf(h, OBSERVATORY_HEIGHT, tobs)
-
-	# Starfall Rise ruined hilltop.
-	var dsr: float = Vector2(x, z).distance_to(STARFALL_RISE_CENTER)
-	var tsr: float = 1.0 - smoothstep(STARFALL_RISE_RADIUS, STARFALL_RISE_RADIUS + 16.0, dsr)
-	h = lerpf(h, STARFALL_RISE_HEIGHT, tsr)
-
-	# Black glass coast.
-	var dbg: float = Vector2(x, z).distance_to(BLACKGLASS_COAST_CENTER)
-	var tbg: float = 1.0 - smoothstep(BLACKGLASS_COAST_RADIUS, BLACKGLASS_COAST_RADIUS + 16.0, dbg)
-	h = lerpf(h, BLACKGLASS_COAST_HEIGHT, tbg)
-
-	# Amber Reach dry steppe.
-	var dam: float = Vector2(x, z).distance_to(AMBER_CENTER)
-	var tam: float = 1.0 - smoothstep(AMBER_RADIUS, AMBER_RADIUS + 16.0, dam)
-	h = lerpf(h, AMBER_HEIGHT, tam)
-
-	# Sable Moor cold marsh.
-	var dsm: float = Vector2(x, z).distance_to(SABLE_CENTER)
-	var tsm: float = 1.0 - smoothstep(SABLE_RADIUS, SABLE_RADIUS + 16.0, dsm)
-	h = lerpf(h, SABLE_HEIGHT, tsm)
-
-	# Hollow Choir pale limestone hills.
-	var dhc: float = Vector2(x, z).distance_to(HOLLOW_CHOIR_CENTER)
-	var thc: float = 1.0 - smoothstep(HOLLOW_CHOIR_RADIUS, HOLLOW_CHOIR_RADIUS + 16.0, dhc)
-	h = lerpf(h, HOLLOW_CHOIR_HEIGHT, thc)
-
-	# Cinder Dunes hot red sand.
-	var dcd: float = Vector2(x, z).distance_to(CINDER_DUNES_CENTER)
-	var tcd: float = 1.0 - smoothstep(CINDER_DUNES_RADIUS, CINDER_DUNES_RADIUS + 16.0, dcd)
-	h = lerpf(h, CINDER_DUNES_HEIGHT, tcd)
-
-	# Whisper Marsh grey water.
-	var dwm: float = Vector2(x, z).distance_to(WHISPER_MARSH_CENTER)
-	var twm: float = 1.0 - smoothstep(WHISPER_MARSH_RADIUS, WHISPER_MARSH_RADIUS + 16.0, dwm)
-	h = lerpf(h, WHISPER_MARSH_HEIGHT, twm)
+	# Region terrain blending (see RegionTable).
+	h = RegionTable.height_blend(h, x, z)
 
 	return h
 
@@ -411,7 +341,7 @@ static func forest_density(x: float, z: float) -> float:
 	return _noise_forest.get_noise_2d(x, z)
 
 
-## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken crown spire,11=lantern orchard,12=saltwind terraces,13=starfall rise,14=black glass coast,15=amber reach,16=sable moor,17=hollow choir.
+## Biome index: 0=meadow,1=autumn forest,2=ash ridge,3=salt flats,4=sunken shore,5=ashfall reach,6=glass fen,7=frostfall shelf,8=drowned market,9=thunder steppe,10=sunken crown spire,11=lantern orchard,12=saltwind terraces,13=starfall rise,14=black glass coast,15=amber reach,16=sable moor,17=hollow choir,18=cinder dunes,19=whisper marsh,20=iron steps.
 static func biome_at(x: float, z: float) -> int:
 	_ensure_noise()
 	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
@@ -426,6 +356,8 @@ static func biome_at(x: float, z: float) -> int:
 		return 18
 	if Vector2(x, z).distance_to(WHISPER_MARSH_CENTER) < 50.0:
 		return 19
+	if Vector2(x, z).distance_to(IRON_STEPS_CENTER) < 50.0:
+		return 20
 	if z < -150.0:
 		return 10
 	if z < -110.0 and x > 80.0:
@@ -482,4 +414,5 @@ static func biome_height_mod(biome: int) -> float:
 		17: return 1.2
 		18: return 0.5
 		19: return -0.5
+		20: return 1.5
 		_: return 0.0

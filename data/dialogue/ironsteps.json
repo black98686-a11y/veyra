@@ -1,0 +1,47 @@
+{
+  "rail_keeper_dorn": {
+    "nodes": {
+      "start": {
+        "speaker": "Rail Keeper Dorn",
+        "text": "The rails hold the mountain together. Keep them clear.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  },
+  "ore_sorter_pia": {
+    "nodes": {
+      "start": {
+        "speaker": "Ore Sorter Pia",
+        "text": "Iron and stone, sorted by hand. Every flake counts.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  },
+  "lift_hand_baku": {
+    "nodes": {
+      "start": {
+        "speaker": "Lift Hand Baku",
+        "text": "The lift groans, but it still climbs. Mind the gaps.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  },
+  "smith_renu": {
+    "nodes": {
+      "start": {
+        "speaker": "Smith Renu",
+        "text": "Heat and hammer. The iron remembers every blow.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  },
+  "elder_ghosh": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Ghosh",
+        "text": "The steps were here before us. We only climb them.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  }
+}

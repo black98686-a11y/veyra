@@ -90,15 +90,15 @@ jobs:
           body: |
             Downloadable build of Veyra: The Sunken Crown.
 
-            Includes 17 regions, 17 dungeons, and 17 bosses.
+            Includes 17 regions, 19 dungeons, and 13 bosses.
 
-            New Hollow Choir content:
-            - Hollow Choir region and Choirhold village
-            - Silent Nave dungeon
-            - Hollow Cantor boss
-            - Enemies: choir ash crawler, choir hymn wisp
-            - Flame hazards, SilentNaveDoor, secrets 88-93
-            - Quest: The Hollow Cantor (3 stages, relic reward)
+            New Iron Steps content:
+            - The Iron Steps region and Anvilrest village
+            - NPCs: Rail Keeper Dorn, Ore Sorter Pia, Lift Hand Baku, Smith Renu, Elder Ghosh
+            - Landmarks: mine head frame, rusted ore cart
+            - Side quests: Iron Rails, Ore Sorting, The Lift, Smith's Forge
+            - Dialogue topics: rail_keeper_dorn, ore_sorter_pia, lift_hand_baku, smith_renu, elder_ghosh
+            - Items: iron scale, lift token
 
             Assets:
             - veyra_linux.zip: Linux x86_64 build
