@@ -30,5 +30,21 @@
       330.0,
       -260.0
     ]
+  },
+  {
+    "name": "CopperRainForest",
+    "script": "res://scripts/world/copper_rain_forest.gd",
+    "center": [
+      380.0,
+      -200.0
+    ]
+  },
+  {
+    "name": "Copperford",
+    "script": "res://scripts/world/copperford.gd",
+    "center": [
+      380.0,
+      -200.0
+    ]
   }
 ]

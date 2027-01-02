@@ -1,0 +1,7 @@
+{
+  "ferryman": {"nodes": {"start": {"speaker": "Ferryman", "text": "The ford runs high after rain. Mind the current.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "herb_gatherer": {"nodes": {"start": {"speaker": "Herb Gatherer", "text": "The wet leaves cure a fever. Gather them at dawn.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "foot_bridge": {"nodes": {"start": {"speaker": "Foot Bridge", "text": "A plank is missing from the bridge.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "copper_stone": {"nodes": {"start": {"speaker": "Copper Stone", "text": "The stone sings when the moon is high.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "river": {"nodes": {"start": {"speaker": "River", "text": "Count the boats at dawn, child.", "choices": [{"text": "Farewell.", "next": null}]} }}
+}

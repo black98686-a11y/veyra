@@ -1,0 +1,35 @@
+[
+  {
+    "id": "copper_frog",
+    "kind": "crawler",
+    "name": "Copper Frog",
+    "color": "#b87333",
+    "health": 9,
+    "damage": 2,
+    "speed": 3.5,
+    "drop_item": "copper_leaf",
+    "dungeon": "copper_rain_forest"
+  },
+  {
+    "id": "leaf_snake",
+    "kind": "crawler",
+    "name": "Leaf Snake",
+    "color": "#6b8e23",
+    "health": 11,
+    "damage": 3,
+    "speed": 3.8,
+    "drop_item": "copper_leaf",
+    "dungeon": "copper_rain_forest"
+  },
+  {
+    "id": "river_crab",
+    "kind": "crawler",
+    "name": "River Crab",
+    "color": "#8b4513",
+    "health": 13,
+    "damage": 4,
+    "speed": 2.5,
+    "drop_item": "copper_stone",
+    "dungeon": "copper_rain_forest"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "items": {
+    "copper_leaf": {
+      "name": "Copper Leaf",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A leaf coloured like copper."
+    },
+    "copper_stone": {
+      "name": "Copper Stone",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A smooth stone from the copper river."
+    },
+    "river_weed": {
+      "name": "River Weed",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Weed pulled from the copper river."
+    },
+    "ferry_token": {
+      "name": "Ferry Token",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "A token for the copper ford ferry."
+    }
+  }
+}

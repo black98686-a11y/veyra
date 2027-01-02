@@ -1,0 +1,44 @@
+{
+  "quests": [
+    {
+      "id": "floating_plank",
+      "title": "The Plank That Floats Away",
+      "stages": [
+        {"journal": "Find the plank that floated away from the foot bridge.", "objectives": [{"id": "find_plank", "text": "Find the floating plank", "done": false}]},
+        {"journal": "Return the plank to the foot bridge.", "objectives": [{"id": "return_plank", "text": "Return the plank", "done": false}]},
+        {"journal": "The foot bridge is whole again.", "objectives": [{"id": "done_plank", "text": "Quest complete", "done": false}]}
+      ],
+      "reward": {"coins": 25, "material": "copper_leaf", "amount": 2}
+    },
+    {
+      "id": "ferry_fever",
+      "title": "Fever Among the Ferry Children",
+      "stages": [
+        {"journal": "Find the fever among the ferry children.", "objectives": [{"id": "find_fever", "text": "Find the sick children", "done": false}]},
+        {"journal": "Gather copper leaves to brew a cure.", "objectives": [{"id": "gather_leaves", "text": "Gather copper leaves", "done": false}]},
+        {"journal": "The ferry children are well again.", "objectives": [{"id": "done_fever", "text": "Quest complete", "done": false}]}
+      ],
+      "reward": {"coins": 30, "material": "river_weed", "amount": 2}
+    },
+    {
+      "id": "singing_stone",
+      "title": "The Copper Stone That Sings at Night",
+      "stages": [
+        {"journal": "Find the copper stone that sings at night.", "objectives": [{"id": "find_stone", "text": "Find the singing stone", "done": false}]},
+        {"journal": "Listen to the stone's song.", "objectives": [{"id": "listen", "text": "Listen to the song", "done": false}]},
+        {"journal": "The stone's song is recorded.", "objectives": [{"id": "done_song", "text": "Quest complete", "done": false}]}
+      ],
+      "reward": {"coins": 35, "material": "copper_stone", "amount": 1}
+    },
+    {
+      "id": "count_boats",
+      "title": "A Count of the Boats at Dawn",
+      "stages": [
+        {"journal": "Count the boats at dawn.", "objectives": [{"id": "count", "text": "Count the boats", "done": false}]},
+        {"journal": "Record the count for the ferryman.", "objectives": [{"id": "record", "text": "Record the count", "done": false}]},
+        {"journal": "The boat count is complete.", "objectives": [{"id": "done_count", "text": "Quest complete", "done": false}]}
+      ],
+      "reward": {"coins": 40, "material": "ferry_token", "amount": 1}
+    }
+  ]
+}

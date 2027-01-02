@@ -241,3 +241,8 @@ const FROST_QUARRY_RADIUS: float = 40.0
 const GLASS_DESERT_CENTER: Vector2 = Vector2(330.0, -260.0)
 const GLASS_DESERT_HEIGHT: float = 2.0
 const GLASS_DESERT_RADIUS: float = 40.0
+
+## Wet hills with copper leaves: "The Copper Rain Forest".
+const COPPER_RAIN_FOREST_CENTER: Vector2 = Vector2(380.0, -200.0)
+const COPPER_RAIN_FOREST_HEIGHT: float = 3.0
+const COPPER_RAIN_FOREST_RADIUS: float = 40.0
