@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/dungeon_door.tscn" id="1_dd"]
+[ext_resource type="Script" path="res://scripts/world/dungeon_door.gd" id="2_dd"]
+
+[node name="PartRoot" type="Node3D"]
+
+[node name="WellGateDoor" type="Area3D" parent="." unique_id=999972 instance=ExtResource("1_dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 330, 8, -260)
+script = ExtResource("2_dd")
+dungeon_scene = "res://scenes/dungeons/mirror_well_dungeon.tscn"
+door_name = "The Mirror Well"

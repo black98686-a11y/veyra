@@ -52,7 +52,7 @@ func _ready() -> void:
 
 
 func _load_world_parts() -> void:
-	for p in ["res://scenes/world/parts/part_01.tscn", "res://scenes/world/parts/part_02.tscn", "res://scenes/world/parts/part_03.tscn", "res://scenes/world/parts/part_04.tscn", "res://scenes/world/parts/part_05.tscn"]:
+	for p in ["res://scenes/world/parts/part_01.tscn", "res://scenes/world/parts/part_02.tscn", "res://scenes/world/parts/part_03.tscn", "res://scenes/world/parts/part_04.tscn", "res://scenes/world/parts/part_05.tscn", "res://scenes/world/parts/part_06.tscn"]:
 		var ps = load(p)
 		if ps == null:
 			continue

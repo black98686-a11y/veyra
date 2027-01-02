@@ -39,6 +39,16 @@
         {"journal": "The dune count is complete.", "objectives": [{"id": "done_count", "text": "Quest complete", "done": false}]}
       ],
       "reward": {"coins": 40, "material": "sun_compass", "amount": 1}
+    },
+    {
+      "id": "face_in_well",
+      "title": "The Face in the Well",
+      "stages": [
+        {"journal": "Enter the Mirror Well.", "objectives": [{"id": "enter_well", "text": "Enter the Mirror Well", "done": false}]},
+        {"journal": "Defeat Well Keeper Shirin.", "objectives": [{"id": "defeat_shirin", "text": "Defeat Well Keeper Shirin", "done": false}]},
+        {"journal": "Claim the mirror shard.", "objectives": [{"id": "claim_shard", "text": "Claim the mirror shard", "done": false}]}
+      ],
+      "reward": {"coins": 80, "material": "mirror_shard", "amount": 1}
     }
   ]
 }

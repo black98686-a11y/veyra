@@ -31,5 +31,27 @@
     "speed": 4.2,
     "drop_item": "salt_crystal",
     "dungeon": "glass_desert"
+  },
+  {
+    "id": "well_wisp",
+    "kind": "wisp",
+    "name": "Well Wisp",
+    "color": "#c0e8ff",
+    "health": 10,
+    "damage": 3,
+    "speed": 4.0,
+    "drop_item": "glass_sand",
+    "dungeon": "mirror_well_dungeon"
+  },
+  {
+    "id": "salt_guard",
+    "kind": "crawler",
+    "name": "Salt Guard",
+    "color": "#e0d8c0",
+    "health": 20,
+    "damage": 5,
+    "speed": 2.8,
+    "drop_item": "salt_crystal",
+    "dungeon": "mirror_well_dungeon"
   }
 ]

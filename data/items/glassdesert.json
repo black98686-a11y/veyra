@@ -27,6 +27,13 @@
       "stack": 1,
       "icon": "",
       "description": "A compass that reads the sun."
+    },
+    "mirror_shard": {
+      "name": "Mirror Shard",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Shard dropped by Well Keeper Shirin."
     }
   }
 }
