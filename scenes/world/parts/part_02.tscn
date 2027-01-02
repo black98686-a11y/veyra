@@ -91,3 +91,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 40, 8, 260)
 script = ExtResource("29_q3eye")
 dungeon_scene = "res://scenes/dungeons/brine_vault.tscn"
 door_name = "The Brine Vault"
+
+
+[node name="ThicketGateDoor" type="Area3D" parent="." unique_id=999997 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 300, 8, 300)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/root_cage.tscn"
+door_name = "The Root Cage"

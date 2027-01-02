@@ -147,6 +147,13 @@
       "stack": 99,
       "icon": "",
       "description": "A green jade leaf from the thicket."
+    },
+    "jade_knuckle": {
+      "name": "Jade Knuckle",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Knuckle dropped by Bamboo Sovereign Hla."
     }
   }
 }

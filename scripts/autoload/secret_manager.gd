@@ -7,7 +7,7 @@ var fragments: Dictionary = {}
 signal secret_collected(secret_id: String)
 
 func _ready() -> void:
-	for path in ["res://data/secrets.json", "res://data/secrets_russet.json", "res://data/secrets_scarp.json", "res://data/secrets_brine.json"]:
+	for path in ["res://data/secrets.json", "res://data/secrets_russet.json", "res://data/secrets_scarp.json", "res://data/secrets_brine.json", "res://data/secrets_jadethicket.json"]:
 		var f := FileAccess.open(path, FileAccess.READ)
 		if f == null:
 			continue

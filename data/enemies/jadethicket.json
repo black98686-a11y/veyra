@@ -1,0 +1,24 @@
+[
+  {
+    "id": "vine_ape",
+    "kind": "crawler",
+    "name": "Vine Ape",
+    "color": "#4caf50",
+    "health": 14,
+    "damage": 3,
+    "speed": 3.0,
+    "drop_item": "bamboo_tube",
+    "dungeon": "root_cage"
+  },
+  {
+    "id": "thorn_beetle",
+    "kind": "wisp",
+    "name": "Thorn Beetle",
+    "color": "#8d6e63",
+    "health": 9,
+    "damage": 2,
+    "speed": 4.0,
+    "drop_item": "jade_leaf",
+    "dungeon": "root_cage"
+  }
+]

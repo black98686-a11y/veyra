@@ -155,6 +155,45 @@
       "reward": {
         "coins": 55
       }
+    },
+    {
+      "id": "dungeon_bamboo_sovereign",
+      "title": "The Bamboo Sovereign",
+      "stages": [
+        {
+          "journal": "Enter Root Cage.",
+          "objectives": [
+            {
+              "id": "enter",
+              "text": "Enter",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat Bamboo Sovereign Hla.",
+          "objectives": [
+            {
+              "id": "defeat",
+              "text": "Defeat",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Claim the jade knuckle.",
+          "objectives": [
+            {
+              "id": "claim",
+              "text": "Claim",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "material": "relic"
+      }
     }
   ]
 }
