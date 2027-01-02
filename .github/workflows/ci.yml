@@ -42,9 +42,6 @@ jobs:
       - name: Fetch free asset packs
         run: bash scripts/fetch_assets.sh
 
-      - name: Regenerate world scene (not stored in git, 109 KB)
-        run: godot --headless --path . --script scripts/gen_world_scene.gd
-
       - name: Import project (headless)
         run: godot --headless --path . --import
 
