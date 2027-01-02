@@ -188,6 +188,8 @@ static func biome_at(x: float, z: float) -> int:
 		return 23
 	if Vector2(x, z).distance_to(WHITE_SCARP_CENTER) < 50.0:
 		return 24
+	if Vector2(x, z).distance_to(SALT_WASTE_CENTER) < 50.0:
+		return 25
 	if x > 165.0 and z > 80.0:
 		return 13
 	if x > 165.0 and z < -80.0:

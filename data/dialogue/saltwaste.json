@@ -1,0 +1,72 @@
+{
+  "salt_digger_bashir": {
+    "nodes": {
+      "start": {
+        "speaker": "Salt Digger Bashir",
+        "text": "The pans crack where the salt is thickest.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "rope_walker_jui": {
+    "nodes": {
+      "start": {
+        "speaker": "Rope Walker Jui",
+        "text": "A taut rope beats a deep well.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "water_seller_farid": {
+    "nodes": {
+      "start": {
+        "speaker": "Water Seller Farid",
+        "text": "Water is worth more than salt here.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "child_guide_nina": {
+    "nodes": {
+      "start": {
+        "speaker": "Child Guide Nina",
+        "text": "I know the safe cracks in the pans.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "elder_kamal": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Kamal",
+        "text": "The waste keeps what the sea left behind.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

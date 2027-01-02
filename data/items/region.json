@@ -119,6 +119,20 @@
       "stack": 1,
       "icon": "",
       "description": "A fur wrap that holds off the scarp wind."
+    },
+    "salt_brick": {
+      "name": "Salt Brick",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A hard brick of salt from the Salt Waste."
+    },
+    "brine_flask": {
+      "name": "Brine Flask",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A flask of stinging brine."
     }
   }
 }

@@ -1,0 +1,160 @@
+{
+  "quests": [
+    {
+      "id": "side_salt_walk",
+      "title": "Salt Walk",
+      "stages": [
+        {
+          "journal": "Walk the cracked salt pan.",
+          "objectives": [
+            {
+              "id": "walk",
+              "text": "Walk pan",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mark the safe cracks.",
+          "objectives": [
+            {
+              "id": "cracks",
+              "text": "Mark cracks",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Salt Digger Bashir.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 45
+      }
+    },
+    {
+      "id": "side_rope_span",
+      "title": "Rope Span",
+      "stages": [
+        {
+          "journal": "Gather salt fibre.",
+          "objectives": [
+            {
+              "id": "gather",
+              "text": "Gather fibre",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Twist the span rope.",
+          "objectives": [
+            {
+              "id": "twist",
+              "text": "Twist rope",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Rope Walker Jui.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "side_water_run",
+      "title": "Water Run",
+      "stages": [
+        {
+          "journal": "Find the brine seep.",
+          "objectives": [
+            {
+              "id": "find",
+              "text": "Find seep",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Fill the flask.",
+          "objectives": [
+            {
+              "id": "fill",
+              "text": "Fill flask",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Water Seller Farid.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "side_salt_ring",
+      "title": "Salt Ring",
+      "stages": [
+        {
+          "journal": "Circle the salt pillars.",
+          "objectives": [
+            {
+              "id": "circle",
+              "text": "Circle pillars",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Read the wind marks.",
+          "objectives": [
+            {
+              "id": "read",
+              "text": "Read marks",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Elder Kamal.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 55
+      }
+    }
+  ]
+}

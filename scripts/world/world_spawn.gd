@@ -37,6 +37,8 @@ static func ensure_region_nodes(root: Node) -> void:
 		{"name": "Fallhollow", "script": "res://scripts/world/fallhollow.gd", "center": WorldLayout.RUSSET_WOOD_CENTER},
 		{"name": "WhiteScarp", "script": "res://scripts/world/white_scarp.gd", "center": WorldLayout.WHITE_SCARP_CENTER},
 		{"name": "Snowgate", "script": "res://scripts/world/snowgate.gd", "center": WorldLayout.WHITE_SCARP_CENTER},
+		{"name": "SaltWaste", "script": "res://scripts/world/salt_waste.gd", "center": WorldLayout.SALT_WASTE_CENTER},
+		{"name": "Saltmere", "script": "res://scripts/world/saltmere.gd", "center": WorldLayout.SALT_WASTE_CENTER},
 	]
 	for spec in specs:
 		if root.get_node_or_null(spec["name"]) != null:
@@ -86,8 +88,8 @@ static func setup_gameplay(main: Node) -> void:
 	main.world_map = WorldMapPanel.new()
 	main.world_map.player = main.player
 	main.world_map.beacons = main.beacons
-	main.world_map.villages = [WorldLayout.VILLAGE_CENTER, WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE3_CENTER, WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER, WorldLayout.WINDCALL_CENTER, WorldLayout.SPIRE_CENTER, WorldLayout.FRUITMERE_CENTER, WorldLayout.BRINEWATCH_CENTER, WorldLayout.STARFALL_CENTER, WorldLayout.MIRRORHOLD_CENTER, WorldLayout.RUSSET_WOOD_CENTER, WorldLayout.WHITE_SCARP_CENTER]
-	main.world_map.fast_travel_points = [WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER, WorldLayout.WINDCALL_CENTER, WorldLayout.SPIRE_CENTER, WorldLayout.FRUITMERE_CENTER, WorldLayout.BRINEWATCH_CENTER, WorldLayout.STARFALL_CENTER, WorldLayout.STARFALL_RISE_CENTER, WorldLayout.BLACKGLASS_COVE_CENTER, WorldLayout.MIRRORHOLD_CENTER, WorldLayout.RUSSET_WOOD_CENTER, WorldLayout.WHITE_SCARP_CENTER]
+	main.world_map.villages = [WorldLayout.VILLAGE_CENTER, WorldLayout.VILLAGE2_CENTER, WorldLayout.VILLAGE3_CENTER, WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER, WorldLayout.WINDCALL_CENTER, WorldLayout.SPIRE_CENTER, WorldLayout.FRUITMERE_CENTER, WorldLayout.BRINEWATCH_CENTER, WorldLayout.STARFALL_CENTER, WorldLayout.MIRRORHOLD_CENTER, WorldLayout.RUSSET_WOOD_CENTER, WorldLayout.WHITE_SCARP_CENTER, WorldLayout.SALT_WASTE_CENTER]
+	main.world_map.fast_travel_points = [WorldLayout.CINDERHOLD_CENTER, WorldLayout.REEDWATER_CENTER, WorldLayout.HEARTHSTONE_CENTER, WorldLayout.SALTGATE_CENTER, WorldLayout.WINDCALL_CENTER, WorldLayout.SPIRE_CENTER, WorldLayout.FRUITMERE_CENTER, WorldLayout.BRINEWATCH_CENTER, WorldLayout.STARFALL_CENTER, WorldLayout.STARFALL_RISE_CENTER, WorldLayout.BLACKGLASS_COVE_CENTER, WorldLayout.MIRRORHOLD_CENTER, WorldLayout.RUSSET_WOOD_CENTER, WorldLayout.WHITE_SCARP_CENTER, WorldLayout.SALT_WASTE_CENTER]
 	main.world_map.fast_travel_callback = main.fast_travel_to_beacon
 	if main.hud != null:
 		main.hud.add_child(main.world_map)

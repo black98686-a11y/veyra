@@ -186,3 +186,8 @@ const RUSSET_WOOD_RADIUS: float = 40.0
 const WHITE_SCARP_CENTER: Vector2 = Vector2(-320.0, -140.0)
 const WHITE_SCARP_HEIGHT: float = 12.0
 const WHITE_SCARP_RADIUS: float = 40.0
+
+## Flat white salt pans: "The Salt Waste".
+const SALT_WASTE_CENTER: Vector2 = Vector2(40.0, 260.0)
+const SALT_WASTE_HEIGHT: float = 2.0
+const SALT_WASTE_RADIUS: float = 40.0
