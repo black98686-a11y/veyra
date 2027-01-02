@@ -48,6 +48,13 @@
       "stack": 1,
       "icon": "",
       "description": "Heartwood dropped by Warden of Roots Oghma."
+    },
+    "glaze_heart": {
+      "name": "Glaze Heart",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Heart of ice dropped by Ice Warden Sigrun."
     }
   }
 }

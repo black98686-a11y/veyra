@@ -1,0 +1,24 @@
+[
+  {
+    "id": "frost_lynx",
+    "kind": "crawler",
+    "name": "Frost Lynx",
+    "color": "#b3e5fc",
+    "health": 12,
+    "damage": 3,
+    "speed": 3.6,
+    "drop_item": "ice_shard",
+    "dungeon": "glaze_hollow"
+  },
+  {
+    "id": "ice_moth",
+    "kind": "wisp",
+    "name": "Ice Moth",
+    "color": "#e1f5fe",
+    "health": 8,
+    "damage": 2,
+    "speed": 4.2,
+    "drop_item": "ice_shard",
+    "dungeon": "glaze_hollow"
+  }
+]

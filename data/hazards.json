@@ -215,5 +215,14 @@
     "warning_time": 0.5,
     "active_time": 1.2,
     "blind_time": 2.0
+  },
+  {
+    "dungeon": "glaze_hollow",
+    "kind": "ice",
+    "damage": 4.0,
+    "cooldown": 2.0,
+    "warning_time": 0.5,
+    "active_time": 1.0,
+    "blind_time": 0.0
   }
 ]

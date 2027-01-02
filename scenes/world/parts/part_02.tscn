@@ -77,3 +77,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 320, 8, 120)
 script = ExtResource("29_q3eye")
 dungeon_scene = "res://scenes/dungeons/rootfall_warren.tscn"
 door_name = "The Rootfall Warren"
+
+
+[node name="GlazeGateDoor" type="Area3D" parent="." unique_id=999997 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, -320, 8, -140)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/glaze_hollow.tscn"
+door_name = "The Glaze Hollow"
