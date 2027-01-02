@@ -1,0 +1,72 @@
+{
+  "leaf_warden_otis": {
+    "nodes": {
+      "start": {
+        "speaker": "Leaf Warden Otis",
+        "text": "The leaves fall where the path is safe.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "sap_tapper_runa": {
+    "nodes": {
+      "start": {
+        "speaker": "Sap Tapper Runa",
+        "text": "Sap flows best when the fog lifts.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "path_keeper_sela": {
+    "nodes": {
+      "start": {
+        "speaker": "Path Keeper Sela",
+        "text": "Step only on the flat stones.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "nut_gatherer_hamid": {
+    "nodes": {
+      "start": {
+        "speaker": "Nut Gatherer Hamid",
+        "text": "The hollow oak keeps the best nuts.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "elder_yara": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Yara",
+        "text": "The wood remembers every footstep.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

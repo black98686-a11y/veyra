@@ -1,0 +1,160 @@
+{
+  "quests": [
+    {
+      "id": "side_russet_leaf_walk",
+      "title": "Leaf Walk",
+      "stages": [
+        {
+          "journal": "Walk the stone path under red leaves.",
+          "objectives": [
+            {
+              "id": "walk_path",
+              "text": "Walk path",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Collect fallen russet leaves.",
+          "objectives": [
+            {
+              "id": "collect_leaves",
+              "text": "Collect leaves",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Leaf Warden Otis.",
+          "objectives": [
+            {
+              "id": "report_otis",
+              "text": "Report to Otis",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "side_russet_sap",
+      "title": "Sap Tapping",
+      "stages": [
+        {
+          "journal": "Find a mature maple.",
+          "objectives": [
+            {
+              "id": "find_maple",
+              "text": "Find maple",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Tap the sap and bottle it.",
+          "objectives": [
+            {
+              "id": "tap_sap",
+              "text": "Tap sap",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Bring fog oil to Sap Tapper Runa.",
+          "objectives": [
+            {
+              "id": "bring_oil",
+              "text": "Bring oil",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "side_russet_path",
+      "title": "Stone Path",
+      "stages": [
+        {
+          "journal": "Clear moss from the flat stones.",
+          "objectives": [
+            {
+              "id": "clear_moss",
+              "text": "Clear moss",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mark the safe route through fog.",
+          "objectives": [
+            {
+              "id": "mark_route",
+              "text": "Mark route",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Path Keeper Sela.",
+          "objectives": [
+            {
+              "id": "report_sela",
+              "text": "Report to Sela",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 45
+      }
+    },
+    {
+      "id": "side_russet_gather",
+      "title": "Nut Gathering",
+      "stages": [
+        {
+          "journal": "Gather nuts under the hollow oak.",
+          "objectives": [
+            {
+              "id": "gather_nuts",
+              "text": "Gather nuts",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Dry the nuts for winter.",
+          "objectives": [
+            {
+              "id": "dry_nuts",
+              "text": "Dry nuts",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Deliver to Nut Gatherer Hamid.",
+          "objectives": [
+            {
+              "id": "deliver_nuts",
+              "text": "Deliver nuts",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 35
+      }
+    }
+  ]
+}

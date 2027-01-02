@@ -91,6 +91,20 @@
       "stack": 1,
       "icon": "",
       "description": "A rope that holds in the tide."
+    },
+    "russet_leaf": {
+      "name": "Russet Leaf",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A red-gold leaf from the Russet Wood."
+    },
+    "fog_oil": {
+      "name": "Fog Oil",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "Oil pressed from fog-dampened sap."
     }
   }
 }

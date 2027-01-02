@@ -184,6 +184,8 @@ static func biome_at(x: float, z: float) -> int:
 	_ensure_noise()
 	var n: float = _noise_forest.get_noise_2d(x * 0.5, z * 0.5)
 	var r: float = Vector2(x, z).length()
+	if Vector2(x, z).distance_to(RUSSET_WOOD_CENTER) < 50.0:
+		return 23
 	if x > 165.0 and z > 80.0:
 		return 13
 	if x > 165.0 and z < -80.0:

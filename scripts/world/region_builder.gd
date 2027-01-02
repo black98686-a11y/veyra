@@ -176,3 +176,8 @@ const ASH_GARDEN_RADIUS: float = 40.0
 const HOLLOW_REEF_CENTER: Vector2 = Vector2(250.0, -60.0)
 const HOLLOW_REEF_HEIGHT: float = 2.0
 const HOLLOW_REEF_RADIUS: float = 40.0
+
+## Deep autumn forest: "The Russet Wood".
+const RUSSET_WOOD_CENTER: Vector2 = Vector2(320.0, 120.0)
+const RUSSET_WOOD_HEIGHT: float = 5.0
+const RUSSET_WOOD_RADIUS: float = 40.0
