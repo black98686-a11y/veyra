@@ -155,6 +155,45 @@
       "reward": {
         "coins": 55
       }
+    },
+    {
+      "id": "dungeon_spore_mother",
+      "title": "The Spore Mother",
+      "stages": [
+        {
+          "journal": "Enter Mycel Vault.",
+          "objectives": [
+            {
+              "id": "enter",
+              "text": "Enter",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat Spore Mother Oishee.",
+          "objectives": [
+            {
+              "id": "defeat",
+              "text": "Defeat",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Claim the mycel ring.",
+          "objectives": [
+            {
+              "id": "claim",
+              "text": "Claim",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "material": "relic"
+      }
     }
   ]
 }

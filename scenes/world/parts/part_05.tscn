@@ -87,3 +87,10 @@ script = ExtResource("9_sw")
 [node name="Sporefall" type="Node3D" parent="." unique_id=999985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -620, 4, -220)
 script = ExtResource("10_sf")
+
+
+[node name="MycelGateDoor" type="Area3D" parent="." unique_id=999984 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, -620, 6, -220)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/mycel_vault.tscn"
+door_name = "The Mycel Vault"

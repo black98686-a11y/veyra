@@ -1,0 +1,24 @@
+[
+  {
+    "id": "cap_crawler",
+    "kind": "crawler",
+    "name": "Cap Crawler",
+    "color": "#9c27b0",
+    "health": 14,
+    "damage": 3,
+    "speed": 2.9,
+    "drop_item": "glow_cap",
+    "dungeon": "mycel_vault"
+  },
+  {
+    "id": "glow_beetle",
+    "kind": "wisp",
+    "name": "Glow Beetle",
+    "color": "#00e5ff",
+    "health": 9,
+    "damage": 2,
+    "speed": 4.0,
+    "drop_item": "spore_dust",
+    "dungeon": "mycel_vault"
+  }
+]

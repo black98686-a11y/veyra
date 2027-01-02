@@ -278,5 +278,14 @@
     "warning_time": 0.5,
     "active_time": 2.0,
     "burn_time": 2.0
+  },
+  {
+    "dungeon": "mycel_vault",
+    "kind": "spore_cloud",
+    "damage": 1.0,
+    "cooldown": 2.0,
+    "warning_time": 0.5,
+    "active_time": 2.0,
+    "burn_time": 2.0
   }
 ]

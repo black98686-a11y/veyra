@@ -13,6 +13,13 @@
       "stack": 99,
       "icon": "",
       "description": "Dust from the drifting spores."
+    },
+    "mycel_ring": {
+      "name": "Mycel Ring",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Ring dropped by Spore Mother Oishee."
     }
   }
 }
