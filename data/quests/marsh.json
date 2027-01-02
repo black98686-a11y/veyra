@@ -159,6 +159,47 @@
       "reward": {
         "coins": 50
       }
+    },
+    {
+      "id": "dungeon_marsh_caller",
+      "title": "The Marsh Caller",
+      "stages": [
+        {
+          "journal": "Enter the Reedwater Sink and find the drowned shrine.",
+          "objectives": [
+            {
+              "id": "enter_sink",
+              "text": "Enter the sink",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Survive the rising water and reach the caller.",
+          "objectives": [
+            {
+              "id": "reach_caller",
+              "text": "Reach the caller",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat Marsh Caller Sumi.",
+          "objectives": [
+            {
+              "id": "defeat_caller",
+              "text": "Defeat Sumi",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 120,
+        "material": "relic",
+        "amount": 1
+      }
     }
   ]
 }

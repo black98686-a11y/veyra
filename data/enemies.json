@@ -570,5 +570,27 @@
     "speed": 2.2,
     "drop_item": "dry_reed",
     "dungeon": "glass_kiln"
+  },
+  {
+    "id": "mist_heron",
+    "kind": "wisp",
+    "name": "Mist Heron",
+    "color": "#b9d6e8",
+    "health": 14,
+    "damage": 2,
+    "speed": 3.0,
+    "drop_item": "marsh_reed",
+    "dungeon": "reedwater_sink"
+  },
+  {
+    "id": "sink_eel",
+    "kind": "crawler",
+    "name": "Sink Eel",
+    "color": "#4a6b5a",
+    "health": 12,
+    "damage": 3,
+    "speed": 4.5,
+    "drop_item": "mist_lantern",
+    "dungeon": "reedwater_sink"
   }
 ]

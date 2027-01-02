@@ -165,5 +165,15 @@
     "cooldown": 1.2,
     "warning_time": 0.4,
     "active_time": 0.7
+  },
+  {
+    "dungeon": "reedwater_sink",
+    "kind": "mud",
+    "damage": 5.0,
+    "cooldown": 1.0,
+    "warning_time": 0.5,
+    "active_time": 1.0,
+    "slow_factor": 0.4,
+    "pull_force": 3.0
   }
 ]
