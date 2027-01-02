@@ -155,6 +155,45 @@
       "reward": {
         "coins": 55
       }
+    },
+    {
+      "id": "dungeon_fen_mother",
+      "title": "The Fen Mother",
+      "stages": [
+        {
+          "journal": "Enter Fen Vault.",
+          "objectives": [
+            {
+              "id": "enter",
+              "text": "Enter",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat Fen Mother Shirin.",
+          "objectives": [
+            {
+              "id": "defeat",
+              "text": "Defeat",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Claim the fen pearl.",
+          "objectives": [
+            {
+              "id": "claim",
+              "text": "Claim",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "material": "relic"
+      }
     }
   ]
 }

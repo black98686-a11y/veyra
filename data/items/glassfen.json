@@ -13,6 +13,13 @@
       "stack": 99,
       "icon": "",
       "description": "A shard of glassy fen ice."
+    },
+    "fen_pearl": {
+      "name": "Fen Pearl",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Pearl dropped by Fen Mother Shirin."
     }
   }
 }

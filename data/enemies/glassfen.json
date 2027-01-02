@@ -1,0 +1,24 @@
+[
+  {
+    "id": "reed_snake",
+    "kind": "crawler",
+    "name": "Reed Snake",
+    "color": "#689f38",
+    "health": 12,
+    "damage": 3,
+    "speed": 3.3,
+    "drop_item": "reed_bundle",
+    "dungeon": "fen_vault"
+  },
+  {
+    "id": "glass_frog",
+    "kind": "wisp",
+    "name": "Glass Frog",
+    "color": "#a5d6a7",
+    "health": 9,
+    "damage": 2,
+    "speed": 4.0,
+    "drop_item": "fen_glass",
+    "dungeon": "fen_vault"
+  }
+]
