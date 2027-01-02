@@ -1,0 +1,167 @@
+class_name RegionBuilder
+extends RefCounted
+## Per-region placement data: centres, heights, radii and paths.
+
+
+## Burnt highland north of the shore: "The Ashfall Reach".
+const ASHFALL_CENTER: Vector2 = Vector2(0.0, -130.0)
+const CINDERHOLD_CENTER: Vector2 = Vector2(0.0, -120.0)
+
+## Mirror marsh south of the shore: "The Glass Fen".
+const GLASSFEN_CENTER: Vector2 = Vector2(0.0, 130.0)
+const GLASSFEN_HEIGHT: float = 1.0
+const GLASSFEN_RADIUS: float = 45.0
+const REEDWATER_CENTER: Vector2 = Vector2(0.0, 120.0)
+
+## Frozen coastline east of the shore: "The Frostfall Shelf".
+const FROSTFALL_CENTER: Vector2 = Vector2(130.0, 0.0)
+const FROSTFALL_HEIGHT: float = 12.0
+const FROSTFALL_RADIUS: float = 45.0
+const HEARTHSTONE_CENTER: Vector2 = Vector2(120.0, 0.0)
+
+## Safe path from the Glass Fen into the Frostfall Shelf.
+const FROSTFALL_PATH: Array[Vector2] = [
+	Vector2(0.0, 120.0),
+	Vector2(40.0, 90.0),
+	Vector2(80.0, 50.0),
+	Vector2(110.0, 20.0),
+	Vector2(120.0, 0.0),
+]
+
+## Half-sunk city district west of the shore: "The Drowned Market".
+const DROWNED_CENTER: Vector2 = Vector2(-130.0, 0.0)
+const DROWNED_HEIGHT: float = 3.0
+const DROWNED_RADIUS: float = 45.0
+const SALTGATE_CENTER: Vector2 = Vector2(-120.0, 0.0)
+
+## Safe path from the Frostfall Shelf into the Drowned Market.
+const DROWNED_PATH: Array[Vector2] = [
+	Vector2(120.0, 0.0),
+	Vector2(80.0, 0.0),
+	Vector2(40.0, 0.0),
+	Vector2(0.0, 0.0),
+	Vector2(-40.0, 0.0),
+	Vector2(-80.0, 0.0),
+	Vector2(-120.0, 0.0),
+]
+
+## Wind-swept steppe north-west of the shore: "The Thunder Steppe".
+const THUNDER_CENTER: Vector2 = Vector2(-130.0, -130.0)
+const THUNDER_HEIGHT: float = 8.0
+const THUNDER_RADIUS: float = 45.0
+const WINDCALL_CENTER: Vector2 = Vector2(-120.0, -120.0)
+
+## Safe path from the Drowned Market into the Thunder Steppe.
+const THUNDER_PATH: Array[Vector2] = [
+	Vector2(-120.0, 0.0),
+	Vector2(-120.0, -40.0),
+	Vector2(-120.0, -80.0),
+	Vector2(-120.0, -120.0),
+]
+
+## Safe path from the Thunder Steppe into the Sunken Crown Spire.
+const SPIRE_PATH: Array[Vector2] = [
+	Vector2(-120.0, -120.0),
+	Vector2(-80.0, -130.0),
+	Vector2(-40.0, -145.0),
+	Vector2(0.0, -160.0),
+]
+
+## Drowned spire rising from the sea: "The Sunken Crown Spire".
+const SPIRE_CENTER: Vector2 = Vector2(0.0, -170.0)
+const SPIRE_HEIGHT: float = 18.0
+const SPIRE_RADIUS: float = 30.0
+const CROWN_CENTER: Vector2 = Vector2(0.0, -160.0)
+
+## Drowned orchard north-east of the spire: "The Lantern Orchard".
+const ORCHARD_CENTER: Vector2 = Vector2(130.0, -130.0)
+const ORCHARD_HEIGHT: float = 6.0
+const ORCHARD_RADIUS: float = 45.0
+const FRUITMERE_CENTER: Vector2 = Vector2(120.0, -120.0)
+
+## Safe path from the Sunken Crown Spire into the Lantern Orchard.
+const ORCHARD_PATH: Array[Vector2] = [
+	Vector2(0.0, -160.0),
+	Vector2(40.0, -150.0),
+	Vector2(80.0, -140.0),
+	Vector2(120.0, -130.0),
+]
+
+## Terraced salt garden at the east edge of the map: "The Saltwind Terraces".
+const TERRACE_CENTER: Vector2 = Vector2(200.0, -130.0)
+const TERRACE_HEIGHT: float = 9.0
+const TERRACE_RADIUS: float = 40.0
+const BRINEWATCH_CENTER: Vector2 = Vector2(190.0, -120.0)
+
+## Safe path from the Lantern Orchard into the Saltwind Terraces.
+const TERRACE_PATH: Array[Vector2] = [
+	Vector2(120.0, -130.0),
+	Vector2(150.0, -130.0),
+	Vector2(180.0, -130.0),
+	Vector2(200.0, -130.0),
+]
+
+## Ruined observatory south-east of the terraces: "The Hollow Observatory".
+const OBSERVATORY_CENTER: Vector2 = Vector2(200.0, 130.0)
+const OBSERVATORY_HEIGHT: float = 10.0
+const OBSERVATORY_RADIUS: float = 40.0
+const STARFALL_CENTER: Vector2 = Vector2(190.0, 120.0)
+
+## Safe path from the Saltwind Terraces into the Hollow Observatory.
+const OBSERVATORY_PATH: Array[Vector2] = [
+	Vector2(200.0, -130.0),
+	Vector2(200.0, -40.0),
+	Vector2(200.0, 40.0),
+	Vector2(200.0, 130.0),
+]
+
+## Ruined hilltop observatory at the west edge: "Starfall Rise".
+const STARFALL_RISE_CENTER: Vector2 = Vector2(-100.0, 90.0)
+const STARFALL_RISE_HEIGHT: float = 9.0
+const STARFALL_RISE_RADIUS: float = 40.0
+const MIRRORHOLD_CENTER: Vector2 = Vector2(-90.0, 100.0)
+
+## Black glass coast at the north-east edge: a dark, glassy shoreline.
+const BLACKGLASS_COAST_CENTER: Vector2 = Vector2(170.0, 130.0)
+const BLACKGLASS_COAST_HEIGHT: float = 6.0
+const BLACKGLASS_COAST_RADIUS: float = 40.0
+const BLACKGLASS_COVE_CENTER: Vector2 = Vector2(170.0, 130.0)
+const BLACKGLASS_COAST_PATH: Array[Vector2] = [
+	Vector2(0.0, 130.0),
+	Vector2(80.0, 130.0),
+	Vector2(170.0, 130.0),
+]
+
+## Dry amber steppe at the south-west edge: "The Amber Reach".
+const AMBER_CENTER: Vector2 = Vector2(-160.0, 160.0)
+const AMBER_HEIGHT: float = 8.0
+const AMBER_RADIUS: float = 40.0
+
+## Cold black marsh at the south-east edge: "The Sable Moor".
+const SABLE_CENTER: Vector2 = Vector2(60.0, -180.0)
+const SABLE_HEIGHT: float = 1.5
+const SABLE_RADIUS: float = 40.0
+const LOWFEN_CENTER: Vector2 = Vector2(60.0, -180.0)
+
+## Pale limestone hills full of wind-carved arches: "The Hollow Choir".
+const HOLLOW_CHOIR_CENTER: Vector2 = Vector2(200.0, 40.0)
+const HOLLOW_CHOIR_HEIGHT: float = 7.0
+const HOLLOW_CHOIR_RADIUS: float = 40.0
+const CHOIRHOLD_CENTER: Vector2 = Vector2(200.0, 40.0)
+
+## Hot red sand dunes south of the shore: "The Cinder Dunes".
+const CINDER_DUNES_CENTER: Vector2 = Vector2(-60.0, -240.0)
+const CINDER_DUNES_HEIGHT: float = 3.0
+const CINDER_DUNES_RADIUS: float = 40.0
+const SANDWATCH_CENTER: Vector2 = Vector2(-60.0, -240.0)
+
+## Grey water marsh east of the shore: "The Whisper Marsh".
+const WHISPER_MARSH_CENTER: Vector2 = Vector2(90.0, -120.0)
+const WHISPER_MARSH_HEIGHT: float = 1.0
+const WHISPER_MARSH_RADIUS: float = 40.0
+
+## Steep terraced cliffs: "The Iron Steps".
+const IRON_STEPS_CENTER: Vector2 = Vector2(-150.0, 60.0)
+const IRON_STEPS_HEIGHT: float = 8.0
+const IRON_STEPS_RADIUS: float = 40.0
+

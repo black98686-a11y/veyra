@@ -4,41 +4,198 @@
       "id": "side_iron_rails",
       "title": "Iron Rails",
       "stages": [
-        {"journal": "Inspect the rusted rails along the terraces.", "objectives": [{"id": "inspect_rails", "text": "Inspect the rails", "done": false}]},
-        {"journal": "Clear the debris from the rail line.", "objectives": [{"id": "clear_debris", "text": "Clear debris", "done": false}]},
-        {"journal": "Report to Rail Keeper Dorn.", "objectives": [{"id": "report_dorn", "text": "Report to Dorn", "done": false}]}
+        {
+          "journal": "Inspect the rusted rails along the terraces.",
+          "objectives": [
+            {
+              "id": "inspect_rails",
+              "text": "Inspect the rails",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Clear the debris from the rail line.",
+          "objectives": [
+            {
+              "id": "clear_debris",
+              "text": "Clear debris",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Rail Keeper Dorn.",
+          "objectives": [
+            {
+              "id": "report_dorn",
+              "text": "Report to Dorn",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 40}
+      "reward": {
+        "coins": 40
+      }
     },
     {
       "id": "side_iron_ore",
       "title": "Ore Sorting",
       "stages": [
-        {"journal": "Gather raw ore from the mine shafts.", "objectives": [{"id": "gather_ore", "text": "Gather ore", "done": false}]},
-        {"journal": "Sort the ore at the sifting tables.", "objectives": [{"id": "sort_ore", "text": "Sort ore", "done": false}]},
-        {"journal": "Deliver the sorted ore to Ore Sorter Pia.", "objectives": [{"id": "deliver_ore", "text": "Deliver ore", "done": false}]}
+        {
+          "journal": "Gather raw ore from the mine shafts.",
+          "objectives": [
+            {
+              "id": "gather_ore",
+              "text": "Gather ore",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Sort the ore at the sifting tables.",
+          "objectives": [
+            {
+              "id": "sort_ore",
+              "text": "Sort ore",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Deliver the sorted ore to Ore Sorter Pia.",
+          "objectives": [
+            {
+              "id": "deliver_ore",
+              "text": "Deliver ore",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 35}
+      "reward": {
+        "coins": 35
+      }
     },
     {
       "id": "side_iron_lift",
       "title": "The Lift",
       "stages": [
-        {"journal": "Find the broken lift mechanism.", "objectives": [{"id": "find_lift", "text": "Find the lift", "done": false}]},
-        {"journal": "Repair the lift with iron parts.", "objectives": [{"id": "repair_lift", "text": "Repair lift", "done": false}]},
-        {"journal": "Ride the lift to the upper terrace.", "objectives": [{"id": "ride_lift", "text": "Ride the lift", "done": false}]}
+        {
+          "journal": "Find the broken lift mechanism.",
+          "objectives": [
+            {
+              "id": "find_lift",
+              "text": "Find the lift",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Repair the lift with iron parts.",
+          "objectives": [
+            {
+              "id": "repair_lift",
+              "text": "Repair lift",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Ride the lift to the upper terrace.",
+          "objectives": [
+            {
+              "id": "ride_lift",
+              "text": "Ride the lift",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 45}
+      "reward": {
+        "coins": 45
+      }
     },
     {
       "id": "side_iron_smith",
       "title": "Smith's Forge",
       "stages": [
-        {"journal": "Collect iron scales from the rust dust.", "objectives": [{"id": "collect_scales", "text": "Collect scales", "done": false}]},
-        {"journal": "Heat the forge for Smith Renu.", "objectives": [{"id": "heat_forge", "text": "Heat forge", "done": false}]},
-        {"journal": "Forge an iron plate.", "objectives": [{"id": "forge_plate", "text": "Forge plate", "done": false}]}
+        {
+          "journal": "Collect iron scales from the rust dust.",
+          "objectives": [
+            {
+              "id": "collect_scales",
+              "text": "Collect scales",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Heat the forge for Smith Renu.",
+          "objectives": [
+            {
+              "id": "heat_forge",
+              "text": "Heat forge",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Forge an iron plate.",
+          "objectives": [
+            {
+              "id": "forge_plate",
+              "text": "Forge plate",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 50}
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "dungeon_pit_foreman",
+      "title": "The Pit Foreman",
+      "stages": [
+        {
+          "journal": "Enter Ironshaft Deep and reach the flooded lower level.",
+          "objectives": [
+            {
+              "id": "enter_shaft",
+              "text": "Enter the shaft",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Survive the rock dust and reach the foreman.",
+          "objectives": [
+            {
+              "id": "reach_foreman",
+              "text": "Reach the foreman",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat Pit Foreman Durga.",
+          "objectives": [
+            {
+              "id": "defeat_foreman",
+              "text": "Defeat Durga",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 120,
+        "material": "relic",
+        "amount": 1
+      }
     }
   ]
 }

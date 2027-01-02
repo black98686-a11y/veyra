@@ -592,5 +592,27 @@
     "speed": 4.5,
     "drop_item": "mist_lantern",
     "dungeon": "reedwater_sink"
+  },
+  {
+    "id": "shaft_mole",
+    "kind": "crawler",
+    "name": "Shaft Mole",
+    "color": "#7a6a5a",
+    "health": 16,
+    "damage": 3,
+    "speed": 2.0,
+    "drop_item": "iron_scale",
+    "dungeon": "ironshaft_deep"
+  },
+  {
+    "id": "rail_hound",
+    "kind": "wisp",
+    "name": "Rail Hound",
+    "color": "#8a5a3a",
+    "health": 14,
+    "damage": 4,
+    "speed": 3.5,
+    "drop_item": "lift_token",
+    "dungeon": "ironshaft_deep"
   }
 ]

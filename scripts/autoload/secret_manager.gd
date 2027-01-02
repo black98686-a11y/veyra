@@ -107,7 +107,13 @@ var fragments: Dictionary = {
 	"secret_102": "Mud holds the old singer's last note.",
 	"secret_103": "Reedwater endures where the sink turns.",
 	"secret_104": "The caller counts every rising tide.",
-	"secret_105": "Twenty-two lights make the marsh complete."
+	"secret_105": "Twenty-two lights make the marsh complete.",
+	"secret_106": "The shaft keeps what the mine forgot.",
+	"secret_107": "Iron remembers the foreman's last drill.",
+	"secret_108": "Rails hold the old digger's last run.",
+	"secret_109": "Anvilrest endures where the lift turns.",
+	"secret_110": "The foreman counts every fallen stone.",
+	"secret_111": "Twenty-three lights make the steps complete."
 }
 
 signal secret_collected(secret_id: String)

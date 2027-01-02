@@ -175,5 +175,16 @@
     "active_time": 1.0,
     "slow_factor": 0.4,
     "pull_force": 3.0
+  },
+  {
+    "dungeon": "ironshaft_deep",
+    "kind": "rock_dust",
+    "damage": 4.0,
+    "cooldown": 1.2,
+    "warning_time": 0.5,
+    "active_time": 1.0,
+    "slow_factor": 0.5,
+    "pull_force": 0.0,
+    "push_force": 0.0
   }
 ]
