@@ -4,41 +4,206 @@
       "id": "sleeping_watch",
       "title": "The Tower Watch That Falls Asleep",
       "stages": [
-        {"journal": "Find the lookout asleep in the watch tower.", "objectives": [{"id": "find_sleep", "text": "Find the sleeping lookout", "done": false}]},
-        {"journal": "Wake the lookout before dawn.", "objectives": [{"id": "wake", "text": "Wake the lookout", "done": false}]},
-        {"journal": "The watch is awake again.", "objectives": [{"id": "done_watch", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Find the lookout asleep in the watch tower.",
+          "objectives": [
+            {
+              "id": "find_sleep",
+              "text": "Find the sleeping lookout",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Wake the lookout before dawn.",
+          "objectives": [
+            {
+              "id": "wake",
+              "text": "Wake the lookout",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The watch is awake again.",
+          "objectives": [
+            {
+              "id": "done_watch",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 25, "material": "bone_shard", "amount": 2}
+      "reward": {
+        "coins": 25,
+        "material": "bone_shard",
+        "amount": 2
+      }
     },
     {
       "id": "broken_saw",
       "title": "The Broken Stone Saw",
       "stages": [
-        {"journal": "Find the broken stone saw.", "objectives": [{"id": "find_saw", "text": "Find the broken saw", "done": false}]},
-        {"journal": "Mend the saw with white stone.", "objectives": [{"id": "mend", "text": "Mend the saw", "done": false}]},
-        {"journal": "The saw cuts stone again.", "objectives": [{"id": "done_saw", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Find the broken stone saw.",
+          "objectives": [
+            {
+              "id": "find_saw",
+              "text": "Find the broken saw",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mend the saw with white stone.",
+          "objectives": [
+            {
+              "id": "mend",
+              "text": "Mend the saw",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The saw cuts stone again.",
+          "objectives": [
+            {
+              "id": "done_saw",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 30, "material": "white_stone", "amount": 2}
+      "reward": {
+        "coins": 30,
+        "material": "white_stone",
+        "amount": 2
+      }
     },
     {
       "id": "lost_eagle",
       "title": "The Lost Eagle",
       "stages": [
-        {"journal": "Find the eagle lost in the thin air.", "objectives": [{"id": "find_eagle", "text": "Find the lost eagle", "done": false}]},
-        {"journal": "Guide the eagle back to the plateau.", "objectives": [{"id": "guide", "text": "Guide the eagle back", "done": false}]},
-        {"journal": "The eagle soars again.", "objectives": [{"id": "done_eagle", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Find the eagle lost in the thin air.",
+          "objectives": [
+            {
+              "id": "find_eagle",
+              "text": "Find the lost eagle",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Guide the eagle back to the plateau.",
+          "objectives": [
+            {
+              "id": "guide",
+              "text": "Guide the eagle back",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The eagle soars again.",
+          "objectives": [
+            {
+              "id": "done_eagle",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 35, "material": "eagle_feather", "amount": 1}
+      "reward": {
+        "coins": 35,
+        "material": "eagle_feather",
+        "amount": 1
+      }
     },
     {
       "id": "count_fires",
       "title": "A Count of the Fires at Night",
       "stages": [
-        {"journal": "Count the fires at night from the tower.", "objectives": [{"id": "count", "text": "Count the fires", "done": false}]},
-        {"journal": "Record the count for the lookout.", "objectives": [{"id": "record", "text": "Record the count", "done": false}]},
-        {"journal": "The fire count is complete.", "objectives": [{"id": "done_count", "text": "Quest complete", "done": false}]}
+        {
+          "journal": "Count the fires at night from the tower.",
+          "objectives": [
+            {
+              "id": "count",
+              "text": "Count the fires",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Record the count for the lookout.",
+          "objectives": [
+            {
+              "id": "record",
+              "text": "Record the count",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The fire count is complete.",
+          "objectives": [
+            {
+              "id": "done_count",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
       ],
-      "reward": {"coins": 40, "material": "watch_token", "amount": 1}
+      "reward": {
+        "coins": 40,
+        "material": "watch_token",
+        "amount": 1
+      }
+    },
+    {
+      "id": "steps_old_watch",
+      "title": "Steps of the Old Watch",
+      "stages": [
+        {
+          "journal": "Enter the White Stair.",
+          "objectives": [
+            {
+              "id": "enter_stair",
+              "text": "Enter the White Stair",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat Stair Keeper Ashraf.",
+          "objectives": [
+            {
+              "id": "defeat_ashraf",
+              "text": "Defeat Stair Keeper Ashraf",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Claim the bone lantern.",
+          "objectives": [
+            {
+              "id": "claim_lantern",
+              "text": "Claim the bone lantern",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 80,
+        "material": "bone_lantern",
+        "amount": 1
+      }
     }
   ]
 }

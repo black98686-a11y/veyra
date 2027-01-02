@@ -31,5 +31,27 @@
     "speed": 3.2,
     "drop_item": "white_stone",
     "dungeon": "bone_plateau"
+  },
+  {
+    "id": "frost_wisp",
+    "kind": "wisp",
+    "name": "Frost Wisp",
+    "color": "#dceeff",
+    "health": 13,
+    "damage": 3,
+    "speed": 3.6,
+    "drop_item": "bone_shard",
+    "dungeon": "white_stair_dungeon"
+  },
+  {
+    "id": "stone_sentinel",
+    "kind": "crawler",
+    "name": "Stone Sentinel",
+    "color": "#9e9e9e",
+    "health": 18,
+    "damage": 5,
+    "speed": 2.6,
+    "drop_item": "white_stone",
+    "dungeon": "white_stair_dungeon"
   }
 ]

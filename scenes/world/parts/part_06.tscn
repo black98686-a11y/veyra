@@ -28,3 +28,10 @@ script = ExtResource("3_bp")
 [node name="Highwatch" type="Node3D" parent="." unique_id=999969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 440, 8, -180)
 script = ExtResource("4_hw")
+
+
+[node name="StairGateDoor" type="Area3D" parent="." unique_id=999968 instance=ExtResource("1_dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 440, 8, -180)
+script = ExtResource("2_dd")
+dungeon_scene = "res://scenes/dungeons/white_stair_dungeon.tscn"
+door_name = "The White Stair"

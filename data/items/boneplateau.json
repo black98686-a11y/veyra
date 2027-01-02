@@ -27,6 +27,13 @@
       "stack": 1,
       "icon": "",
       "description": "A token for the high watch."
+    },
+    "bone_lantern": {
+      "name": "Bone Lantern",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Lantern dropped by Stair Keeper Ashraf."
     }
   }
 }
