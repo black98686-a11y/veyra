@@ -1,0 +1,7 @@
+{
+  "water_seller": {"nodes": {"start": {"speaker": "Water Seller", "text": "Water is scarce here. Drink before the midday sun.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "guide": {"nodes": {"start": {"speaker": "Guide", "text": "I lost the road in the shining sand. Count the dunes at sunset.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "well": {"nodes": {"start": {"speaker": "Well", "text": "The well runs warm at midday.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "caravan": {"nodes": {"start": {"speaker": "Caravan", "text": "A bell was lost with the last caravan.", "choices": [{"text": "Farewell.", "next": null}]} }},
+  "shining_sand": {"nodes": {"start": {"speaker": "Sand", "text": "The shining sand burns the feet at midday.", "choices": [{"text": "Farewell.", "next": null}]} }}
+}

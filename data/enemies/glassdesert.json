@@ -1,0 +1,35 @@
+[
+  {
+    "id": "sand_skink",
+    "kind": "crawler",
+    "name": "Sand Skink",
+    "color": "#e8d8a0",
+    "health": 8,
+    "damage": 2,
+    "speed": 4.0,
+    "drop_item": "glass_sand",
+    "dungeon": "glass_desert"
+  },
+  {
+    "id": "glass_beetle",
+    "kind": "crawler",
+    "name": "Glass Beetle",
+    "color": "#c0e0f0",
+    "health": 12,
+    "damage": 3,
+    "speed": 3.0,
+    "drop_item": "glass_shard",
+    "dungeon": "glass_desert"
+  },
+  {
+    "id": "dune_hawk",
+    "kind": "flyer",
+    "name": "Dune Hawk",
+    "color": "#d8b060",
+    "health": 14,
+    "damage": 4,
+    "speed": 4.2,
+    "drop_item": "salt_crystal",
+    "dungeon": "glass_desert"
+  }
+]

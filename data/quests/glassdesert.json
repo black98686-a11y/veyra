@@ -1,0 +1,44 @@
+{
+  "quests": [
+    {
+      "id": "lost_road",
+      "title": "The Guide Who Lost the Road",
+      "stages": [
+        {"journal": "Find the guide lost in the shining sand.", "objectives": [{"id": "find_guide", "text": "Find the lost guide", "done": false}]},
+        {"journal": "Lead the guide back to the caravan stop.", "objectives": [{"id": "lead_back", "text": "Lead the guide back", "done": false}]},
+        {"journal": "The guide is safe at the caravan stop.", "objectives": [{"id": "done_road", "text": "Quest complete", "done": false}]}
+      ],
+      "reward": {"coins": 30, "material": "glass_sand", "amount": 2}
+    },
+    {
+      "id": "warm_well",
+      "title": "The Well That Runs Warm",
+      "stages": [
+        {"journal": "Investigate the well that runs warm.", "objectives": [{"id": "investigate", "text": "Investigate the warm well", "done": false}]},
+        {"journal": "Cool the well at midday.", "objectives": [{"id": "cool", "text": "Cool the well", "done": false}]},
+        {"journal": "The well runs cool again.", "objectives": [{"id": "done_well", "text": "Quest complete", "done": false}]}
+      ],
+      "reward": {"coins": 25, "material": "salt_crystal", "amount": 2}
+    },
+    {
+      "id": "lost_caravan_bell",
+      "title": "The Lost Caravan Bell",
+      "stages": [
+        {"journal": "Find the lost caravan bell in the dunes.", "objectives": [{"id": "find_bell", "text": "Find the lost bell", "done": false}]},
+        {"journal": "Return the bell to the caravan stop.", "objectives": [{"id": "return_bell", "text": "Return the bell", "done": false}]},
+        {"journal": "The caravan bell rings again.", "objectives": [{"id": "done_bell", "text": "Quest complete", "done": false}]}
+      ],
+      "reward": {"coins": 35, "material": "glass_shard", "amount": 1}
+    },
+    {
+      "id": "count_dunes",
+      "title": "A Count of the Dunes at Sun Set",
+      "stages": [
+        {"journal": "Count the dunes at sunset.", "objectives": [{"id": "count", "text": "Count the dunes", "done": false}]},
+        {"journal": "Record the count for the guide.", "objectives": [{"id": "record", "text": "Record the count", "done": false}]},
+        {"journal": "The dune count is complete.", "objectives": [{"id": "done_count", "text": "Quest complete", "done": false}]}
+      ],
+      "reward": {"coins": 40, "material": "sun_compass", "amount": 1}
+    }
+  ]
+}

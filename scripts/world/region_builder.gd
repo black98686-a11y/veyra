@@ -236,3 +236,8 @@ const SAFFRON_STEPPE_RADIUS: float = 40.0
 const FROST_QUARRY_CENTER: Vector2 = Vector2(250.0, -300.0)
 const FROST_QUARRY_HEIGHT: float = 6.0
 const FROST_QUARRY_RADIUS: float = 40.0
+
+## White sand desert: "The Glass Desert".
+const GLASS_DESERT_CENTER: Vector2 = Vector2(330.0, -260.0)
+const GLASS_DESERT_HEIGHT: float = 2.0
+const GLASS_DESERT_RADIUS: float = 40.0

@@ -14,5 +14,21 @@
       250.0,
       -300.0
     ]
+  },
+  {
+    "name": "GlassDesert",
+    "script": "res://scripts/world/glass_desert.gd",
+    "center": [
+      330.0,
+      -260.0
+    ]
+  },
+  {
+    "name": "Caravanstop",
+    "script": "res://scripts/world/caravanstop.gd",
+    "center": [
+      330.0,
+      -260.0
+    ]
   }
 ]

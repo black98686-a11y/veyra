@@ -1,0 +1,32 @@
+{
+  "items": {
+    "glass_sand": {
+      "name": "Glass Sand",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "White sand that shines like glass."
+    },
+    "salt_crystal": {
+      "name": "Salt Crystal",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A crystal from the dry salt lake bed."
+    },
+    "glass_shard": {
+      "name": "Glass Shard",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A sharp shard of desert glass."
+    },
+    "sun_compass": {
+      "name": "Sun Compass",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "A compass that reads the sun."
+    }
+  }
+}
