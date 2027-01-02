@@ -198,6 +198,8 @@ static func biome_at(x: float, z: float) -> int:
 		return 20
 	if Vector2(x, z).distance_to(ASH_GARDEN_CENTER) < 50.0:
 		return 21
+	if Vector2(x, z).distance_to(HOLLOW_REEF_CENTER) < 50.0:
+		return 22
 	if z < -150.0:
 		return 10
 	if z < -110.0 and x > 80.0:
@@ -256,4 +258,5 @@ static func biome_height_mod(biome: int) -> float:
 		19: return -0.5
 		20: return 1.5
 		21: return 1.2
+		22: return 0.8
 		_: return 0.0

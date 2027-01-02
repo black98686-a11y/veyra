@@ -76,6 +76,21 @@
       "stack": 99,
       "icon": "",
       "description": "A rusted iron scale from the terraced mines."
+    },
+    "reef_pearl": {
+      "name": "Reef Pearl",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A pearl from the Hollow Reef."
+    },
+    "tide_rope": {
+      "name": "Tide Rope",
+      "type": "equipment",
+      "slot": "rope",
+      "stack": 1,
+      "icon": "",
+      "description": "A rope that holds in the tide."
     }
   }
 }

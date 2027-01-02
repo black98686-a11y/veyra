@@ -1,0 +1,47 @@
+{
+  "reef_walker_anu": {
+    "nodes": {
+      "start": {
+        "speaker": "Reef Walker Anu",
+        "text": "The sandbars shift each tide. Step where I step.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  },
+  "tide_reader_imran": {
+    "nodes": {
+      "start": {
+        "speaker": "Tide Reader Imran",
+        "text": "The pools remember the moon. Read them well.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  },
+  "net_mender_shila": {
+    "nodes": {
+      "start": {
+        "speaker": "Net Mender Shila",
+        "text": "A torn net is a lost catch. Mend before you sail.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  },
+  "shell_picker_joya": {
+    "nodes": {
+      "start": {
+        "speaker": "Shell Picker Joya",
+        "text": "Each shell holds a small sea. Listen close.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  },
+  "elder_bashir": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Bashir",
+        "text": "The reef gives and the reef takes. Respect both.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  }
+}

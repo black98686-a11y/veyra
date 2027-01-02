@@ -231,7 +231,7 @@ func _run() -> void:
 		var _iparsed = JSON.parse_string(_itxt)
 		if _iparsed is Dictionary and _iparsed.has("items"):
 			_item_count += (_iparsed["items"] as Dictionary).size()
-	_check(_item_count == 38, "item count after split is 38 (got %d)" % _item_count)
+	_check(_item_count == 40, "item count after split is 40 (got %d)" % _item_count)
 
 	print("=== %d passed, %d failed ===" % [_passes, _failures])
 	if _failures > 0:

@@ -170,3 +170,9 @@ const IRON_STEPS_RADIUS: float = 40.0
 const ASH_GARDEN_CENTER: Vector2 = Vector2(-200.0, 200.0)
 const ASH_GARDEN_HEIGHT: float = 6.0
 const ASH_GARDEN_RADIUS: float = 40.0
+
+
+## Shallow green sea: "The Hollow Reef".
+const HOLLOW_REEF_CENTER: Vector2 = Vector2(250.0, -60.0)
+const HOLLOW_REEF_HEIGHT: float = 2.0
+const HOLLOW_REEF_RADIUS: float = 40.0
