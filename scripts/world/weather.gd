@@ -57,5 +57,7 @@ func region_weight(region: String) -> float:
 			return 0.8
 		"The Cinder Dunes":
 			return 0.3
+		"The Whisper Marsh":
+			return 0.6
 		_:
 			return 1.0

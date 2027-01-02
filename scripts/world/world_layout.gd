@@ -180,6 +180,11 @@ const CINDER_DUNES_HEIGHT: float = 3.0
 const CINDER_DUNES_RADIUS: float = 40.0
 const SANDWATCH_CENTER: Vector2 = Vector2(-60.0, -240.0)
 
+## Grey water marsh east of the shore: "The Whisper Marsh".
+const WHISPER_MARSH_CENTER: Vector2 = Vector2(90.0, -120.0)
+const WHISPER_MARSH_HEIGHT: float = 1.0
+const WHISPER_MARSH_RADIUS: float = 40.0
+
 ## Safe path from the Saltwind Terraces into Starfall Rise.
 const STARFALL_RISE_PATH: Array[Vector2] = [
 	Vector2(200.0, -130.0),
@@ -349,6 +354,11 @@ static func height_at(x: float, z: float) -> float:
 	var tcd: float = 1.0 - smoothstep(CINDER_DUNES_RADIUS, CINDER_DUNES_RADIUS + 16.0, dcd)
 	h = lerpf(h, CINDER_DUNES_HEIGHT, tcd)
 
+	# Whisper Marsh grey water.
+	var dwm: float = Vector2(x, z).distance_to(WHISPER_MARSH_CENTER)
+	var twm: float = 1.0 - smoothstep(WHISPER_MARSH_RADIUS, WHISPER_MARSH_RADIUS + 16.0, dwm)
+	h = lerpf(h, WHISPER_MARSH_HEIGHT, twm)
+
 	return h
 
 
@@ -414,6 +424,8 @@ static func biome_at(x: float, z: float) -> int:
 		return 16
 	if Vector2(x, z).distance_to(CINDER_DUNES_CENTER) < 50.0:
 		return 18
+	if Vector2(x, z).distance_to(WHISPER_MARSH_CENTER) < 50.0:
+		return 19
 	if z < -150.0:
 		return 10
 	if z < -110.0 and x > 80.0:
@@ -469,4 +481,5 @@ static func biome_height_mod(biome: int) -> float:
 		16: return -0.5
 		17: return 1.2
 		18: return 0.5
+		19: return -0.5
 		_: return 0.0

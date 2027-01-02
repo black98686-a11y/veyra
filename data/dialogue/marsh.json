@@ -1,0 +1,72 @@
+{
+  "reed_cutter_bel": {
+    "nodes": {
+      "start": {
+        "speaker": "Reed Cutter Bel",
+        "text": "The reeds grow tall in the grey water. Cut them at the base.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "mist_reader_ovi": {
+    "nodes": {
+      "start": {
+        "speaker": "Mist Reader Ovi",
+        "text": "The mist hides paths. Read it before you step.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "boatman_ruz": {
+    "nodes": {
+      "start": {
+        "speaker": "Boatman Ruz",
+        "text": "I pole the ferry across the grey water. Mind the mud banks.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "herbalist_shumi": {
+    "nodes": {
+      "start": {
+        "speaker": "Herbalist Shumi",
+        "text": "Marsh herbs cure the cough. Gather them with care.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "elder_kalo": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Kalo",
+        "text": "Reedwater endures. The marsh tests all who enter.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

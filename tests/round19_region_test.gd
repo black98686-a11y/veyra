@@ -1,0 +1,98 @@
+extends Node
+
+var _passes: int = 0
+var _failures: int = 0
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	await get_tree().process_frame
+	if get_parent() != get_tree().root:
+		reparent(get_tree().root)
+	await _run()
+
+func _check(cond: bool, label: String) -> void:
+	if cond:
+		_passes += 1
+		print("PASS  " + label)
+	else:
+		_failures += 1
+		print("FAIL  " + label)
+
+func _run() -> void:
+	var world = load("res://scenes/world/main_world.tscn")
+	_check(world != null, "main world scene loads")
+	if world != null:
+		var winst = world.instantiate()
+		_check(winst != null, "main world instantiates")
+		if winst != null:
+			add_child(winst)
+			await get_tree().process_frame
+			await get_tree().process_frame
+			_check(winst.get_node_or_null("WhisperMarsh") != null, "WhisperMarsh placed in main world")
+			_check(winst.get_node_or_null("Reedwater") != null, "Reedwater placed in main world")
+			_check(winst.get_node_or_null("SableMoor") != null, "old region SableMoor intact")
+			_check(winst.get_node_or_null("AmberReach") != null, "old region AmberReach intact")
+			_check(winst.get_node_or_null("Mirrorhold") != null, "old region Mirrorhold intact")
+			var village = winst.get_node_or_null("Reedwater")
+			if village != null:
+				for npc_name in ["ReedCutterBel", "MistReaderOvi", "BoatmanRuz", "HerbalistShumi", "ElderKalo"]:
+					_check(village.get_node_or_null(npc_name) != null, "NPC %s exists" % npc_name)
+				var lm = village.get_node_or_null("Landmarks")
+				_check(lm != null, "Reedwater Landmarks group exists")
+				if lm != null:
+					_check(lm.get_child_count() >= 2, "at least 2 landmarks (%d)" % lm.get_child_count())
+					_check(lm.get_node_or_null("StiltedWatchHut") != null, "StiltedWatchHut landmark exists")
+					_check(lm.get_node_or_null("StoneFerryPost") != null, "StoneFerryPost landmark exists")
+			var region = winst.get_node_or_null("WhisperMarsh")
+			if region != null:
+				_check(abs(region.position.x - 90.0) < 1.0 and abs(region.position.z + 120.0) < 1.0, "WhisperMarsh at right centre")
+			winst.queue_free()
+			await get_tree().process_frame
+
+	var wl = load("res://scripts/world/world_layout.gd")
+	if wl != null:
+		_check(int(wl.biome_at(90.0, -120.0)) == 19, "biome at whisper marsh centre is 19")
+
+	var qf = FileAccess.open("res://data/quests/marsh.json", FileAccess.READ)
+	var qtxt = qf.get_as_text() if qf != null else ""
+	if qf != null:
+		qf.close()
+	var qparsed = JSON.parse_string(qtxt)
+	var quests: Array = []
+	if qparsed is Dictionary and qparsed.has("quests"):
+		quests = qparsed["quests"]
+	_check(quests.size() >= 4, "marsh has >=4 quests (%d)" % quests.size())
+	var ok_stages := true
+	for q in quests:
+		if q is Dictionary:
+			var st = q.get("stages", [])
+			if not (st is Array) or st.size() < 3:
+				ok_stages = false
+	_check(ok_stages and quests.size() >= 4, "all marsh quests have >=3 stages")
+
+	var df = FileAccess.open("res://data/dialogue/marsh.json", FileAccess.READ)
+	var dtxt = df.get_as_text() if df != null else ""
+	if df != null:
+		df.close()
+	var dparsed = JSON.parse_string(dtxt)
+	var topic_count := 0
+	if dparsed is Dictionary:
+		topic_count = dparsed.size()
+	_check(topic_count >= 5, "marsh has >=5 dialogue topics (%d)" % topic_count)
+
+	var ifile = FileAccess.open("res://data/items.json", FileAccess.READ)
+	var itxt = ifile.get_as_text() if ifile != null else ""
+	if ifile != null:
+		ifile.close()
+	var iparsed = JSON.parse_string(itxt)
+	var items: Dictionary = {}
+	if iparsed is Dictionary and iparsed.has("items"):
+		items = iparsed["items"]
+	_check(items.has("marsh_reed"), "marsh_reed item exists")
+	_check(items.has("mist_lantern"), "mist_lantern item exists")
+
+	print("=== %d passed, %d failed ===" % [_passes, _failures])
+	if _failures > 0:
+		get_tree().quit(1)
+	else:
+		get_tree().quit(0)

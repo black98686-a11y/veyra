@@ -1,0 +1,164 @@
+{
+  "quests": [
+    {
+      "id": "side_marsh_reeds",
+      "title": "Marsh Reeds",
+      "stages": [
+        {
+          "journal": "Gather marsh reeds from the grey water banks.",
+          "objectives": [
+            {
+              "id": "gather_reeds",
+              "text": "Gather marsh reeds",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Bring the reeds to Reed Cutter Bel in Reedwater.",
+          "objectives": [
+            {
+              "id": "bring_reeds",
+              "text": "Bring reeds to Bel",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Watch Bel weave the reeds into a mat.",
+          "objectives": [
+            {
+              "id": "watch_weaving",
+              "text": "Watch the weaving",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 40,
+        "material": "marsh_reed",
+        "amount": 2
+      }
+    },
+    {
+      "id": "side_mist_reading",
+      "title": "Mist Reading",
+      "stages": [
+        {
+          "journal": "Speak with Mist Reader Ovi about the low mist.",
+          "objectives": [
+            {
+              "id": "speak_ovi",
+              "text": "Speak with Ovi",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Follow the mist path through the reeds.",
+          "objectives": [
+            {
+              "id": "follow_mist",
+              "text": "Follow the mist path",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Return the reading to Elder Kalo.",
+          "objectives": [
+            {
+              "id": "return_reading",
+              "text": "Return the reading",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 45
+      }
+    },
+    {
+      "id": "side_ferry_crossing",
+      "title": "Ferry Crossing",
+      "stages": [
+        {
+          "journal": "Ask Boatman Ruz to ferry you across the grey water.",
+          "objectives": [
+            {
+              "id": "ask_ruz",
+              "text": "Ask Ruz",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Cross the water to the stone ferry post.",
+          "objectives": [
+            {
+              "id": "cross_water",
+              "text": "Cross the water",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Light the lantern at the ferry post.",
+          "objectives": [
+            {
+              "id": "light_lantern",
+              "text": "Light the lantern",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 35,
+        "material": "mist_lantern",
+        "amount": 1
+      }
+    },
+    {
+      "id": "side_marsh_herbs",
+      "title": "Marsh Herbs",
+      "stages": [
+        {
+          "journal": "Gather herbs from the mud banks for Herbalist Shumi.",
+          "objectives": [
+            {
+              "id": "gather_herbs",
+              "text": "Gather marsh herbs",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Deliver the herbs to Shumi.",
+          "objectives": [
+            {
+              "id": "deliver_herbs",
+              "text": "Deliver herbs",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Hear Shumi's remedy for the marsh cough.",
+          "objectives": [
+            {
+              "id": "hear_remedy",
+              "text": "Hear the remedy",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50
+      }
+    }
+  ]
+}

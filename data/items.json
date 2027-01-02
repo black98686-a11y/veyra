@@ -245,6 +245,26 @@
       "stack": 99,
       "icon": "",
       "description": "A brittle reed from the dry riverbeds of the Cinder Dunes."
+    },
+    "marsh_reed": {
+      "name": "Marsh Reed",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A grey reed from the mud banks of the Whisper Marsh."
+    },
+    "mist_lantern": {
+      "name": "Mist Lantern",
+      "type": "equipment",
+      "slot": "lantern",
+      "stack": 1,
+      "icon": "",
+      "description": "A lantern that cuts the marsh mist.",
+      "stats": {
+        "light_radius": 3.0,
+        "damage": 1.0,
+        "burn_rate": -0.1
+      }
     }
   }
 }
