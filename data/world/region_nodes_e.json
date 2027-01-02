@@ -94,5 +94,21 @@
       300.0,
       -180.0
     ]
+  },
+  {
+    "name": "LanternFens",
+    "script": "res://scripts/world/lantern_fens.gd",
+    "center": [
+      300.0,
+      -100.0
+    ]
+  },
+  {
+    "name": "Pierlight",
+    "script": "res://scripts/world/pierlight.gd",
+    "center": [
+      300.0,
+      -100.0
+    ]
   }
 ]

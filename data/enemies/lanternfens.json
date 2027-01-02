@@ -1,0 +1,35 @@
+[
+  {
+    "id": "fen_moth",
+    "kind": "flyer",
+    "name": "Fen Moth",
+    "color": "#dcdcdc",
+    "health": 8,
+    "damage": 2,
+    "speed": 4.8,
+    "drop_item": "paper_lantern",
+    "dungeon": "lantern_fens"
+  },
+  {
+    "id": "dark_eel",
+    "kind": "crawler",
+    "name": "Dark Eel",
+    "color": "#2f4f4f",
+    "health": 14,
+    "damage": 4,
+    "speed": 3.0,
+    "drop_item": "lantern_glass",
+    "dungeon": "lantern_fens"
+  },
+  {
+    "id": "lantern_crab",
+    "kind": "crawler",
+    "name": "Lantern Crab",
+    "color": "#ffa500",
+    "health": 12,
+    "damage": 3,
+    "speed": 2.6,
+    "drop_item": "pier_wood",
+    "dungeon": "lantern_fens"
+  }
+]

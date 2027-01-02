@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/dungeon_door.tscn" id="1_dd"]
 [ext_resource type="Script" path="res://scripts/world/dungeon_door.gd" id="2_dd"]
@@ -8,6 +8,8 @@
 [ext_resource type="Script" path="res://scripts/world/reedmoor.gd" id="6_rm"]
 [ext_resource type="Script" path="res://scripts/world/weeping_cliffs.gd" id="7_wc"]
 [ext_resource type="Script" path="res://scripts/world/cliffend.gd" id="8_ce"]
+[ext_resource type="Script" path="res://scripts/world/lantern_fens.gd" id="9_lf"]
+[ext_resource type="Script" path="res://scripts/world/pierlight.gd" id="10_pl"]
 
 [node name="PartRoot" type="Node3D"]
 
@@ -71,3 +73,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 300, 6, -180)
 script = ExtResource("2_dd")
 dungeon_scene = "res://scenes/dungeons/grey_stairwell_dungeon.tscn"
 door_name = "The Grey Stairwell"
+
+
+[node name="LanternFens" type="Node3D" parent="." unique_id=999961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 300, 0.5, -100)
+script = ExtResource("9_lf")
+
+[node name="Pierlight" type="Node3D" parent="." unique_id=999960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 300, 0.5, -100)
+script = ExtResource("10_pl")

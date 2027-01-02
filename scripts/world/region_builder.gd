@@ -261,3 +261,8 @@ const AMBER_MARSH_RADIUS: float = 40.0
 const WEEPING_CLIFFS_CENTER: Vector2 = Vector2(300.0, -180.0)
 const WEEPING_CLIFFS_HEIGHT: float = 6.0
 const WEEPING_CLIFFS_RADIUS: float = 40.0
+
+## Flat dark water: "The Lantern Fens".
+const LANTERN_FENS_CENTER: Vector2 = Vector2(300.0, -100.0)
+const LANTERN_FENS_HEIGHT: float = 0.5
+const LANTERN_FENS_RADIUS: float = 40.0

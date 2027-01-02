@@ -1,0 +1,168 @@
+{
+  "quests": [
+    {
+      "id": "lantern_float",
+      "title": "The Lantern That Will Not Float",
+      "stages": [
+        {
+          "journal": "Find the lantern that will not float.",
+          "objectives": [
+            {
+              "id": "find_lantern",
+              "text": "Find the lantern",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Fix the lantern so it floats.",
+          "objectives": [
+            {
+              "id": "fix",
+              "text": "Fix the lantern",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The lantern floats on the water.",
+          "objectives": [
+            {
+              "id": "done",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 30,
+        "material": "paper_lantern",
+        "amount": 2
+      }
+    },
+    {
+      "id": "lamp_keeper_ill",
+      "title": "The Lamp Keeper Who Is Ill",
+      "stages": [
+        {
+          "journal": "Find the ill lamp keeper.",
+          "objectives": [
+            {
+              "id": "find",
+              "text": "Find the keeper",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Bring medicine to the keeper.",
+          "objectives": [
+            {
+              "id": "bring",
+              "text": "Bring medicine",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The lamp keeper is well again.",
+          "objectives": [
+            {
+              "id": "done",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 35,
+        "material": "lantern_glass",
+        "amount": 2
+      }
+    },
+    {
+      "id": "boat_child_late",
+      "title": "The Boat Child Who Is Late",
+      "stages": [
+        {
+          "journal": "Find the boat child who is late.",
+          "objectives": [
+            {
+              "id": "find",
+              "text": "Find the child",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Guide the child back to the pier.",
+          "objectives": [
+            {
+              "id": "guide",
+              "text": "Guide the child back",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The boat child is home.",
+          "objectives": [
+            {
+              "id": "done",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 30,
+        "material": "pier_wood",
+        "amount": 2
+      }
+    },
+    {
+      "id": "count_lights",
+      "title": "A Count of the Lights at Midnight",
+      "stages": [
+        {
+          "journal": "Count the lights at midnight.",
+          "objectives": [
+            {
+              "id": "count",
+              "text": "Count the lights",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Record the count for the keeper.",
+          "objectives": [
+            {
+              "id": "record",
+              "text": "Record the count",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The count of the lights is complete.",
+          "objectives": [
+            {
+              "id": "done",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 40,
+        "material": "midnight_token",
+        "amount": 1
+      }
+    }
+  ]
+}
