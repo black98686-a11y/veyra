@@ -1,0 +1,79 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ashfall_reach.gd" id="7_gsnqu"]
+[ext_resource type="Script" path="res://scripts/world/thunder_steppe.gd" id="11_yyx2q"]
+[ext_resource type="Script" path="res://scripts/world/hollow_observatory.gd" id="15_jmkvn"]
+[ext_resource type="Script" path="res://scripts/world/mirrorhold.gd" id="19_0cp8s"]
+[ext_resource type="Script" path="res://scripts/world/lowfen.gd" id="23_bb8i4"]
+[ext_resource type="Script" path="res://scripts/world/sandwatch.gd" id="27_8btox"]
+[ext_resource type="PackedScene" path="res://scenes/world/dungeon_door.tscn" id="28_dsvco"]
+[ext_resource type="Script" path="res://scripts/world/dungeon_door.gd" id="29_q3eye"]
+
+[node name="PartRoot" type="Node3D"]
+
+[node name="AshfallReach" type="Node3D" parent="." unique_id=1048225825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.265625, -130)
+script = ExtResource("7_gsnqu")
+
+
+[node name="ThunderSteppe" type="Node3D" parent="." unique_id=466597937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 8, -130)
+script = ExtResource("11_yyx2q")
+
+
+[node name="HollowObservatory" type="Node3D" parent="." unique_id=743739210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 6, 130)
+script = ExtResource("15_jmkvn")
+
+
+[node name="Mirrorhold" type="Node3D" parent="." unique_id=431977671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 9, 100)
+script = ExtResource("19_0cp8s")
+
+
+[node name="Lowfen" type="Node3D" parent="." unique_id=783304582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 1.5, -180)
+script = ExtResource("23_bb8i4")
+
+
+[node name="Sandwatch" type="Node3D" parent="." unique_id=1984902591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 3, -240)
+script = ExtResource("27_8btox")
+
+
+[node name="IceboundVaultDoor" type="Area3D" parent="." unique_id=381919838 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 12, 0)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/icebound_vault.tscn"
+door_name = "The Icebound Vault"
+
+
+[node name="CrownSpireDoor" type="Area3D" parent="." unique_id=1349511996 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, -170)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/spire_beacon_puzzle.tscn"
+door_name = "The Crown Spire"
+
+
+[node name="SeaCaveDoor" type="Area3D" parent="." unique_id=1097732792 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 4.0778832, 50)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/sea_cave.tscn"
+door_name = "The Sea Cave"
+
+
+[node name="BellHollowDoor" type="Area3D" parent="." unique_id=1689721962 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 1.5, -180)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/bell_hollow.tscn"
+door_name = "The Bell Hollow"
+
+
+[node name="ShaftGateDoor" type="Area3D" parent="." unique_id=777001235 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, -150, 8, 60)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/ironshaft_deep.tscn"
+door_name = "The Ironshaft Deep"
+
+
+

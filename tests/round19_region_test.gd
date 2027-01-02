@@ -80,14 +80,23 @@ func _run() -> void:
 		topic_count = dparsed.size()
 	_check(topic_count >= 5, "marsh has >=5 dialogue topics (%d)" % topic_count)
 
-	var ifile = FileAccess.open("res://data/items.json", FileAccess.READ)
-	var itxt = ifile.get_as_text() if ifile != null else ""
-	if ifile != null:
-		ifile.close()
-	var iparsed = JSON.parse_string(itxt)
+	var _iidx_file = FileAccess.open("res://data/items/index.json", FileAccess.READ)
+	var _iidx_txt = _iidx_file.get_as_text() if _iidx_file != null else ""
+	if _iidx_file != null:
+		_iidx_file.close()
+	var _iidx_parsed = JSON.parse_string(_iidx_txt)
+	var _item_files: Array = _iidx_parsed if _iidx_parsed is Array else []
 	var items: Dictionary = {}
-	if iparsed is Dictionary and iparsed.has("items"):
-		items = iparsed["items"]
+	for _ifn in _item_files:
+		var _ifile = FileAccess.open("res://data/items/" + str(_ifn), FileAccess.READ)
+		var _itxt = _ifile.get_as_text() if _ifile != null else ""
+		if _ifile != null:
+			_ifile.close()
+		var _iparsed = JSON.parse_string(_itxt)
+		if _iparsed is Dictionary and _iparsed.has("items"):
+			var _part: Dictionary = _iparsed["items"]
+			for k in _part.keys():
+				items[k] = _part[k]
 	_check(items.has("marsh_reed"), "marsh_reed item exists")
 	_check(items.has("mist_lantern"), "mist_lantern item exists")
 

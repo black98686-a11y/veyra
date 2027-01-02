@@ -34,6 +34,7 @@ var _clock_accum: float = 0.0
 
 
 func _ready() -> void:
+	_load_world_parts()
 	beacon = get_node_or_null("Beacon") as VeyraBeacon
 	for child in get_children():
 		if child is VeyraBeacon:
@@ -49,6 +50,17 @@ func _ready() -> void:
 	else:
 		_setup_gameplay()
 
+
+func _load_world_parts() -> void:
+	for p in ["res://scenes/world/parts/part_01.tscn", "res://scenes/world/parts/part_02.tscn", "res://scenes/world/parts/part_03.tscn", "res://scenes/world/parts/part_04.tscn"]:
+		var ps = load(p)
+		if ps == null:
+			continue
+		var inst = ps.instantiate()
+		for c in inst.get_children():
+			inst.remove_child(c)
+			add_child(c)
+		inst.queue_free()
 
 func _exit_tree() -> void:
 	if DisplayServer.get_name() != "headless":

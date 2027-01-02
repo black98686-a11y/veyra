@@ -1,0 +1,72 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/drowned_market.gd" id="10_21ayd"]
+[ext_resource type="Script" path="res://scripts/world/saltwind_terraces.gd" id="14_cgeuq"]
+[ext_resource type="Script" path="res://scripts/world/blackglass_cove.gd" id="18_53qx7"]
+[ext_resource type="Script" path="res://scripts/world/sable_moor.gd" id="22_lnnat"]
+[ext_resource type="Script" path="res://scripts/world/cinder_dunes.gd" id="26_348ey"]
+[ext_resource type="PackedScene" path="res://scenes/world/dungeon_door.tscn" id="28_dsvco"]
+[ext_resource type="Script" path="res://scripts/world/dungeon_door.gd" id="29_q3eye"]
+
+[node name="PartRoot" type="Node3D"]
+
+[node name="DrownedMarket" type="Node3D" parent="." unique_id=899062860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 3, 0)
+script = ExtResource("10_21ayd")
+
+
+[node name="SaltwindTerraces" type="Node3D" parent="." unique_id=2132268634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 9, -130)
+script = ExtResource("14_cgeuq")
+
+
+[node name="BlackglassCove" type="Node3D" parent="." unique_id=523553610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 6, 130)
+script = ExtResource("18_53qx7")
+
+
+[node name="SableMoor" type="Node3D" parent="." unique_id=76200233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 1.5, -180)
+script = ExtResource("22_lnnat")
+
+
+[node name="CinderDunes" type="Node3D" parent="." unique_id=1678594921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 3, -240)
+script = ExtResource("26_348ey")
+
+
+[node name="MirrorHollowDoor" type="Area3D" parent="." unique_id=845735847 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 130)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/mirror_hollow.tscn"
+door_name = "The Mirror Hollow"
+
+
+[node name="SunkenRuinDoor" type="Area3D" parent="." unique_id=1173451596 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 5.185182, -40)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/sunken_ruin.tscn"
+door_name = "The Sunken Ruin"
+
+
+[node name="BrineKilnDoor" type="Area3D" parent="." unique_id=202893173 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 9, -130)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/brine_kiln.tscn"
+door_name = "The Brine Kiln"
+
+
+[node name="AmberDeepDoor" type="Area3D" parent="." unique_id=1007080674 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160, 8, 160)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/amber_deep.tscn"
+door_name = "The Amber Deep"
+
+
+[node name="SinkGateDoor" type="Area3D" parent="." unique_id=777001234 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, -120)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/reedwater_sink.tscn"
+door_name = "The Reedwater Sink"
+
+

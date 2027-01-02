@@ -1,0 +1,72 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/glass_fen.gd" id="8_fbmpv"]
+[ext_resource type="Script" path="res://scripts/world/sunken_crown_spire.gd" id="12_lrtfv"]
+[ext_resource type="Script" path="res://scripts/world/starfall_rise.gd" id="16_5isvj"]
+[ext_resource type="Script" path="res://scripts/world/amber_reach.gd" id="20_6rpju"]
+[ext_resource type="Script" path="res://scripts/world/hollow_choir.gd" id="24_vu5ka"]
+[ext_resource type="PackedScene" path="res://scenes/world/dungeon_door.tscn" id="28_dsvco"]
+[ext_resource type="Script" path="res://scripts/world/dungeon_door.gd" id="29_q3eye"]
+
+[node name="PartRoot" type="Node3D"]
+
+[node name="GlassFen" type="Node3D" parent="." unique_id=991463906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 130)
+script = ExtResource("8_fbmpv")
+
+
+[node name="SunkenCrownSpire" type="Node3D" parent="." unique_id=1577012760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, -170)
+script = ExtResource("12_lrtfv")
+
+
+[node name="StarfallRise" type="Node3D" parent="." unique_id=639754551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 9, 90)
+script = ExtResource("16_5isvj")
+
+
+[node name="AmberReach" type="Node3D" parent="." unique_id=1737005184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160, 8, 160)
+script = ExtResource("20_6rpju")
+
+
+[node name="HollowChoir" type="Node3D" parent="." unique_id=1951204281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 7, 40)
+script = ExtResource("24_vu5ka")
+
+
+[node name="OrreryDeepDoor" type="Area3D" parent="." unique_id=1306456377 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 9, 100)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/orrery_deep.tscn"
+door_name = "The Orrery Deep"
+
+
+[node name="TideVaultDoor" type="Area3D" parent="." unique_id=1087315201 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 3, 0)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/tide_vault.tscn"
+door_name = "The Tide Vault"
+
+
+[node name="GlassDeepDoor" type="Area3D" parent="." unique_id=1036487504 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, -170)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/glass_deep.tscn"
+door_name = "The Glass Deep"
+
+
+[node name="StarMirrorVaultDoor" type="Area3D" parent="." unique_id=1492076386 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 6, 120)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/star_mirror_vault.tscn"
+door_name = "The Star Mirror Vault"
+
+
+[node name="SilentNaveDoor" type="Area3D" parent="." unique_id=1107023321 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 7, 40)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/silent_nave.tscn"
+door_name = "The Silent Nave"
+
+

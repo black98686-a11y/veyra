@@ -1,0 +1,73 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/frostfall_shelf.gd" id="9_icc78"]
+[ext_resource type="Script" path="res://scripts/world/lantern_orchard.gd" id="13_bmtn1"]
+[ext_resource type="Script" path="res://scripts/world/blackglass_coast.gd" id="17_7h6hf"]
+[ext_resource type="Script" path="res://scripts/world/amberhollow.gd" id="21_ekweq"]
+[ext_resource type="Script" path="res://scripts/world/choirhold.gd" id="25_ccwdh"]
+[ext_resource type="PackedScene" path="res://scenes/world/dungeon_door.tscn" id="28_dsvco"]
+[ext_resource type="Script" path="res://scripts/world/dungeon_door.gd" id="29_q3eye"]
+
+[node name="PartRoot" type="Node3D"]
+
+[node name="FrostfallShelf" type="Node3D" parent="." unique_id=1928081976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 12, 0)
+script = ExtResource("9_icc78")
+
+
+[node name="LanternOrchard" type="Node3D" parent="." unique_id=351407659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 6, -130)
+script = ExtResource("13_bmtn1")
+
+
+[node name="BlackglassCoast" type="Node3D" parent="." unique_id=1981901010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 6, 130)
+script = ExtResource("17_7h6hf")
+
+
+[node name="Amberhollow" type="Node3D" parent="." unique_id=815021994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160, 8, 160)
+script = ExtResource("21_ekweq")
+
+
+[node name="Choirhold" type="Node3D" parent="." unique_id=715849289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 7, 40)
+script = ExtResource("25_ccwdh")
+
+
+[node name="EmberVaultDoor" type="Area3D" parent="." unique_id=41212746 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.265625, -130)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/ember_vault.tscn"
+door_name = "The Ember Vault"
+
+
+[node name="StormCathedralDoor" type="Area3D" parent="." unique_id=346767700 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 8, -130)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/storm_cathedral.tscn"
+door_name = "The Storm Cathedral"
+
+
+[node name="OrchardVaultDoor" type="Area3D" parent="." unique_id=1331934647 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 6, -130)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/orchard_vault.tscn"
+door_name = "The Orchard Vault"
+
+
+[node name="BlackglassDeepDoor" type="Area3D" parent="." unique_id=1277854571 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 6, 130)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/blackglass_deep.tscn"
+door_name = "The Black Glass Deep"
+
+
+[node name="KilnGateDoor" type="Area3D" parent="." unique_id=525832498 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 3, -240)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/glass_kiln.tscn"
+door_name = "The Glass Kiln"
+
+
+
