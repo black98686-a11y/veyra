@@ -201,3 +201,8 @@ const JADE_THICKET_RADIUS: float = 40.0
 const FALLEN_CITY_CENTER: Vector2 = Vector2(-460.0, 40.0)
 const FALLEN_CITY_HEIGHT: float = 4.0
 const FALLEN_CITY_RADIUS: float = 40.0
+
+## Shallow black water fen: "The Glass Fen".
+const GLASS_FEN_CENTER: Vector2 = Vector2(520.0, -300.0)
+const GLASS_FEN_HEIGHT: float = 1.0
+const GLASS_FEN_RADIUS: float = 40.0

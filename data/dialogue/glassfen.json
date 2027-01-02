@@ -1,0 +1,72 @@
+{
+  "reed_cutter_moti": {
+    "nodes": {
+      "start": {
+        "speaker": "Reed Cutter Moti",
+        "text": "Cut reeds where the water is shallow.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "boat_girl_shirin": {
+    "nodes": {
+      "start": {
+        "speaker": "Boat Girl Shirin",
+        "text": "The boat knows the safe channels.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "net_mender_anwar": {
+    "nodes": {
+      "start": {
+        "speaker": "Net Mender Anwar",
+        "text": "A torn net lets the fish go.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "frog_singer_tutul": {
+    "nodes": {
+      "start": {
+        "speaker": "Frog Singer Tutul",
+        "text": "The frogs sing when the mist lifts.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "elder_shamsu": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Shamsu",
+        "text": "The fen keeps its secrets in the mist.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

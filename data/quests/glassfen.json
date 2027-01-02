@@ -1,0 +1,160 @@
+{
+  "quests": [
+    {
+      "id": "side_reed_cut",
+      "title": "Reed Cut",
+      "stages": [
+        {
+          "journal": "Walk the reed paths.",
+          "objectives": [
+            {
+              "id": "walk",
+              "text": "Walk paths",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Cut a reed bundle.",
+          "objectives": [
+            {
+              "id": "cut",
+              "text": "Cut reeds",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Reed Cutter Moti.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 45
+      }
+    },
+    {
+      "id": "side_boat_run",
+      "title": "Boat Run",
+      "stages": [
+        {
+          "journal": "Find the safe channel.",
+          "objectives": [
+            {
+              "id": "find",
+              "text": "Find channel",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Row to the far bank.",
+          "objectives": [
+            {
+              "id": "row",
+              "text": "Row",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Boat Girl Shirin.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "side_net_mend",
+      "title": "Net Mend",
+      "stages": [
+        {
+          "journal": "Check the torn net.",
+          "objectives": [
+            {
+              "id": "check",
+              "text": "Check net",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mend the net.",
+          "objectives": [
+            {
+              "id": "mend",
+              "text": "Mend",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Net Mender Anwar.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "side_frog_song",
+      "title": "Frog Song",
+      "stages": [
+        {
+          "journal": "Listen to the frogs.",
+          "objectives": [
+            {
+              "id": "listen",
+              "text": "Listen",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Mark the safe reeds.",
+          "objectives": [
+            {
+              "id": "mark",
+              "text": "Mark reeds",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Report to Frog Singer Tutul.",
+          "objectives": [
+            {
+              "id": "report",
+              "text": "Report",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 55
+      }
+    }
+  ]
+}

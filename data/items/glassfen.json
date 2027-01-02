@@ -1,0 +1,18 @@
+{
+  "items": {
+    "reed_bundle": {
+      "name": "Reed Bundle",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A bundle of reeds from the Glass Fen."
+    },
+    "fen_glass": {
+      "name": "Fen Glass",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A shard of glassy fen ice."
+    }
+  }
+}

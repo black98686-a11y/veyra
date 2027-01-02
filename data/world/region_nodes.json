@@ -310,5 +310,21 @@
       -460.0,
       40.0
     ]
+  },
+  {
+    "name": "GlassFen2",
+    "script": "res://scripts/world/glass_fen.gd",
+    "center": [
+      520.0,
+      -300.0
+    ]
+  },
+  {
+    "name": "Reedhold",
+    "script": "res://scripts/world/reedhold.gd",
+    "center": [
+      520.0,
+      -300.0
+    ]
   }
 ]

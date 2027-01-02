@@ -1,7 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/dungeon_door.tscn" id="28_dsvco"]
 [ext_resource type="Script" path="res://scripts/world/dungeon_door.gd" id="29_q3eye"]
+[ext_resource type="Script" path="res://scripts/world/glass_fen.gd" id="3_gf"]
+[ext_resource type="Script" path="res://scripts/world/reedhold.gd" id="4_rh"]
 
 [ext_resource type="Script" path="res://scripts/world/fallen_city.gd" id="1_fc"]
 [ext_resource type="Script" path="res://scripts/world/stone_rest.gd" id="2_sr"]
@@ -22,3 +24,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, -460, 8, 40)
 script = ExtResource("29_q3eye")
 dungeon_scene = "res://scenes/dungeons/drowned_crypt.tscn"
 door_name = "The Drowned Crypt"
+
+
+[node name="GlassFen2" type="Node3D" parent="." unique_id=999995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 520, 1, -300)
+script = ExtResource("3_gf")
+
+[node name="Reedhold" type="Node3D" parent="." unique_id=999994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 520, 1, -300)
+script = ExtResource("4_rh")

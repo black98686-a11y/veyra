@@ -1,11 +1,11 @@
 extends Node3D
-## The Glass Fen: a mirror marsh south of the shore.
+## The Glass Fen: shallow black water and green islands.
 
-const REGION_NAME: String = "Glass Fen"
+const REGION_NAME: String = "The Glass Fen"
 
 var region_name: String = REGION_NAME
 var is_unlocked: bool = false
-var safe_path: Array[Vector2] = WorldLayout.GLASSFEN_PATH.duplicate()
+var safe_path: Array[Vector2] = []
 
 signal region_entered
 signal region_unlocked
@@ -13,6 +13,14 @@ signal region_unlocked
 func _ready() -> void:
 	add_to_group("regions")
 	add_to_group("glass_fen")
+	_build_fast_travel_point()
+
+func _build_fast_travel_point() -> void:
+	var ftp := Node3D.new()
+	ftp.name = "FastTravelPoint"
+	ftp.add_to_group("fast_travel_points")
+	ftp.set_meta("unlocked", false)
+	add_child(ftp)
 
 func unlock() -> void:
 	if is_unlocked:
@@ -23,3 +31,9 @@ func unlock() -> void:
 func enter() -> void:
 	region_entered.emit()
 	unlock()
+	unlock_fast_travel()
+
+func unlock_fast_travel() -> void:
+	for c in get_children():
+		if c.is_in_group("fast_travel_points"):
+			c.set_meta("unlocked", true)
