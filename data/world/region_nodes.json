@@ -1,0 +1,282 @@
+[
+  {
+    "name": "AshfallReach",
+    "script": "res://scripts/world/ashfall_reach.gd",
+    "center": [
+      0.0,
+      -130.0
+    ]
+  },
+  {
+    "name": "Cinderhold",
+    "script": "res://scripts/world/cinderhold.gd",
+    "center": [
+      0.0,
+      -120.0
+    ]
+  },
+  {
+    "name": "GlassFen",
+    "script": "res://scripts/world/glass_fen.gd",
+    "center": [
+      0.0,
+      130.0
+    ]
+  },
+  {
+    "name": "Reedwater",
+    "script": "res://scripts/world/reedwater.gd",
+    "center": [
+      0.0,
+      120.0
+    ]
+  },
+  {
+    "name": "FrostfallShelf",
+    "script": "res://scripts/world/frostfall_shelf.gd",
+    "center": [
+      130.0,
+      0.0
+    ]
+  },
+  {
+    "name": "Hearthstone",
+    "script": "res://scripts/world/hearthstone.gd",
+    "center": [
+      120.0,
+      0.0
+    ]
+  },
+  {
+    "name": "DrownedMarket",
+    "script": "res://scripts/world/drowned_market.gd",
+    "center": [
+      -130.0,
+      0.0
+    ]
+  },
+  {
+    "name": "Saltgate",
+    "script": "res://scripts/world/saltgate.gd",
+    "center": [
+      -120.0,
+      0.0
+    ]
+  },
+  {
+    "name": "ThunderSteppe",
+    "script": "res://scripts/world/thunder_steppe.gd",
+    "center": [
+      -130.0,
+      -130.0
+    ]
+  },
+  {
+    "name": "WindcallCamp",
+    "script": "res://scripts/world/windcall_camp.gd",
+    "center": [
+      -120.0,
+      -120.0
+    ]
+  },
+  {
+    "name": "SunkenCrownSpire",
+    "script": "res://scripts/world/sunken_crown_spire.gd",
+    "center": [
+      0.0,
+      -170.0
+    ]
+  },
+  {
+    "name": "LanternRest",
+    "script": "res://scripts/world/lantern_rest.gd",
+    "center": [
+      0.0,
+      -170.0
+    ]
+  },
+  {
+    "name": "LanternOrchard",
+    "script": "res://scripts/world/lantern_orchard.gd",
+    "center": [
+      130.0,
+      -130.0
+    ]
+  },
+  {
+    "name": "Fruitmere",
+    "script": "res://scripts/world/fruitmere.gd",
+    "center": [
+      120.0,
+      -120.0
+    ]
+  },
+  {
+    "name": "SaltwindTerraces",
+    "script": "res://scripts/world/saltwind_terraces.gd",
+    "center": [
+      200.0,
+      -130.0
+    ]
+  },
+  {
+    "name": "Brinewatch",
+    "script": "res://scripts/world/brinewatch.gd",
+    "center": [
+      190.0,
+      -120.0
+    ]
+  },
+  {
+    "name": "HollowObservatory",
+    "script": "res://scripts/world/hollow_observatory.gd",
+    "center": [
+      200.0,
+      130.0
+    ]
+  },
+  {
+    "name": "Starfall",
+    "script": "res://scripts/world/starfall.gd",
+    "center": [
+      190.0,
+      120.0
+    ]
+  },
+  {
+    "name": "StarfallRise",
+    "script": "res://scripts/world/starfall_rise.gd",
+    "center": [
+      -100.0,
+      90.0
+    ]
+  },
+  {
+    "name": "BlackglassCoast",
+    "script": "res://scripts/world/blackglass_coast.gd",
+    "center": [
+      170.0,
+      130.0
+    ]
+  },
+  {
+    "name": "BlackglassCove",
+    "script": "res://scripts/world/blackglass_cove.gd",
+    "center": [
+      170.0,
+      130.0
+    ]
+  },
+  {
+    "name": "Mirrorhold",
+    "script": "res://scripts/world/mirrorhold.gd",
+    "center": [
+      -90.0,
+      100.0
+    ]
+  },
+  {
+    "name": "WhisperMarsh",
+    "script": "res://scripts/world/whisper_marsh.gd",
+    "center": [
+      90.0,
+      -120.0
+    ]
+  },
+  {
+    "name": "IronSteps",
+    "script": "res://scripts/world/iron_steps.gd",
+    "center": [
+      -150.0,
+      60.0
+    ]
+  },
+  {
+    "name": "Anvilrest",
+    "script": "res://scripts/world/anvilrest.gd",
+    "center": [
+      -150.0,
+      60.0
+    ]
+  },
+  {
+    "name": "AshGarden",
+    "script": "res://scripts/world/ash_garden.gd",
+    "center": [
+      -200.0,
+      200.0
+    ]
+  },
+  {
+    "name": "Emberwell",
+    "script": "res://scripts/world/emberwell.gd",
+    "center": [
+      -200.0,
+      200.0
+    ]
+  },
+  {
+    "name": "HollowReef",
+    "script": "res://scripts/world/hollow_reef.gd",
+    "center": [
+      250.0,
+      -60.0
+    ]
+  },
+  {
+    "name": "Tidemark",
+    "script": "res://scripts/world/tidemark.gd",
+    "center": [
+      250.0,
+      -60.0
+    ]
+  },
+  {
+    "name": "RussetWood",
+    "script": "res://scripts/world/russet_wood.gd",
+    "center": [
+      320.0,
+      120.0
+    ]
+  },
+  {
+    "name": "Fallhollow",
+    "script": "res://scripts/world/fallhollow.gd",
+    "center": [
+      320.0,
+      120.0
+    ]
+  },
+  {
+    "name": "WhiteScarp",
+    "script": "res://scripts/world/white_scarp.gd",
+    "center": [
+      -320.0,
+      -140.0
+    ]
+  },
+  {
+    "name": "Snowgate",
+    "script": "res://scripts/world/snowgate.gd",
+    "center": [
+      -320.0,
+      -140.0
+    ]
+  },
+  {
+    "name": "SaltWaste",
+    "script": "res://scripts/world/salt_waste.gd",
+    "center": [
+      40.0,
+      260.0
+    ]
+  },
+  {
+    "name": "Saltmere",
+    "script": "res://scripts/world/saltmere.gd",
+    "center": [
+      40.0,
+      260.0
+    ]
+  }
+]

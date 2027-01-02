@@ -55,6 +55,13 @@
       "stack": 1,
       "icon": "",
       "description": "Heart of ice dropped by Ice Warden Sigrun."
+    },
+    "brine_crown": {
+      "name": "Brine Crown",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Crown of brine dropped by Salt Sovereign Asha."
     }
   }
 }

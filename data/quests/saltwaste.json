@@ -155,6 +155,45 @@
       "reward": {
         "coins": 55
       }
+    },
+    {
+      "id": "dungeon_salt_sovereign",
+      "title": "The Salt Sovereign",
+      "stages": [
+        {
+          "journal": "Enter Brine Vault.",
+          "objectives": [
+            {
+              "id": "enter",
+              "text": "Enter",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Defeat Salt Sovereign Asha.",
+          "objectives": [
+            {
+              "id": "defeat",
+              "text": "Defeat",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Claim the brine crown.",
+          "objectives": [
+            {
+              "id": "claim",
+              "text": "Claim",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "material": "relic"
+      }
     }
   ]
 }

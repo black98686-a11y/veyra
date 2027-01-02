@@ -239,30 +239,3 @@ static func biome_at(x: float, z: float) -> int:
 	return 3
 
 
-## Height modifier per biome.
-static func biome_height_mod(biome: int) -> float:
-	match biome:
-		0: return 0.0
-		1: return 1.2
-		2: return 3.5
-		3: return -0.5
-		4: return -2.0
-		5: return 4.0
-		6: return -0.5
-		7: return 2.0
-		8: return -1.0
-		9: return 1.0
-		10: return 2.0
-		11: return 1.5
-		12: return 1.8
-		13: return 1.5
-		14: return 1.0
-		15: return 1.0
-		16: return -0.5
-		17: return 1.2
-		18: return 0.5
-		19: return -0.5
-		20: return 1.5
-		21: return 1.2
-		22: return 0.8
-		_: return 0.0

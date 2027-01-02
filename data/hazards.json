@@ -224,5 +224,14 @@
     "warning_time": 0.5,
     "active_time": 1.0,
     "blind_time": 0.0
+  },
+  {
+    "dungeon": "brine_vault",
+    "kind": "brine",
+    "damage": 2.0,
+    "cooldown": 1.5,
+    "warning_time": 0.5,
+    "active_time": 2.0,
+    "burn_time": 3.0
   }
 ]

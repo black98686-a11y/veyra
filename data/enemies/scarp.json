@@ -20,5 +20,27 @@
     "speed": 4.2,
     "drop_item": "ice_shard",
     "dungeon": "glaze_hollow"
+  },
+  {
+    "id": "salt_crawler",
+    "kind": "crawler",
+    "name": "Salt Crawler",
+    "color": "#f5f5f5",
+    "health": 12,
+    "damage": 3,
+    "speed": 3.4,
+    "drop_item": "salt_brick",
+    "dungeon": "brine_vault"
+  },
+  {
+    "id": "brine_wasp",
+    "kind": "wisp",
+    "name": "Brine Wasp",
+    "color": "#fff9c4",
+    "health": 8,
+    "damage": 2,
+    "speed": 4.4,
+    "drop_item": "brine_flask",
+    "dungeon": "brine_vault"
   }
 ]
