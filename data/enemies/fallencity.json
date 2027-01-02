@@ -1,0 +1,24 @@
+[
+  {
+    "id": "dust_hound",
+    "kind": "crawler",
+    "name": "Dust Hound",
+    "color": "#9e9e9e",
+    "health": 13,
+    "damage": 3,
+    "speed": 3.2,
+    "drop_item": "carved_stone",
+    "dungeon": "drowned_crypt"
+  },
+  {
+    "id": "crypt_moth",
+    "kind": "wisp",
+    "name": "Crypt Moth",
+    "color": "#bdbdbd",
+    "health": 8,
+    "damage": 2,
+    "speed": 4.1,
+    "drop_item": "old_coin",
+    "dungeon": "drowned_crypt"
+  }
+]

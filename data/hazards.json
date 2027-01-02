@@ -242,5 +242,14 @@
     "warning_time": 0.5,
     "active_time": 2.0,
     "burn_time": 2.0
+  },
+  {
+    "dungeon": "drowned_crypt",
+    "kind": "crumbling",
+    "damage": 2.0,
+    "cooldown": 2.0,
+    "warning_time": 0.5,
+    "active_time": 2.0,
+    "burn_time": 2.0
   }
 ]

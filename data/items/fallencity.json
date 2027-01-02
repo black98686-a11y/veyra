@@ -13,6 +13,13 @@
       "stack": 99,
       "icon": "",
       "description": "An old coin found in the ruins."
+    },
+    "stone_seal": {
+      "name": "Stone Seal",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Seal dropped by Crypt Keeper Nabil."
     }
   }
 }
