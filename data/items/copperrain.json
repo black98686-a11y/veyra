@@ -27,6 +27,13 @@
       "stack": 1,
       "icon": "",
       "description": "A token for the copper ford ferry."
+    },
+    "copper_seed": {
+      "name": "Copper Seed",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Seed dropped by Hollow Keeper Rafiq."
     }
   }
 }

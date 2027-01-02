@@ -10,3 +10,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 330, 8, -260)
 script = ExtResource("2_dd")
 dungeon_scene = "res://scenes/dungeons/mirror_well_dungeon.tscn"
 door_name = "The Mirror Well"
+
+
+[node name="HollowGateDoor" type="Area3D" parent="." unique_id=999971 instance=ExtResource("1_dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 380, 8, -200)
+script = ExtResource("2_dd")
+dungeon_scene = "res://scenes/dungeons/copper_hollow_dungeon.tscn"
+door_name = "The Copper Hollow"

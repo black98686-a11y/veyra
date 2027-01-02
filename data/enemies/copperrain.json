@@ -31,5 +31,27 @@
     "speed": 2.5,
     "drop_item": "copper_stone",
     "dungeon": "copper_rain_forest"
+  },
+  {
+    "id": "steam_mite",
+    "kind": "wisp",
+    "name": "Steam Mite",
+    "color": "#b0c4de",
+    "health": 12,
+    "damage": 3,
+    "speed": 3.5,
+    "drop_item": "copper_leaf",
+    "dungeon": "copper_hollow_dungeon"
+  },
+  {
+    "id": "root_crawler",
+    "kind": "crawler",
+    "name": "Root Crawler",
+    "color": "#556b2f",
+    "health": 16,
+    "damage": 4,
+    "speed": 2.8,
+    "drop_item": "copper_stone",
+    "dungeon": "copper_hollow_dungeon"
   }
 ]
