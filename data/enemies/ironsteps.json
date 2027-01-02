@@ -1,0 +1,46 @@
+[
+  {
+    "id": "dune_glass_hound",
+    "kind": "crawler",
+    "name": "Dune Glass Hound",
+    "color": "#d9c27a",
+    "health": 10,
+    "damage": 2,
+    "speed": 5.5,
+    "drop_item": "dune_glass",
+    "dungeon": "glass_kiln"
+  },
+  {
+    "id": "kiln_ember_wisp",
+    "kind": "wisp",
+    "name": "Kiln Ember Wisp",
+    "color": "#ff7a3d",
+    "health": 16,
+    "damage": 3,
+    "speed": 2.2,
+    "drop_item": "dry_reed",
+    "dungeon": "glass_kiln"
+  },
+  {
+    "id": "shaft_mole",
+    "kind": "crawler",
+    "name": "Shaft Mole",
+    "color": "#7a6a5a",
+    "health": 16,
+    "damage": 3,
+    "speed": 2.0,
+    "drop_item": "iron_scale",
+    "dungeon": "ironshaft_deep"
+  },
+  {
+    "id": "rail_hound",
+    "kind": "wisp",
+    "name": "Rail Hound",
+    "color": "#8a5a3a",
+    "health": 14,
+    "damage": 4,
+    "speed": 3.5,
+    "drop_item": "lift_token",
+    "dungeon": "ironshaft_deep"
+  }
+]

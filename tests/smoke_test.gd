@@ -197,7 +197,24 @@ func _run() -> void:
 	var anim_check_packed := load("res://tests/anim_check.tscn") as PackedScene
 	_check(anim_check_packed != null, "anim check scene loads")
 
-	# --- Summary ---
+	# --- Enemy data split ---
+	var _eidx_file = FileAccess.open("res://data/enemies/index.json", FileAccess.READ)
+	var _eidx_txt = _eidx_file.get_as_text() if _eidx_file != null else ""
+	if _eidx_file != null:
+		_eidx_file.close()
+	var _eidx_parsed = JSON.parse_string(_eidx_txt)
+	var _enemy_files: Array = _eidx_parsed if _eidx_parsed is Array else []
+	var _enemy_count := 0
+	for _ef in _enemy_files:
+		var _efile = FileAccess.open("res://data/enemies/" + str(_ef), FileAccess.READ)
+		var _etxt = _efile.get_as_text() if _efile != null else ""
+		if _efile != null:
+			_efile.close()
+		var _eparsed = JSON.parse_string(_etxt)
+		if _eparsed is Array:
+			_enemy_count += _eparsed.size()
+	_check(_enemy_count == 56, "enemy count after split is 56 (got %d)" % _enemy_count)
+
 	print("=== %d passed, %d failed ===" % [_passes, _failures])
 	if _failures > 0:
 		get_tree().quit(1)

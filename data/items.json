@@ -279,6 +279,24 @@
       "stack": 99,
       "icon": "",
       "description": "A token that calls the mine lift."
+    },
+    "ash_bloom": {
+      "name": "Ash Bloom",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A bright bloom from the Ash Garden."
+    },
+    "seed_pouch": {
+      "name": "Seed Pouch",
+      "type": "equipment",
+      "slot": "pouch",
+      "stack": 1,
+      "icon": "",
+      "description": "A pouch of fast-growing seeds.",
+      "stats": {
+        "growth": 1.0
+      }
     }
   }
 }

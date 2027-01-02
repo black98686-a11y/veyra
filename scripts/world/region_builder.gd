@@ -165,3 +165,8 @@ const IRON_STEPS_CENTER: Vector2 = Vector2(-150.0, 60.0)
 const IRON_STEPS_HEIGHT: float = 8.0
 const IRON_STEPS_RADIUS: float = 40.0
 
+
+## Warm terraced beds: "The Ash Garden".
+const ASH_GARDEN_CENTER: Vector2 = Vector2(-200.0, 200.0)
+const ASH_GARDEN_HEIGHT: float = 6.0
+const ASH_GARDEN_RADIUS: float = 40.0

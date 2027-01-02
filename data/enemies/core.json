@@ -1,0 +1,233 @@
+[
+  {
+    "id": "brute",
+    "kind": "brute",
+    "name": "Brute",
+    "color": "#666666",
+    "health": 30,
+    "damage": 4,
+    "speed": 1.5,
+    "drop_item": "starfall_glass",
+    "dungeon": "any"
+  },
+  {
+    "id": "wisp",
+    "kind": "wisp",
+    "name": "Wisp",
+    "color": "#3366cc",
+    "health": 14,
+    "damage": 2,
+    "speed": 2.0,
+    "drop_item": "starfall_glass",
+    "dungeon": "any"
+  },
+  {
+    "id": "crawler",
+    "kind": "crawler",
+    "name": "Crawler",
+    "color": "#cc3333",
+    "health": 8,
+    "damage": 1,
+    "speed": 6.0,
+    "drop_item": "starfall_glass",
+    "dungeon": "any"
+  },
+  {
+    "id": "ember_vault_crawler",
+    "kind": "crawler",
+    "name": "Fire Crawler",
+    "color": "#ff4422",
+    "health": 8,
+    "damage": 1,
+    "speed": 6.0,
+    "drop_item": "starfall_glass",
+    "dungeon": "ember_vault"
+  },
+  {
+    "id": "ember_vault_wisp",
+    "kind": "wisp",
+    "name": "Fire Wisp",
+    "color": "#ff8844",
+    "health": 14,
+    "damage": 2,
+    "speed": 2.0,
+    "drop_item": "starfall_glass",
+    "dungeon": "ember_vault"
+  },
+  {
+    "id": "ember_vault_brute",
+    "kind": "brute",
+    "name": "Fire Brute",
+    "color": "#cc2200",
+    "health": 30,
+    "damage": 4,
+    "speed": 1.5,
+    "drop_item": "starfall_glass",
+    "dungeon": "ember_vault"
+  },
+  {
+    "id": "icebound_vault_crawler",
+    "kind": "crawler",
+    "name": "Cold Crawler",
+    "color": "#88ccff",
+    "health": 8,
+    "damage": 1,
+    "speed": 6.0,
+    "drop_item": "starfall_glass",
+    "dungeon": "icebound_vault"
+  },
+  {
+    "id": "icebound_vault_wisp",
+    "kind": "wisp",
+    "name": "Cold Wisp",
+    "color": "#aaddff",
+    "health": 14,
+    "damage": 2,
+    "speed": 2.0,
+    "drop_item": "starfall_glass",
+    "dungeon": "icebound_vault"
+  },
+  {
+    "id": "icebound_vault_brute",
+    "kind": "brute",
+    "name": "Cold Brute",
+    "color": "#4488cc",
+    "health": 30,
+    "damage": 4,
+    "speed": 1.5,
+    "drop_item": "starfall_glass",
+    "dungeon": "icebound_vault"
+  },
+  {
+    "id": "glass_deep_crawler",
+    "kind": "crawler",
+    "name": "Glass Crawler",
+    "color": "#44ddcc",
+    "health": 8,
+    "damage": 1,
+    "speed": 6.0,
+    "drop_item": "starfall_glass",
+    "dungeon": "glass_deep"
+  },
+  {
+    "id": "glass_deep_wisp",
+    "kind": "wisp",
+    "name": "Glass Wisp",
+    "color": "#88ffee",
+    "health": 14,
+    "damage": 2,
+    "speed": 2.0,
+    "drop_item": "starfall_glass",
+    "dungeon": "glass_deep"
+  },
+  {
+    "id": "glass_deep_brute",
+    "kind": "brute",
+    "name": "Glass Brute",
+    "color": "#22aa99",
+    "health": 30,
+    "damage": 4,
+    "speed": 1.5,
+    "drop_item": "starfall_glass",
+    "dungeon": "glass_deep"
+  },
+  {
+    "id": "brine_kiln_crawler",
+    "kind": "crawler",
+    "name": "Brine Crawler",
+    "color": "#44aa44",
+    "health": 8,
+    "damage": 1,
+    "speed": 6.0,
+    "drop_item": "starfall_glass",
+    "dungeon": "brine_kiln"
+  },
+  {
+    "id": "brine_kiln_wisp",
+    "kind": "wisp",
+    "name": "Brine Wisp",
+    "color": "#88cc66",
+    "health": 14,
+    "damage": 2,
+    "speed": 2.0,
+    "drop_item": "starfall_glass",
+    "dungeon": "brine_kiln"
+  },
+  {
+    "id": "brine_kiln_brute",
+    "kind": "brute",
+    "name": "Brine Brute",
+    "color": "#226622",
+    "health": 30,
+    "damage": 4,
+    "speed": 1.5,
+    "drop_item": "starfall_glass",
+    "dungeon": "brine_kiln"
+  },
+  {
+    "id": "mirror_hollow_crawler",
+    "kind": "crawler",
+    "name": "Mirror Crawler",
+    "color": "#cccccc",
+    "health": 8,
+    "damage": 1,
+    "speed": 6.0,
+    "drop_item": "starfall_glass",
+    "dungeon": "mirror_hollow"
+  },
+  {
+    "id": "mirror_hollow_wisp",
+    "kind": "wisp",
+    "name": "Mirror Wisp",
+    "color": "#eeeeee",
+    "health": 14,
+    "damage": 2,
+    "speed": 2.0,
+    "drop_item": "starfall_glass",
+    "dungeon": "mirror_hollow"
+  },
+  {
+    "id": "mirror_hollow_brute",
+    "kind": "brute",
+    "name": "Mirror Brute",
+    "color": "#888888",
+    "health": 30,
+    "damage": 4,
+    "speed": 1.5,
+    "drop_item": "starfall_glass",
+    "dungeon": "mirror_hollow"
+  },
+  {
+    "id": "orchard_vault_crawler",
+    "kind": "crawler",
+    "name": "Orchard Crawler",
+    "color": "#886633",
+    "health": 8,
+    "damage": 1,
+    "speed": 6.0,
+    "drop_item": "starfall_glass",
+    "dungeon": "orchard_vault"
+  },
+  {
+    "id": "orchard_vault_wisp",
+    "kind": "wisp",
+    "name": "Orchard Wisp",
+    "color": "#aa8844",
+    "health": 14,
+    "damage": 2,
+    "speed": 2.0,
+    "drop_item": "starfall_glass",
+    "dungeon": "orchard_vault"
+  },
+  {
+    "id": "orchard_vault_brute",
+    "kind": "brute",
+    "name": "Orchard Brute",
+    "color": "#554422",
+    "health": 30,
+    "damage": 4,
+    "speed": 1.5,
+    "drop_item": "starfall_glass",
+    "dungeon": "orchard_vault"
+  }
+]

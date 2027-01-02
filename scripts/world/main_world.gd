@@ -246,6 +246,8 @@ func _ensure_region_nodes() -> void:
 		{"name": "WhisperMarsh", "script": "res://scripts/world/whisper_marsh.gd", "center": WorldLayout.WHISPER_MARSH_CENTER},
 		{"name": "IronSteps", "script": "res://scripts/world/iron_steps.gd", "center": WorldLayout.IRON_STEPS_CENTER},
 		{"name": "Anvilrest", "script": "res://scripts/world/anvilrest.gd", "center": WorldLayout.IRON_STEPS_CENTER},
+		{"name": "AshGarden", "script": "res://scripts/world/ash_garden.gd", "center": WorldLayout.ASH_GARDEN_CENTER},
+		{"name": "Emberwell", "script": "res://scripts/world/emberwell.gd", "center": WorldLayout.ASH_GARDEN_CENTER},
 	]
 	for spec in specs:
 		if get_node_or_null(spec["name"]) != null:

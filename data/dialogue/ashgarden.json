@@ -1,0 +1,47 @@
+{
+  "bed_tender_osun": {
+    "nodes": {
+      "start": {
+        "speaker": "Bed Tender Osun",
+        "text": "Warm soil and steady hands. The beds reward patience.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  },
+  "ash_gardener_lila": {
+    "nodes": {
+      "start": {
+        "speaker": "Ash Gardener Lila",
+        "text": "Black dust feeds the bright blooms. Do not waste it.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  },
+  "seed_keeper_fatima": {
+    "nodes": {
+      "start": {
+        "speaker": "Seed Keeper Fatima",
+        "text": "Every seed remembers the smoke. Keep them dry.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  },
+  "water_carrier_reza": {
+    "nodes": {
+      "start": {
+        "speaker": "Water Carrier Reza",
+        "text": "The trough never empties if you carry your share.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  },
+  "elder_tanvir": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Tanvir",
+        "text": "The garden was here before us. We only tend it.",
+        "choices": [{"text": "Farewell.", "next": null}]
+      }
+    }
+  }
+}

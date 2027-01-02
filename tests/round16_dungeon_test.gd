@@ -77,11 +77,21 @@ func _run() -> void:
 		b.free()
 
 	# Enemies: 2 new entries in enemies.json
-	var f = FileAccess.open("res://data/enemies.json", FileAccess.READ)
-	var txt = f.get_as_text() if f != null else ""
-	if f != null:
-		f.close()
-	var parsed = JSON.parse_string(txt)
+	var _idx_file = FileAccess.open("res://data/enemies/index.json", FileAccess.READ)
+	var _idx_txt = _idx_file.get_as_text() if _idx_file != null else ""
+	if _idx_file != null:
+		_idx_file.close()
+	var _idx_parsed = JSON.parse_string(_idx_txt)
+	var _enemy_files: Array = _idx_parsed if _idx_parsed is Array else []
+	var parsed: Array = []
+	for _ef in _enemy_files:
+		var _efile = FileAccess.open("res://data/enemies/" + str(_ef), FileAccess.READ)
+		var _etxt = _efile.get_as_text() if _efile != null else ""
+		if _efile != null:
+			_efile.close()
+		var _eparsed = JSON.parse_string(_etxt)
+		if _eparsed is Array:
+			parsed.append_array(_eparsed)
 	var bh_entries: Array = []
 	if parsed is Array:
 		for row in parsed:
