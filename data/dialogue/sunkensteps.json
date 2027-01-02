@@ -1,0 +1,72 @@
+{
+  "trench_guide_kael": {
+    "nodes": {
+      "start": {
+        "speaker": "Trench Guide Kael",
+        "text": "The steps go down into dark water.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "jelly_keeper_noor": {
+    "nodes": {
+      "start": {
+        "speaker": "Jelly Keeper Noor",
+        "text": "The jellyfish light the way.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "innkeeper_hira": {
+    "nodes": {
+      "start": {
+        "speaker": "Innkeeper Hira",
+        "text": "Rest here before you dive.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "shopkeeper_bari": {
+    "nodes": {
+      "start": {
+        "speaker": "Shopkeeper Bari",
+        "text": "Pearls and stones for sale.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  },
+  "elder_dina": {
+    "nodes": {
+      "start": {
+        "speaker": "Elder Dina",
+        "text": "The trench keeps its secrets.",
+        "choices": [
+          {
+            "text": "Farewell.",
+            "next": null
+          }
+        ]
+      }
+    }
+  }
+}

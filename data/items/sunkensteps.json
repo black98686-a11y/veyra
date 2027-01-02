@@ -1,0 +1,18 @@
+{
+  "items": {
+    "jelly_pearl": {
+      "name": "Jelly Pearl",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A glowing pearl from a jellyfish."
+    },
+    "trench_stone": {
+      "name": "Trench Stone",
+      "type": "material",
+      "stack": 99,
+      "icon": "",
+      "description": "A dark stone from the trench floor."
+    }
+  }
+}

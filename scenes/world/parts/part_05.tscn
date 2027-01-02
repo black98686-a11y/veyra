@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/dungeon_door.tscn" id="28_dsvco"]
 [ext_resource type="Script" path="res://scripts/world/dungeon_door.gd" id="29_q3eye"]
@@ -10,6 +10,8 @@
 [ext_resource type="Script" path="res://scripts/world/venthollow.gd" id="8_vh"]
 [ext_resource type="Script" path="res://scripts/world/spore_wood.gd" id="9_sw"]
 [ext_resource type="Script" path="res://scripts/world/sporefall.gd" id="10_sf"]
+[ext_resource type="Script" path="res://scripts/world/sunken_steps.gd" id="9_ss"]
+[ext_resource type="Script" path="res://scripts/world/trenchhold.gd" id="10_th"]
 
 [ext_resource type="Script" path="res://scripts/world/fallen_city.gd" id="1_fc"]
 [ext_resource type="Script" path="res://scripts/world/stone_rest.gd" id="2_sr"]
@@ -94,3 +96,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, -620, 6, -220)
 script = ExtResource("29_q3eye")
 dungeon_scene = "res://scenes/dungeons/mycel_vault.tscn"
 door_name = "The Mycel Vault"
+
+
+[node name="SunkenSteps" type="Node3D" parent="." unique_id=999983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 2, -140)
+script = ExtResource("9_ss")
+
+[node name="Trenchhold" type="Node3D" parent="." unique_id=999982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 2, -140)
+script = ExtResource("10_th")

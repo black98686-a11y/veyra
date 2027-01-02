@@ -221,3 +221,8 @@ const STEAM_BASIN_RADIUS: float = 40.0
 const SPORE_WOOD_CENTER: Vector2 = Vector2(-620.0, -220.0)
 const SPORE_WOOD_HEIGHT: float = 4.0
 const SPORE_WOOD_RADIUS: float = 40.0
+
+## Drowned coral trench: "The Sunken Steps".
+const SUNKEN_STEPS_CENTER: Vector2 = Vector2(250.0, -140.0)
+const SUNKEN_STEPS_HEIGHT: float = 2.0
+const SUNKEN_STEPS_RADIUS: float = 40.0

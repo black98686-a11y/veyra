@@ -1,0 +1,18 @@
+[
+  {
+    "name": "SunkenSteps",
+    "script": "res://scripts/world/sunken_steps.gd",
+    "center": [
+      250.0,
+      -140.0
+    ]
+  },
+  {
+    "name": "Trenchhold",
+    "script": "res://scripts/world/trenchhold.gd",
+    "center": [
+      250.0,
+      -140.0
+    ]
+  }
+]

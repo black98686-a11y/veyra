@@ -1,0 +1,160 @@
+{
+  "quests": [
+    {
+      "id": "side_trench_walk",
+      "title": "Trench Walk",
+      "stages": [
+        {
+          "journal": "Stage one.",
+          "objectives": [
+            {
+              "id": "a",
+              "text": "a",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Stage two.",
+          "objectives": [
+            {
+              "id": "b",
+              "text": "b",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Stage three.",
+          "objectives": [
+            {
+              "id": "c",
+              "text": "c",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 45
+      }
+    },
+    {
+      "id": "side_jelly_light",
+      "title": "Jelly Light",
+      "stages": [
+        {
+          "journal": "Stage one.",
+          "objectives": [
+            {
+              "id": "a",
+              "text": "a",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Stage two.",
+          "objectives": [
+            {
+              "id": "b",
+              "text": "b",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Stage three.",
+          "objectives": [
+            {
+              "id": "c",
+              "text": "c",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "side_stone_step",
+      "title": "Stone Step",
+      "stages": [
+        {
+          "journal": "Stage one.",
+          "objectives": [
+            {
+              "id": "a",
+              "text": "a",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Stage two.",
+          "objectives": [
+            {
+              "id": "b",
+              "text": "b",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Stage three.",
+          "objectives": [
+            {
+              "id": "c",
+              "text": "c",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 55
+      }
+    },
+    {
+      "id": "side_elder's_dive",
+      "title": "Elder's Dive",
+      "stages": [
+        {
+          "journal": "Stage one.",
+          "objectives": [
+            {
+              "id": "a",
+              "text": "a",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Stage two.",
+          "objectives": [
+            {
+              "id": "b",
+              "text": "b",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Stage three.",
+          "objectives": [
+            {
+              "id": "c",
+              "text": "c",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 60
+      }
+    }
+  ]
+}
