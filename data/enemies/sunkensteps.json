@@ -8,7 +8,7 @@
     "damage": 4,
     "speed": 2.6,
     "drop_item": "trench_stone",
-    "dungeon": "sunken_steps"
+    "dungeon": "sunken_steps_dungeon"
   },
   {
     "id": "jelly_wisp",
@@ -19,6 +19,6 @@
     "damage": 2,
     "speed": 4.2,
     "drop_item": "jelly_pearl",
-    "dungeon": "sunken_steps"
+    "dungeon": "sunken_steps_dungeon"
   }
 ]

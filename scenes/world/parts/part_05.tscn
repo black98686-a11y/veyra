@@ -105,3 +105,10 @@ script = ExtResource("9_ss")
 [node name="Trenchhold" type="Node3D" parent="." unique_id=999982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 2, -140)
 script = ExtResource("10_th")
+
+
+[node name="TrenchGateDoor" type="Area3D" parent="." unique_id=999981 instance=ExtResource("28_dsvco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1, 0, 250, 4, -140)
+script = ExtResource("29_q3eye")
+dungeon_scene = "res://scenes/dungeons/sunken_steps_dungeon.tscn"
+door_name = "The Sunken Steps"

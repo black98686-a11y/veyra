@@ -13,6 +13,13 @@
       "stack": 99,
       "icon": "",
       "description": "A dark stone from the trench floor."
+    },
+    "trench_bell": {
+      "name": "Trench Bell",
+      "type": "material",
+      "stack": 1,
+      "icon": "",
+      "description": "Bell dropped by Warden of the Deep Nahid."
     }
   }
 }
