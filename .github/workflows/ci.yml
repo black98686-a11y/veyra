@@ -28,7 +28,7 @@ jobs:
           chmod +x "${GODOT_BIN}"
           ln -sf "$HOME/${GODOT_BIN}" "$HOME/godot"
           echo "$HOME" >> "$GITHUB_PATH"
-          godot --version
+          "$HOME/godot" --version
 
       - name: Install tools needed by the asset fetch script
         run: sudo apt-get update -qq && sudo apt-get install -y -qq curl unzip python3
@@ -83,9 +83,6 @@ jobs:
 
       - name: Fetch free asset packs
         run: bash scripts/fetch_assets.sh
-
-      - name: Regenerate world scene (not stored in git, 109 KB)
-        run: godot --headless --path . --script scripts/gen_world_scene.gd
 
       - name: Import project (headless)
         run: godot --headless --path . --import
