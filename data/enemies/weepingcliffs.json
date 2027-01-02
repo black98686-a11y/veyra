@@ -31,5 +31,27 @@
     "speed": 5.0,
     "drop_item": "rope_fiber",
     "dungeon": "weeping_cliffs"
+  },
+  {
+    "id": "water_wraith",
+    "kind": "wisp",
+    "name": "Water Wraith",
+    "color": "#7fffd4",
+    "health": 11,
+    "damage": 3,
+    "speed": 3.8,
+    "drop_item": "wet_stone",
+    "dungeon": "grey_stairwell_dungeon"
+  },
+  {
+    "id": "rock_lurker",
+    "kind": "crawler",
+    "name": "Rock Lurker",
+    "color": "#696969",
+    "health": 17,
+    "damage": 5,
+    "speed": 2.4,
+    "drop_item": "moss_clump",
+    "dungeon": "grey_stairwell_dungeon"
   }
 ]
