@@ -31,5 +31,27 @@
     "speed": 2.8,
     "drop_item": "red_soil",
     "dungeon": "iron_orchard"
+  },
+  {
+    "id": "rust_shade",
+    "kind": "wisp",
+    "name": "Rust Shade",
+    "color": "#8b0000",
+    "health": 12,
+    "damage": 4,
+    "speed": 3.4,
+    "drop_item": "rust_flake",
+    "dungeon": "rust_cellar_dungeon"
+  },
+  {
+    "id": "iron_centipede",
+    "kind": "crawler",
+    "name": "Iron Centipede",
+    "color": "#696969",
+    "health": 18,
+    "damage": 5,
+    "speed": 2.6,
+    "drop_item": "iron_fruit",
+    "dungeon": "rust_cellar_dungeon"
   }
 ]

@@ -163,6 +163,47 @@
         "material": "row_token",
         "amount": 1
       }
+    },
+    {
+      "id": "bell_under_rows",
+      "title": "The Bell Under the Rows",
+      "stages": [
+        {
+          "journal": "Find the bell under the rows.",
+          "objectives": [
+            {
+              "id": "find_bell",
+              "text": "Find the bell",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "Ring the bell under the rows.",
+          "objectives": [
+            {
+              "id": "ring",
+              "text": "Ring the bell",
+              "done": false
+            }
+          ]
+        },
+        {
+          "journal": "The bell under the rows is still.",
+          "objectives": [
+            {
+              "id": "done",
+              "text": "Quest complete",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "coins": 50,
+        "material": "rust_bell",
+        "amount": 1
+      }
     }
   ]
 }

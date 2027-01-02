@@ -402,5 +402,25 @@
     "active_time": 1.0,
     "slow_factor": 0.4,
     "push_force": 0.0
+  },
+  {
+    "dungeon": "rust_cellar_dungeon",
+    "kind": "rust_dust",
+    "damage": 3.0,
+    "cooldown": 2.0,
+    "warning_time": 0.5,
+    "active_time": 1.0,
+    "slow_factor": 0.4,
+    "push_force": 0.0
+  },
+  {
+    "dungeon": "rust_cellar_dungeon",
+    "kind": "iron_branches",
+    "damage": 5.0,
+    "cooldown": 2.0,
+    "warning_time": 0.5,
+    "active_time": 1.0,
+    "slow_factor": 0.0,
+    "push_force": 0.0
   }
 ]
